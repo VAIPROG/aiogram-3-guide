@@ -11,12 +11,7 @@
 * aiogram 2.x (2019-2021): https://mastergroosha.github.io/aiogram-2-guide/
 * pyTelegramBotAPI (2015-2019): https://mastergroosha.github.io/telegram-tutorial/
 
----
-Доступные языки интерфейса и перевода: **RU**, **EN**, **UK**, **ZH** (китайский в активной стадии заполнения).
----
-### Переводит [VAI || Programmer](https://github.com/VAIPROG)
-**Перевод книги поддерживает не лично автор**, а Переводчик (Указано выше), если перевод не успевает за оригиналом можете смело жаловаться [VAI || Programmer](https://github.com/VAIPROG).
-Также можете писать в [Личные сообщения Telegram Переводчика](https://t.me/VAI_Programmer).
+Переводы на английский, украинский и упрощённый китайский поддерживает [VAIPROG](https://github.com/VAIPROG) · [Telegram](https://t.me/VAI_Programmer)
 
 Книга собрана с помощью [mkdocs-material](https://squidfunk.github.io/mkdocs-material/).
 

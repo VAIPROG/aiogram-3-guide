@@ -1,0 +1,511 @@
+---
+title: Текстові повідомлення
+---
+
+# Текстові повідомлення
+
+У прикладах використано aiogram 3.30.0.
+
+Більшість розмов починається з `/start`. Розберімо, як бот вибирає обробник, відповідає та зберігає форматування. Використаємо HTML і MarkdownV2. Звичайний Markdown застарів. Для [Rich Messages](rich-messages.md) є окремий розділ.
+
+## Отримання тексту {: id="text" }
+
+Декоратор `@router.message()` спрацьовує також на фото й наліпки. Додайте `F.text`, щоб приймати текст. Порівняння з рядком перевіряє весь текст. Першим реєструйте найточніший фільтр, бо після першого збігу пошук припиняється.
+
+```python
+from datetime import datetime
+from aiogram import F, Router
+from aiogram.types import Message
+
+router = Router()
+
+@router.message(F.text == "Дата")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+
+@router.message(F.text == "Час")
+async def current_time(message: Message):
+    await message.answer(datetime.now().strftime("%H:%M"))
+```
+
+![Дата й час](../images/messages_text/date_and_time_dark.png#only-dark){ loading=lazy }
+![Дата й час](../images/messages_text/date_and_time_light.png#only-light){ loading=lazy }
+
+Два декоратори над однією функцією означають АБО. Щоб ігнорувати регістр, напишіть `F.text.casefold() == "дата"`. Кома між фільтрами означає І, тому `@router.message(F.text, F.chat.id == 123456)` приймає текст лише з указаного чату.
+
+## Команди {: id="commands" }
+
+Команда Telegram починається зі скісної риски й містить до 32 латинських літер, цифр або підкреслень. У групі фільтр `Command` розпізнає `/start@your_bot` та пропускає команди для інших ботів.
+
+```python
+from aiogram.filters import Command, CommandObject
+
+@router.message(Command("start"))
+async def start(message: Message):
+    await message.answer("Вітаю!")
+```
+
+## Команди та їх аргументи {: id="commands-args" }
+
+Telegram [надає](https://core.telegram.org/bots/features#inputs) користувачам безліч способів введення 
+інформації. Одним з них є команди: ключові слова, що починаються зі слеша, наприклад, `/new` або `/ban`. 
+Іноді бот може бути спроектований так, щоб чекати після самої команди якісь _аргументи_, типу `/ban 2d` або 
+`/set_timer 20h This is delayed message`. У складі aiogram є фільтр `Command()`, який спрощує життя розробнику. 
+Реалізуємо останній приклад у коді:
+
+```python
+@router.message(Command("set_timer"))
+async def cmd_set_timer(
+        message: Message,
+        command: CommandObject
+):
+    # Якщо не передані ніякі аргументи, то
+    # command.args буде None
+    if command.args is None:
+        await message.answer(
+            "Помилка: не передані аргументи"
+        )
+        return
+    # Намагаємось розділити аргументи на дві частини по першому пробілу
+    try:
+        delay_time, text_to_send = command.args.split(" ", maxsplit=1)
+    # Якщо вийшло менше двох частин, вилетить ValueError
+    except ValueError:
+        await message.answer(
+            "Помилка: неправильний формат команди. Приклад:\n"
+            "/set_timer <time> <message>"
+        )
+        return
+    await message.answer(
+        "Таймер додано!\n"
+        f"Час: {delay_time}\n"
+        f"Текст: {text_to_send}"
+    )
+```
+
+Спробуємо передати команду з різними аргументами (або взагалі без них) та перевірити реакцію:
+
+![Аргументи команд](../images/ru/messages/command_args.png)
+
+З командами може виникнути невелика проблема в групах: Telegram автоматично підсвічує команди, що починаються 
+зі слеша, через що часом трапляється от таке (дякую моїм дорогим підписникам за допомогу у створенні скриншота):
+
+![Флуд командами](../images/ru/messages/commands_flood.png)
+
+## Власні префікси {: id="prefixes" }
+
+Щоб цього уникнути, можна змусити бота реагувати на команди з іншими префіксами. Вони не будуть підсвічуватися і 
+потребуватимуть повністю ручного введення, тому самі оцінюйте корисність такого підходу.
+
+```python
+@router.message(Command("custom1", prefix="%"))
+async def cmd_custom1(message: Message):
+    await message.answer("Бачу команду!")
+
+
+# Можна вказати кілька префіксів....vv...
+@router.message(Command("custom2", prefix="/!"))
+async def cmd_custom2(message: Message):
+    await message.answer("І цю також бачу!")
+```
+
+![Кастомні префікси](../images/ru/messages/command_custom_prefix.png)
+
+Проблема кастомних префіксів у групах тільки в тому, що боти-неадміни з увімкненим Privacy Mode (за замовчуванням) можуть 
+не побачити такі команди через [особливості](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get) 
+логіки сервера. Найчастіший use-case — боти-модератори груп, які вже є адміністраторами.
+
+## Глибокі посилання {: id="deeplinks" }
+
+### Обробка посилання {: id="handling" }
+
+Якщо перейти за `https://t.me/your_bot?start=help` й натиснути «Старт», бот отримає `/start help`. Зареєструйте цей обробник перед загальним обробником старту. Обидва способи виклику відкривають ту саму довідку.
+
+```python
+import re
+from aiogram.filters import CommandStart, CommandObject
+
+@router.message(Command("help"))
+@router.message(CommandStart(deep_link=True, magic=F.args == "help"))
+async def help_message(message: Message):
+    await message.answer("/start /help")
+
+@router.message(CommandStart(
+    deep_link=True,
+    magic=F.args.regexp(re.compile(r"^secretfile_(?P<file_id>[0-9]{1,6})$"))
+))
+async def file_request(message: Message, command: CommandObject):
+    await message.answer(command.magic_result["file_id"])
+```
+
+![type:video](../images/messages_text/deeplinks_demo.mp4)
+
+### Створення посилань {: id="generating" }
+
+Параметр старту містить до 64 символів із набору `A-Z`, `a-z`, `0-9`, `_` і `-`. Для інших символів задайте `encode=True` та декодуйте через `CommandStart(deep_link=True, deep_link_encoded=True)`. Результат буде в `command.args`.
+
+```python
+from aiogram.utils.deep_linking import create_start_link
+
+async def file_link(bot):
+    return await create_start_link(bot, "secretfile_42")
+```
+
+### Групи й мінізастосунки {: id="groups" }
+
+Функція `create_startgroup_link()` через `startgroup` дає вибрати групу й надіслати `/start@your_bot payload`. Функція `create_startapp_link()` передає `startapp` мінізастосунку. Параметр можна ввести вручну. Перед надсиланням файла перевірте права доступу. Для запрошень перевірте, чи користувач новий і чи не запросив сам себе.
+
+## Надсилання тексту {: id="sending" }
+
+Метод `answer()` пише в поточний чат. Метод `reply()` також посилається на вхідне повідомлення. У `bot.send_message()` ви самі вказуєте чат.
+
+```python
+@router.message(Command("answer_and_reply"))
+async def send(message: Message):
+    await message.answer("1")
+    await message.reply("2")
+    await message.bot.send_message(chat_id=message.chat.id, text="3")
+```
+
+![Надсилання й відповідь](../images/messages_text/answer_and_reply_dark.png#only-dark){ loading=lazy }
+![Надсилання й відповідь](../images/messages_text/answer_and_reply_light.png#only-light){ loading=lazy }
+
+## Форматований вивід {: id="formatting-options" }
+
+За вибір форматування при відправці повідомлень відповідає аргумент `parse_mode`, наприклад:
+```python
+from aiogram import F
+from aiogram.types import Message
+from aiogram.filters import Command, CommandObject
+from aiogram.enums import ParseMode
+
+# Якщо не вказати фільтр F.text, 
+# то хендлер спрацює навіть на картинку з підписом /test
+@router.message(F.text, Command("test"))
+async def any_message(message: Message):
+    await message.answer(
+        "Hello, <b>world</b>!", 
+        parse_mode=ParseMode.HTML
+    )
+    await message.answer(
+        "Hello, *world*\!", 
+        parse_mode=ParseMode.MARKDOWN_V2
+    )
+```
+
+![Hello world з різним форматуванням](../images/ru/messages/l02_1.png)
+
+Якщо в боті скрізь використовується певне форматування, то кожен раз вказувати аргумент `parse_mode` досить 
+обтяжливо. На щастя, в aiogram можна задати параметри бота за замовчуванням. Для цього створіть об'єкт `DefaultBotProperties` 
+і передайте туди потрібні налаштування:
+
+```python
+from aiogram.client.default import DefaultBotProperties
+
+bot = Bot(
+    token="123:abcxyz",
+    default=DefaultBotProperties(
+        parse_mode=ParseMode.HTML
+        # тут ще багато інших цікавих налаштувань
+    )
+)
+
+# де-небудь у функції...
+await message.answer("Повідомлення з <u>HTML-розміткою</u>")
+# щоб явно вимкнути форматування в конкретному запиті, 
+# передайте parse_mode=None
+await message.answer(
+    "Повідомлення без <s>якої-либо розмітки</s>", 
+    parse_mode=None
+)
+```
+
+![Налаштування типу розмітки за замовчуванням](../images/ru/messages/l02_2.png)
+
+## Екранування введення {: id="input-escaping" }
+
+Часто трапляються ситуації, коли остаточний текст повідомлення бота наперед невідомий 
+і формується виходячи з деяких зовнішніх даних: ім'я користувача, його введення тощо. 
+Напишемо хендлер на команду `/hello`, який буде привітати користувача за його повним іменем
+(`first_name + last_name`), наприклад: «Hello, Іван Іванов»:
+
+```python
+from aiogram.filters import Command, CommandObject
+
+@router.message(Command("hello"))
+async def cmd_hello(message: Message):
+    await message.answer(
+        f"Hello, <b>{message.from_user.full_name}</b>",
+        parse_mode=ParseMode.HTML
+    )
+```
+
+І здається все добре, бот вітає користувачів:
+
+![Робота команди /hello](../images/ru/messages/cmd_hello_before.png)
+
+Але тут приходить юзер з іменем &lt;Славик777&gt; і бот мовчить! А в логах видно наступне:
+`aiogram.exceptions.TelegramBadRequest: Telegram server says - Bad Request: can't parse entities: 
+Unsupported start tag "Славик777" at byte offset 7`
+
+Упс, у нас стоїть режим форматування HTML, і Telegram намагається спарсити &lt;Славик777&gt; як HTML-тег. Що ж. 
+Але у цієї проблеми є кілька рішень. Перше: екранувати передаючи значення.
+
+```python
+from aiogram import html
+from aiogram.filters import Command, CommandObject
+
+@router.message(Command("hello"))
+async def cmd_hello(message: Message):
+    await message.answer(
+        f"Hello, {html.bold(html.quote(message.from_user.full_name))}",
+        parse_mode=ParseMode.HTML
+    )
+```
+
+Друге трохи складніше, але більш просунуте: скористатися спеціальним інструментом, який буде 
+збирати окремо текст і окремо інформацію про те, які його куски повинні бути відформатовані.
+
+```python
+from aiogram.filters import Command, CommandObject
+from aiogram.utils.formatting import Text, Bold
+
+@router.message(Command("hello"))
+async def cmd_hello(message: Message):
+    content = Text(
+        "Hello, ",
+        Bold(message.from_user.full_name)
+    )
+    await message.answer(
+        **content.as_kwargs()
+    )
+```
+
+У прикладі вище конструкція `**content.as_kwargs()` повернула аргументи `text`, `entities`, `parse_mode` і 
+підставить їх у виклик `answer()`.
+
+![Робота команди /hello після виправлень](../images/ru/messages/cmd_hello_after.png)
+
+Згаданий інструмент форматування досить комплексний, 
+[офіційна документація](https://docs.aiogram.dev/en/latest/utils/formatting.html) демонструє зручне відображення 
+складних конструкцій, наприклад:
+
+```python
+from aiogram.filters import Command, CommandObject
+from aiogram.utils.formatting import (
+    Bold, as_list, as_marked_section, as_key_value, HashTag
+)
+
+@router.message(Command("advanced_example"))
+async def cmd_advanced_example(message: Message):
+    content = as_list(
+        as_marked_section(
+            Bold("Success:"),
+            "Test 1",
+            "Test 3",
+            "Test 4",
+            marker="✅ ",
+        ),
+        as_marked_section(
+            Bold("Failed:"),
+            "Test 2",
+            marker="❌ ",
+        ),
+        as_marked_section(
+            Bold("Summary:"),
+            as_key_value("Total", 4),
+            as_key_value("Success", 3),
+            as_key_value("Failed", 1),
+            marker="  ",
+        ),
+        HashTag("#test"),
+        sep="\n\n",
+    )
+    await message.answer(**content.as_kwargs())
+```
+
+![Просунутий приклад](../images/ru/messages/advanced_example.png)
+
+!!! info ""
+    Докладніше про різні способи форматування та підтримувані теги можна дізнатися 
+    [у документації Bot API](https://core.telegram.org/bots/api#formatting-options).
+
+## Збереження форматування {: id="keep-formatting" }
+
+Уявимо, що бот повинен отримати форматований текст від користувача і додати туди щось 
+своє, наприклад, мітку часу. Напишемо простий код:
+
+```python
+# новий імпорт!
+from datetime import datetime
+
+@router.message(F.text)
+async def echo_with_time(message: Message):
+    # Отримуємо поточний час у часовому поясі ПК
+    time_now = datetime.now().strftime('%H:%M')
+    # Створюємо підкреслений текст
+    added_text = html.underline(f"Створено в {time_now}")
+    # Відправляємо нове повідомлення з доданим текстом
+    await message.answer(f"{message.text}\n\n{added_text}", parse_mode="HTML")
+```
+
+![Доданий текст (невдала спроба)](../images/ru/messages/keep_formatting_bad.png)
+
+Гм, щось пішло не так, чому збилось форматування вихідного повідомлення? 
+Це відбувається тому, що `message.text` повертає просто текст, без будь-яких оформлень. 
+Щоб отримати текст у потрібному форматуванні, скористаємось альтернативними властивостями: 
+`message.html_text` або `message.md_text`. Сейчас нам потрібен перший варіант. Замінюємо у прикладі 
+вище `message.text` на `message.html_text` і отримуємо коректний результат:
+
+![Доданий текст (успіх)](../images/ru/messages/keep_formatting_good.png)
+
+## Робота з entities {: id="message-entities" }
+
+Telegram сильно спрощує життя розробникам, виконуючи попередню обробку повідомлень користувачів на своєму боці. 
+Наприклад, деякі сутності, типу e-mail, номера телефону, імені користувача та ін. можна не доставати 
+[регулярними виразами](https://uk.wikipedia.org/wiki/Регулярні_вирази), а витягнути 
+прямо з об'єкту [Message](https://core.telegram.org/bots/api#message) та поля 
+`entities`, що містить масив об'єктів типу 
+[MessageEntity](https://core.telegram.org/bots/api#messageentity). Як приклад напишемо 
+хендлер, який витягує посилання, e-mail та моноширинний текст зі повідомлення (по одній штуці).  
+Тут криється важливий підводний камінь. **Telegram повертає не самі значення, а їх початок у тексті та довжину**. 
+Telegram вимірює `offset` і `length` у кодових одиницях UTF-16, а Python індексує рядки за кодовими точками Unicode. У рядку `😀abc` літера `a` має зміщення 2 у Telegram та індекс 1 у Python. Передайте весь текст у `entity.extract_from(message.text)`.
+
+Найкраще це демонструє приклад нижче. На скриншоті перша відповідь бота є результатом парсингу «в лоб», 
+а друга — результат застосування аіограмного методу `extract_from()` над entity. На вхід йому передається весь вихідний текст:
+
+```python
+@router.message(F.text)
+async def extract_data(message: Message):
+    data = {
+        "url": "<N/A>",
+        "email": "<N/A>",
+        "code": "<N/A>"
+    }
+    entities = message.entities or []
+    for item in entities:
+        if item.type in data.keys():
+            # Неправильно
+            # data[item.type] = message.text[item.offset : item.offset+item.length]
+            # Правильно
+            data[item.type] = item.extract_from(message.text)
+    await message.reply(
+        "Ось що я знайшов:\n"
+        f"URL: {html.quote(data['url'])}\n"
+        f"E-mail: {html.quote(data['email'])}\n"
+        f"Пароль: {html.quote(data['code'])}"
+    )
+```
+
+![Парсинг entities](../images/ru/messages/parse_entities.png)
+
+## Попередній перегляд посилань {: id="link-previews" }
+
+Зазвичай при відправці текстового повідомлення з посиланнями Telegram намагається знайти та показати попередній перегляд першого за порядком посилання. 
+Це поведінка можна налаштувати на свій розсуд, передавши як аргумент `link_preview_options` методу `send_message()` 
+об'єкт `LinkPreviewOptions`:
+
+```python
+# Новий імпорт
+from aiogram.types import LinkPreviewOptions
+
+@router.message(Command("links"))
+async def cmd_links(message: Message):
+    links_text = (
+        "https://nplus1.ru/news/2024/05/23/voyager-1-science-data"
+        "\n"
+        "https://t.me/telegram"
+    )
+    # Посилання вимкнено
+    options_1 = LinkPreviewOptions(is_disabled=True)
+    await message.answer(
+        f"Немає попереднього перегляду посилань\n{links_text}",
+        link_preview_options=options_1
+    )
+
+    # -------------------- #
+
+    # Малий попередній перегляд
+    # Для використання prefer_small_media обов'язково вказувати ще й url
+    options_2 = LinkPreviewOptions(
+        url="https://nplus1.ru/news/2024/05/23/voyager-1-science-data",
+        prefer_small_media=True
+    )
+    await message.answer(
+        f"Малий попередній перегляд\n{links_text}",
+        link_preview_options=options_2
+    )
+
+    # -------------------- #
+
+    # Великий попередній перегляд
+    # Для використання prefer_large_media обов'язково вказувати ще й url
+    options_3 = LinkPreviewOptions(
+        url="https://nplus1.ru/news/2024/05/23/voyager-1-science-data",
+        prefer_large_media=True
+    )
+    await message.answer(
+        f"Великий попередній перегляд\n{links_text}",
+        link_preview_options=options_3
+    )
+
+    # -------------------- #
+
+    # Можна поєднувати: малий попередній перегляд і розташування над текстом
+    options_4 = LinkPreviewOptions(
+        url="https://nplus1.ru/news/2024/05/23/voyager-1-science-data",
+        prefer_small_media=True,
+        show_above_text=True
+    )
+    await message.answer(
+        f"Малий попередній перегляд над текстом\n{links_text}",
+        link_preview_options=options_4
+    )
+
+    # -------------------- #
+
+    # Можна обрати, яке посилання буде використовуватися для попереднього перегляду,
+    options_5 = LinkPreviewOptions(
+        url="https://t.me/telegram"
+    )
+    await message.answer(
+        f"Попередній перегляд не першого посилання\n{links_text}",
+        link_preview_options=options_5
+    )
+```
+
+Результат: 
+![Приклади попередніх переглядів посилань](../images/ru/messages/link_preview_options.png)
+
+Також деякі параметри попереднього перегляду можна вказати за замовчуванням у `DefaultBotProperties`, про що розповідалось 
+на початку глави.
+
+## Бонус: приховуємо посилання в тексті {: id="bonus" }
+
+Трапляються ситуації, коли хочеться відправити довге повідомлення з картинкою, але ліміт на підписи до медіафайлів становить 
+всього 1024 символи проти 4096 у звичайному текстовому, а вставляти внизу посилання на медіа — виглядає деякрасиво.  
+Для вирішення цієї проблеми ще багато років тому придумали підхід зі «прихованими посиланнями» в HTML-розітці. Суть у тому, що 
+можна помістити посилання в [пробіл нульової ширини](http://www.fileformat.info/info/unicode/char/200b/index.htm) і вставити 
+всю цю конструкцію на початок повідомлення. Для спостерігача у повідомленні немає нічого лишнього, а сервер Telegram все бачить і чесно 
+додає попередній перегляд.  
+Розробники aiogram для цього навіть зробили спеціальний допоміжний метод `hide_link()`:
+```python
+# новий імпорт!
+from aiogram.utils.markdown import hide_link
+
+@router.message(Command("hidden_link"))
+async def cmd_hidden_link(message: Message):
+    await message.answer(
+        f"{hide_link('https://telegra.ph/file/562a512448876923e28c3.png')}"
+        f"Документація Telegram: *існує*\n"
+        f"Користувачі: *не читають документацію*\n"
+        f"Груша:"
+    )
+```
+
+![Зображення з прихованим посиланням](../images/ru/messages/hidden_link.png)
+
+А за допомогою LinkPreviewOptions (див. вище) можна зробити медіафайл сверху з довгою підписом в 4096 символів нижче.
+
+На цьому все. До наступних глав!  
+<s><small>Ставте лайки, підписуйтесь, тисніть дзвіночок</small></s>

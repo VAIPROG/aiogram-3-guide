@@ -4,7 +4,7 @@ title: Introduction
 
 # **Welcome!** {: id="welcome" }
 
-What you see before you is what I, translator [VAI || Programmer](https://github.com/Vadim-Khristenko/), call a book on creating Telegram bots in Python using the [aiogram](https://github.com/aiogram/aiogram) framework. This book can be seen as a study material, referring to individual chapters as needed, but for the first reading, I recommend doing it in the order that the chapters are listed to the left of this text.
+I’m Alexander, also known as **Groosha**. This book teaches you to build Telegram bots in Python with [aiogram](https://github.com/aiogram/aiogram). Read the chapters in order the first time. Later, use them as a reference. You’ll need some experience with `asyncio`.
 
 ## About This Guide {: id="about-guide" }
 
@@ -25,27 +25,14 @@ everything related to the code will work smoothly for you too, and for specific 
 
 ## License & Availability {: id="license" }
 
-The text of the book and the source code in the [relevant repository](https://github.com/Vadim-Khristenko/aiogram-3-guide) 
+The text of the book and the source code in the [relevant repository](https://github.com/VAIPROG/aiogram-3-guide) 
 are completely free, published under the MIT license, and available to anyone for download, modification, and use for any purpose.
 
-## Translation Notice {: id="translation-notice" }
+For questions, join the [Telegram group](https://telegram.dog/+DE0_2nCvbXozZjUy). You can support the author through [@GrooshaDonateBot](https://telegram.dog/grooshadonatebot). Donations are voluntary and confer no privileges.
 
-!!! warning "Important Note"
-    This is a translation and adaptation of the original Russian guide by [Groosha](https://mastergroosha.github.io/). While I strive for accuracy, you may find inconsistencies or translation-specific content. If you notice any errors or have suggestions for improvement, please feel free to [create an issue](https://github.com/Vadim-Khristenko/aiogram-3-guide/issues) or contact me directly.
-
-## Supporting the Original Author {: id="support-author" }
-
-The original Russian guide was created by [Groosha](https://mastergroosha.github.io/). If you find this guide helpful and want to support the original author, you have several options:
-
-### 💫 Telegram Stars (Recommended)
-Support via Telegram Stars through the official donation bot: [@GrooshaDonateBot](https://t.me/GrooshaDonateBot)
-
-### 💳 Traditional Payment
-For Russian users, you can also donate via [YooMoney](https://yoomoney.ru/to/41001515922197)
-
-!!! info "Why Support?"
-    Creating and maintaining comprehensive guides like this requires significant time and effort. Your support helps ensure continued development and updates to keep the content current with the latest aiogram features.
 
 ## Acknowledgments {: id="acknowledgments" }
 
 Thanks to [Groosha](https://mastergroosha.github.io/) for creating the original excellent guide, the creator of aiogram [Alex JRootJunior](https://github.com/JrooTJunior), contributors to aiogram itself [aiogram](https://github.com/aiogram/aiogram), and to you, dear readers, for the existence and current form of this book!
+
+You can also buy the [print edition](book.md). I receive a small share of each sale.

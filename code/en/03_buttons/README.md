@@ -1,3 +1,3 @@
 # Кнопки
 
-In this directory are the sources for the chapter https://vadim-khristenko.github.io/aiogram-3-guide/en/buttons/
+In this directory are the sources for the chapter [buttons](../../../book_src/en/buttons.md)

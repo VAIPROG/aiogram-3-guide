@@ -19,9 +19,7 @@ Are you bored with simple bots but hesitant to tackle complex ones?
 I present to you a new course, 
 "[Telegram Bots in Python: Advanced Level](https://stepik.org/a/153850?utm_source=aiogram3guide&utm_medium=web&utm_campaign=promo_page)," 
 where I am one of the authors. 
-Currently, the course is in **early access**, 
-with about 70% of the material written, but it will soon be supplemented with new modules. 
-You can already gain knowledge that will be useful not only for writing bots but also for other Python projects.
+You can gain knowledge that will be useful not only for writing bots but also for other Python projects.
 
 Here are just a few examples:
 

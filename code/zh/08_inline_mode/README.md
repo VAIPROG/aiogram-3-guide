@@ -1,3 +1,3 @@
 # 内联模式
 
-在此目录中，您可以找到本章节的源代码：https://vadim-khristenko.github.io/aiogram-3-guide/zh/inline-mode/
+在此目录中，您可以找到本章节的源代码：[inline-mode](../../../book_src/zh/inline-mode.md)

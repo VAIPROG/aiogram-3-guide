@@ -76,7 +76,7 @@ extra:
       name: GitHub
   
   # Translation project settings
-  translations_url: https://github.com/Vadim-Khristenko/aiogram-3-guide
+  translations_url: https://github.com/VAIPROG/aiogram-3-guide
   announcement: Кажется эта страница не была переведена на этот Язык и предварительно будет показана на Русском Языке.
   
   # Translation status messages (Russian)
@@ -184,7 +184,8 @@ markdown_extensions:
 nav:
   - 'Введение': index.md
   - 'Знакомство с aiogram': quickstart.md
-  - 'Работа с сообщениями': messages.md
+  - 'Текстовые сообщения': messages-text.md
+  - 'Медиафайлы': messages-media.md
   - 'Rich Messages': rich-messages.md
   - 'Кнопки': buttons.md
   - 'Роутеры. Структура': routers.md
@@ -195,6 +196,7 @@ nav:
   - 'Платежи': payments.md
   - 'Гостевой режим': guest-bots.md
   - blog/index.md
+  - '📚 Бумажная книга': book.md
   - '🔒 Продвинутый уровень': advanced-teaser.md
 
 # ==============================================================================
@@ -273,7 +275,8 @@ plugins:
             - 'Introduction': index.md
             - 'About Translation': about-translation.md
             - 'Getting Started with aiogram': quickstart.md
-            - 'Working with Messages': messages.md
+            - 'Text messages': messages-text.md
+            - 'Media files': messages-media.md
             - 'Rich Messages': rich-messages.md
             - 'Buttons': buttons.md
             - 'Routers. Structure': routers.md
@@ -283,6 +286,7 @@ plugins:
             - 'Inline Mode': inline-mode.md
             - 'Payments': payments.md
             - 'Guest Mode': guest-bots.md
+            - '📚 Print edition': book.md
             - '🔒 Advanced Level': advanced-teaser.md
           
           # English extra configuration
@@ -370,7 +374,8 @@ plugins:
             - 'Вступ': index.md
             - 'Про переклад': about-translation.md
             - 'Знайомство з aiogram': quickstart.md
-            - 'Робота з повідомленнями': messages.md
+            - 'Текстові повідомлення': messages-text.md
+            - 'Медіафайли': messages-media.md
             - 'Rich Messages': rich-messages.md
             - 'Кнопки': buttons.md
             - 'Роутери. Структура': routers.md
@@ -380,6 +385,7 @@ plugins:
             - 'Інлайн-режим': inline-mode.md
             - 'Платежі': payments.md
             - 'Гостьовий режим': guest-bots.md
+            - '📚 Друкована книга': book.md
             - '🔒 Просунутий рівень': advanced-teaser.md
           
           # Ukrainian extra configuration
@@ -465,7 +471,8 @@ plugins:
             - '简介': index.md
             - '关于翻译': about-translation.md
             - 'aiogram 入门': quickstart.md
-            - '消息处理': messages.md
+            - '文本消息': messages-text.md
+            - '媒体文件': messages-media.md
             - 'Rich Messages': rich-messages.md
             - '按钮': buttons.md
             - '路由器与结构': routers.md
@@ -475,6 +482,7 @@ plugins:
             - '内联模式': inline-mode.md
             - '支付': payments.md
             - '访客模式': guest-bots.md
+            - '📚 纸质书': book.md
             - '🔒 进阶内容': advanced-teaser.md
 
           extra:
