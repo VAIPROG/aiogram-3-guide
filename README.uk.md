@@ -20,6 +20,7 @@
 ```bash
 python -m pip install -r requirements.txt
 mkdocs build --strict
+python scripts/check_translations.py
 ```
 
 ### Швидкий старт (uv)
@@ -29,4 +30,5 @@ uv venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
 mkdocs build --strict
+python scripts/check_translations.py
 ```
