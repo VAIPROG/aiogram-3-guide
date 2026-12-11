@@ -16,7 +16,7 @@ description: 内联模式
 允许用户以自己的名义发送信息，但由机器人帮助。这被称为**内联模式**（Inline mode），
 现实中它看起来像这样：
 
-![bot @imdb 内联模式工作示例](../images/ru/inline_mode/inline_demo.png)
+![bot @imdb 内联模式工作示例](../images/inline_mode/inline_demo.png)
 
 但实际上如何应用这样的功能呢？我提议查看一些拥有内联模式的半官方 Telegram 机器人的名称：
 
@@ -64,7 +64,7 @@ description: 内联模式
 例如 `file_id` 而不是指向媒体文件的链接。不同的类型最好不要混合在一起，
 尤其是 Article 与其他类型。让我们分别考虑其中的一些。
 
-![InlineQueryResultArticle 类型](../images/ru/inline_mode/inline_articles.jpg)
+![InlineQueryResultArticle 类型](../images/inline_mode/inline_articles.jpg)
 
 可能最常用的类型是 [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle)
 （在上面的图像中）。在所有主要客户端中，它看起来像一堆矩形块，
@@ -80,7 +80,7 @@ description: 内联模式
 * 联系人
 * 发票（invoice）
 
-![InlineQueryResultPhoto 类型](../images/ru/inline_mode/inline_pictures.png)
+![InlineQueryResultPhoto 类型](../images/inline_mode/inline_pictures.png)
 
 其他类型属于所谓的"媒体文件"，我们将通过图像示例来考虑这些。
 当以一组图像进行回复时，数据要么排列成垂直瓦片（如上面的屏幕截图所示），
@@ -125,7 +125,7 @@ answerInlineQuery 方法有几个需要注意的参数。首先是 `cache_time`�
 单击时机器人会收到一条文本为 `/start TEXT` 的消息，
 其中 TEXT 是 `switch_pm_parameter` 参数的值。
 
-![switch_pm 按钮](../images/ru/inline_mode/switch_pm_button.png)
+![switch_pm 按钮](../images/inline_mode/switch_pm_button.png)
 
 如果对特定查询没有结果或想给用户一个快速添加某些内容的机会，
 使用这种功能非常方便。还有另一个功能，但我们将在机器人开发过程中稍后考虑它。
@@ -513,7 +513,7 @@ async def save_image(message: Message, photo: PhotoSize, state: FSMContext):
 [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle) 
 类型对象的列表。我们已经拥有所有必需的（甚至额外的）数据：
 
-![InlineQueryResultArticle 对象内容](../images/ru/inline_mode/article_content.png "InlineQueryResultArticle 对象内容")
+![InlineQueryResultArticle 对象内容](../images/inline_mode/article_content.png "InlineQueryResultArticle 对象内容")
 
 对于 `input_message_content` 参数，我们将编写一个简单的嵌套函数，
 它将根据是否存在描述返回文本：
@@ -565,11 +565,11 @@ async def show_user_links(inline_query: InlineQuery):
 
 最终得到（第二条记录的描述步骤被跳过了）：
 
-![查看链接](../images/ru/inline_mode/our_links_result.png "查看链接")
+![查看链接](../images/inline_mode/our_links_result.png "查看链接")
 
 单击时，您会得到这样一个漂亮的消息：
 
-![聊天中的结果](../images/ru/inline_mode/our_links_result_in_chat.png "聊天中的结果")
+![聊天中的结果](../images/inline_mode/our_links_result_in_chat.png "聊天中的结果")
 
 #### 图像 {: id="show-images" }
 
@@ -594,7 +594,7 @@ async def show_user_images(inline_query: InlineQuery):
 
 以及结果：
 
-![在内联模式中显示图像](../images/ru/inline_mode/our_images_result.png "在内联模式中显示图像")
+![在内联模式中显示图像](../images/inline_mode/our_images_result.png "在内联模式中显示图像")
 
 ### 删除数据 {: id="delete-data" }
 
@@ -642,7 +642,7 @@ async def cmd_delete(message: Message, state: FSMContext):
 这将立即打开链接或图像列表（为了演示，我暂时移除了弹出菜单，
 以便看到按钮）：
 
-![switch_inline_query_current_chat 按钮](../images/ru/inline_mode/cmd_delete.png "switch_inline_query_current_chat 按钮")
+![switch_inline_query_current_chat 按钮](../images/inline_mode/cmd_delete.png "switch_inline_query_current_chat 按钮")
 
 如果我们使用 `switch_inline_query` 而不是 `switch_inline_query_current_chat`，
 Telegram 会提议用户选择他可以写入的聊天，然后在其中替换指定的文本。
@@ -832,7 +832,7 @@ async def pagination_demo(
 很少有人知道，但 Telegram 允许收集机器人在内联模式中使用情况的简单统计信息。
 首先，需要在 @BotFather 中启用相应的设置：`/mybots` - (选择机器人) - Bot Settings - Inline Feedback：
 
-![bot @imdb 内联模式工作示例](../images/ru/inline_mode/botfather_inline_feedback.png "bot @imdb 内联模式工作示例")
+![bot @imdb 内联模式工作示例](../images/inline_mode/botfather_inline_feedback.png "bot @imdb 内联模式工作示例")
 
 按钮上的数字表示用户在内联模式中选择对象时接收 
 [ChosenInlineResult](https://core.telegram.org/bots/api#choseninlineresult) 

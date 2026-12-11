@@ -105,7 +105,7 @@ in JSON format.
 
 So, here’s what the bot receives when someone blocks it:
 
-![User blocked the bot](../images/ru/special-updates/my_chat_member-blocked.png)
+![User blocked the bot](../images/special-updates/my_chat_member-blocked.png)
 
 Things to pay attention to:
 
@@ -119,7 +119,7 @@ blocked by the user.
 That is, the bot in the private chat with Groosha made a transition from “member” to “kicked” status. Now let’s see what came from 
 Telegram after unblocking:
 
-![User unblocked the bot](../images/ru/special-updates/my_chat_member-unblocked.png)
+![User unblocked the bot](../images/special-updates/my_chat_member-unblocked.png)
 
 This screenshot is similar to the previous one, but if you look closely, you can notice a difference: different `update_id` 
 (increased by one), and also the statuses before and after have swapped places. The bot in the private chat with Groosha made a transition 
@@ -185,7 +185,7 @@ we don’t care what state the user was in BEFORE.
 
 And here’s how it looks in practice:
 
-![type:video](../images/ru/special-updates/my_chat_member_video.mp4)
+![type:video](../images/special-updates/my_chat_member_video.mp4)
 
 ### Adding to a Group {: id="bot-added-to-group" }
 
@@ -330,7 +330,7 @@ and then convert it to a supergroup. For clarity, I created a group
 with my bot [@my_id_bot](https://t.me/my_id_bot), and then added a test bot with the code described above. 
 Pay attention to the screenshot:
 
-![converting a group to a supergroup](../images/ru/special-updates/group_supergroup.png)
+![converting a group to a supergroup](../images/special-updates/group_supergroup.png)
 
 Oh, why did the bot react as if it was just added, when nothing seems to have changed. 
 In fact, converting a group to a supergroup looks to the bot like adding to a new chat. Fortunately, in 
@@ -530,15 +530,15 @@ if __name__ == '__main__':
 
 Now let’s see what we ended up with. Try calling the `/ban` command as a non-admin:
 
-![User doesn’t have enough rights](../images/ru/special-updates/ban_insufficient_rights.png)
+![User doesn’t have enough rights](../images/special-updates/ban_insufficient_rights.png)
 
 Go to the group settings and make Arthur an administrator (the bot will see the change and report it in the chat):
 
-![Now there’s enough rights](../images/ru/special-updates/ban_ok.png)
+![Now there’s enough rights](../images/special-updates/ban_ok.png)
 
 Revoke admin rights from our test subject and ask them to call the `/ban` command again:
 
-![Not enough rights again](../images/ru/special-updates/ban_insufficient_again.png)
+![Not enough rights again](../images/special-updates/ban_insufficient_again.png)
 
 Now you know how to work with these “invisible” updates, hooray! Finally, I recommend checking out 
 [one more demonstration bot](https://github.com/MasterGroosha/telegram-report-bot), which 

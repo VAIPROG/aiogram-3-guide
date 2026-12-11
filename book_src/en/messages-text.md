@@ -38,9 +38,9 @@ Stack two decorators on one function for OR. For case-insensitive matching use `
 Telegram commands start with a slash and contain up to 32 Latin letters, digits or underscores. In groups, a command can include the bot’s username. The `Command` filter understands `/start@your_bot` and skips commands for other bots.
 
 ```python
-from aiogram.filters import Command, CommandObject
+from aiogram.filters import Command, CommandObject, CommandStart
 
-@router.message(Command("start"))
+@router.message(CommandStart(deep_link=False))
 async def start(message: Message):
     await message.answer("Hello!")
 ```
@@ -187,14 +187,14 @@ from aiogram.enums import ParseMode
 
 # If you don't specify the F.text filter,
 # then the handler will even trigger on an image with the caption /test
-@router.message(F.text, Command("test"))
+@router.message(F.text, Command("formatting"))
 async def any_message(message: Message):
     await message.answer(
         "Hello, <b>world</b>!", 
         parse_mode=ParseMode.HTML
     )
     await message.answer(
-        "Hello, *world*\!", 
+        r"Hello, *world*\!",
         parse_mode=ParseMode.MARKDOWN_V2
     )
 ```
@@ -303,8 +303,8 @@ from aiogram.utils.formatting import (
     Bold, as_list, as_marked_section, as_key_value, HashTag
 )
 
-@router.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@router.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     content = as_list(
         as_marked_section(
             Bold("Success:"),

@@ -16,7 +16,7 @@ description: Інлайн-режим
 який дозволяє користувачеві відправити інформацію від свого імені, але за допомогою бота. Це називається **інлайн-режим** 
 (Inline mode), і ось як він виглядає в реальному житті:
 
-![Приклад роботи бота @imdb в інлайн-режимі](../images/ru/inline_mode/inline_demo.png)
+![Приклад роботи бота @imdb в інлайн-режимі](../images/inline_mode/inline_demo.png)
 
 Але як на практиці взагалі можна застосувати таку фічу? Пропоную подивитися на назви деяких
 напіво-офіційних Telegram-ботів, які мають інлайн-режим:
@@ -63,7 +63,7 @@ description: Інлайн-режим
 замість посилання на медіафайл. Різні типи краще всього не змішувати один з одним, особливо Article з рештою.
 Розглянемо деякі з них окремо.
 
-![тип InlineQueryResultArticle](../images/ru/inline_mode/inline_articles.jpg)
+![тип InlineQueryResultArticle](../images/inline_mode/inline_articles.jpg)
 
 Мабуть, найчастіше використовуваний тип — це [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle)
 (на зображенні вверху). У всіх основних клієнтах виглядає як стос з прямокутних блоків, у яких завжди є 
@@ -78,7 +78,7 @@ description: Інлайн-режим
 * контакт
 * рахунок для оплати (invoice)
 
-![тип InlineQueryResultPhoto](../images/ru/inline_mode/inline_pictures.png)
+![тип InlineQueryResultPhoto](../images/inline_mode/inline_pictures.png)
 
 Решта типів відносяться до т.зв. «медіафайлів», які ми розглянемо на прикладі зображень. При відповіді набором 
 зображень дані вишикуються або вертикальними плитками, як на скриншоті вище, або прокручуваною горизонтальною 
@@ -120,7 +120,7 @@ description: Інлайн-режим
 особистий чат з ботом, замість поля введення буде кнопка «РОЗПОЧАТИ», а при натисканні боту прилетить повідомлення з текстом 
 `/start ТЕКСТ`, де замість ТЕКСТ — значення аргументу `switch_pm_parameter`.
 
-![Кнопка switch_pm](../images/ru/inline_mode/switch_pm_button.png)
+![Кнопка switch_pm](../images/inline_mode/switch_pm_button.png)
 
 Подібну штуку дуже зручно використовувати, якщо по конкретному запиту немає результатів або хочеться дати змогу 
 користувачеві швидко щось додати. Є й ще одна фіча, але її ми розглянемо пізніше у процесі розробки бота. До речі, 
@@ -503,7 +503,7 @@ async def save_image(message: Message, photo: PhotoSize, state: FSMContext):
 [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle). Усі необхідні 
 (та навіть додаткові) дані у нас вже є:
 
-![Вміст об'єкта InlineQueryResultArticle](../images/ru/inline_mode/article_content.png "Вміст об'єкта InlineQueryResultArticle")
+![Вміст об'єкта InlineQueryResultArticle](../images/inline_mode/article_content.png "Вміст об'єкта InlineQueryResultArticle")
 
 Для аргументу `input_message_content` напишемо просту вкладену функцію, яка буде повертати текст з урахуванням наявності або 
 відсутності опису:
@@ -555,11 +555,11 @@ async def show_user_links(inline_query: InlineQuery):
 
 Отримуємо в результаті (у другого запису був пропущений етап з описом `description`):
 
-![Перегляд посилань](../images/ru/inline_mode/our_links_result.png "Перегляд посилань")
+![Перегляд посилань](../images/inline_mode/our_links_result.png "Перегляд посилань")
 
 При натисканні вийде таке гарне повідомлення:
 
-![Результат у чаті](../images/ru/inline_mode/our_links_result_in_chat.png "Результат у чаті")
+![Результат у чаті](../images/inline_mode/our_links_result_in_chat.png "Результат у чаті")
 
 #### Зображення {: id="show-images" }
 
@@ -583,7 +583,7 @@ async def show_user_images(inline_query: InlineQuery):
 
 Ну й результат:
 
-![Відображення картинок в інлайн-режимі](../images/ru/inline_mode/our_images_result.png "Відображення картинок в інлайн-режимі")
+![Відображення картинок в інлайн-режимі](../images/inline_mode/our_images_result.png "Відображення картинок в інлайн-режимі")
 
 ### Видалення даних {: id="delete-data" }
 
@@ -630,7 +630,7 @@ async def cmd_delete(message: Message, state: FSMContext):
 При натисканні на таку кнопку підставляється потрібне значення в інлайн-режим, що одразу відкриє список посилань або 
 зображень (для демонстрації я тимчасово прибрав спливаюче меню, щоб були видні кнопки):
 
-![Кнопка switch_inline_query_current_chat](../images/ru/inline_mode/cmd_delete.png "Кнопка switch_inline_query_current_chat")
+![Кнопка switch_inline_query_current_chat](../images/inline_mode/cmd_delete.png "Кнопка switch_inline_query_current_chat")
 
 Якби ми використовували просто `switch_inline_query` замість `switch_inline_query_current_chat`, то Telegram запропонував би 
 обрати чат, у який користувач може писати, а потім підставив би вказаний текст там.
@@ -814,7 +814,7 @@ async def pagination_demo(
 Мало хто знає, але Telegram дозволяє збирати просту статистику за використанням бота в інлайн-режимі. Для початку 
 потрібно включити відповідну налаштування у @BotFather: `/mybots` - (вибрати бота) - Bot Settings - Inline Feedback:
 
-![Приклад роботи бота @imdb в інлайн-режимі](../images/ru/inline_mode/botfather_inline_feedback.png "Приклад роботи бота @imdb в інлайн-режимі")
+![Приклад роботи бота @imdb в інлайн-режимі](../images/inline_mode/botfather_inline_feedback.png "Приклад роботи бота @imdb в інлайн-режимі")
 
 Числа на кнопках означають _ймовірність_ отримання події [ChosenInlineResult](https://core.telegram.org/bots/api#choseninlineresult) 
 при виборі користувачем якогось об'єкта в інлайн-режимі. Так, наприклад, якщо встановлено значення **10%**, то при 

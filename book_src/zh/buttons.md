@@ -10,7 +10,7 @@ description: 回复键盘与内联键盘
 
 在本章中，我们将了解 Telegram 机器人的一项绝妙功能——按钮。首先，为了避免混淆，让我们确定命名。附在设备屏幕底部的按钮，我们将称为**普通**按钮，而直接附加到消息的按钮，我们将称为**内联**按钮。再看一遍图片：
 
-![两种类型的按钮](../images/ru/buttons/l03_1.png)
+![两种类型的按钮](../images/buttons/l03_1.png)
 
 ## 普通按钮 {: id="reply-buttons" }
 ### 按钮作为模板 {: id="reply-as-text" }
@@ -23,11 +23,11 @@ description: 回复键盘与内联键盘
 @dp.message(Command("start"))
 async def cmd_start(message: types.Message):
     kb = [
-        [types.KeyboardButton(text="С пюрешкой")],
-        [types.KeyboardButton(text="Без пюрешки")]
+        [types.KeyboardButton(text="配土豆泥")],
+        [types.KeyboardButton(text="不配土豆泥")]
     ]
     keyboard = types.ReplyKeyboardMarkup(keyboard=kb)
-    await message.answer("Как подавать котлеты?", reply_markup=keyboard)
+    await message.answer("肉饼要配什么？", reply_markup=keyboard)
 ```
 
 !!! info ""
@@ -37,7 +37,7 @@ async def cmd_start(message: types.Message):
 
 好的，让我们启动机器人并被巨大的按钮震撼：
 
-![非常大的普通按钮](../images/ru/buttons/l03_2.png)
+![非常大的普通按钮](../images/buttons/l03_2.png)
 
 看起来不太好。首先，我们想让按钮更小一点，其次，将它们放在水平方向。为什么它们会这么大呢？这是因为默认情况下，"按钮"键盘在智能手机上应该占用与常规字母键盘相同的空间。要缩小按钮，需要为键盘对象指定额外的 `resize_keyboard=True` 参数。
 但如何将垂直按钮替换为水平按钮呢？从 Bot API 的角度来看，键盘是一个[按钮的数组](https://core.telegram.org/bots/api#replykeyboardmarkup)，或者更简单地说，是行的数组。让我们重写代码以使其看起来更好，为了更加强调，我们还添加 `input_field_placeholder` 参数，当普通键盘处于活跃状态时，它将替换空输入行中的文本：
@@ -47,21 +47,21 @@ async def cmd_start(message: types.Message):
 async def cmd_start(message: types.Message):
     kb = [
         [
-            types.KeyboardButton(text="С пюрешкой"),
-            types.KeyboardButton(text="Без пюрешки")
+            types.KeyboardButton(text="配土豆泥"),
+            types.KeyboardButton(text="不配土豆泥")
         ],
     ]
     keyboard = types.ReplyKeyboardMarkup(
         keyboard=kb,
         resize_keyboard=True,
-        input_field_placeholder="Выберите способ подачи"
+        input_field_placeholder="请选择配菜"
     )
-    await message.answer("Как подавать котлеты?", reply_markup=keyboard)
+    await message.answer("肉饼要配什么？", reply_markup=keyboard)
 ```
 
 我们看到——确实很好看：
 
-![一行中的按钮](../images/ru/buttons/l03_3.png)
+![一行中的按钮](../images/buttons/l03_3.png)
 
 现在需要教会机器人对这些按钮的点击做出反应。如上所述，需要完全匹配文本。我们将使用 _魔法过滤器_ F 来做到这一点，我们将在[另一章](filters-and-middlewares.md#magic-filters)更详细地讨论它：
 
@@ -69,18 +69,18 @@ async def cmd_start(message: types.Message):
 # 新导入！
 from aiogram import F
 
-@dp.message(F.text.lower() == "с пюрешкой")
+@dp.message(F.text.lower() == "配土豆泥")
 async def with_puree(message: types.Message):
-    await message.reply("Отличный выбор!")
+    await message.reply("选得好！")
 
-@dp.message(F.text.lower() == "без пюрешки")
+@dp.message(F.text.lower() == "不配土豆泥")
 async def without_puree(message: types.Message):
-    await message.reply("Так невкусно!")
+    await message.reply("这样不好吃！")
 ```
 
-![对按钮点击的反应](../images/ru/buttons/l03_4.png)
+![对按钮点击的反应](../images/buttons/l03_4.png)
 
-要删除按钮，需要发送一条带有特殊"删除"键盘的新消息，类型为 `ReplyKeyboardRemove`。例如：`await message.reply("Отличный выбор!", reply_markup=types.ReplyKeyboardRemove())`
+要删除按钮，需要发送一条带有特殊"删除"键盘的新消息，类型为 `ReplyKeyboardRemove`。例如：`await message.reply("选得好！", reply_markup=types.ReplyKeyboardRemove())`
 
 ### 键盘生成器 {: id="reply-builder" }
 
@@ -104,12 +104,12 @@ async def reply_builder(message: types.Message):
         builder.add(types.KeyboardButton(text=str(i)))
     builder.adjust(4)
     await message.answer(
-        "Выберите число:",
+        "请选择数字：",
         reply_markup=builder.as_markup(resize_keyboard=True),
     )
 ```
 
-![键盘生成器的工作结果](../images/ru/buttons/reply_builder.png)
+![键盘生成器的工作结果](../images/buttons/reply_builder.png)
 
 
 !!! info ""
@@ -153,25 +153,25 @@ async def cmd_special_buttons(message: types.Message):
     # 从一个或多个按钮。例如，第一行
     # 将由两个按钮组成...
     builder.row(
-        types.KeyboardButton(text="Запросить геолокацию", request_location=True),
-        types.KeyboardButton(text="Запросить контакт", request_contact=True)
+        types.KeyboardButton(text="请求位置", request_location=True),
+        types.KeyboardButton(text="请求联系人", request_contact=True)
     )
     # ...第二行由一个组成...
     builder.row(types.KeyboardButton(
-        text="Создать викторину",
+        text="创建测验",
         request_poll=types.KeyboardButtonPollType(type="quiz"))
     )
     # ...第三行再次由两个组成
     builder.row(
         types.KeyboardButton(
-            text="Выбрать премиум пользователя",
+            text="选择 Premium 用户",
             request_user=types.KeyboardButtonRequestUser(
                 request_id=1,
                 user_is_premium=True
             )
         ),
         types.KeyboardButton(
-            text="Выбрать супергруппу с форумами",
+            text="选择启用了话题的超级群组",
             request_chat=types.KeyboardButtonRequestChat(
                 request_id=2,
                 chat_is_channel=False,
@@ -182,12 +182,12 @@ async def cmd_special_buttons(message: types.Message):
     # 暂时没有 WebApp，抱歉 :(
 
     await message.answer(
-        "Выберите действие:",
+        "请选择操作：",
         reply_markup=builder.as_markup(resize_keyboard=True),
     )
 ```
 
-![特殊的普通按钮](../images/ru/buttons/special_buttons.png)
+![特殊的普通按钮](../images/buttons/special_buttons.png)
 
 最后，两个处理下面两个按钮点击的处理器模板：
 
@@ -233,7 +233,7 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
         text="GitHub", url="https://github.com")
     )
     builder.row(types.InlineKeyboardButton(
-        text="Оф. канал Telegram",
+        text="Telegram 官方频道",
         url="tg://resolve?domain=telegram")
     )
 
@@ -243,12 +243,12 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
     chat_info = await bot.get_chat(user_id)
     if not chat_info.has_private_forwards:
         builder.row(types.InlineKeyboardButton(
-            text="Какой-то пользователь",
+            text="某位用户",
             url=f"tg://user?id={user_id}")
         )
 
     await message.answer(
-        'Выберите ссылку',
+        '请选择链接',
         reply_markup=builder.as_markup(),
     )
 ```
@@ -265,11 +265,11 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
 async def cmd_random(message: types.Message):
     builder = InlineKeyboardBuilder()
     builder.add(types.InlineKeyboardButton(
-        text="Нажми меня",
+        text="点我",
         callback_data="random_value")
     )
     await message.answer(
-        "Нажмите на кнопку, чтобы бот отправил число от 1 до 10",
+        "点击按钮，机器人会发送一个 1 至 10 之间的数字",
         reply_markup=builder.as_markup()
     )
 ```
@@ -282,7 +282,7 @@ async def send_random_value(callback: types.CallbackQuery):
     await callback.message.answer(str(randint(1, 10)))
 ```
 
-![对回调按钮点击的反应](../images/ru/buttons/l03_5.png)
+![对回调按钮点击的反应](../images/buttons/l03_5.png)
 
 哦，那些是什么时钟？事实证明，Telegram 服务器期望我们确认回调已交付，否则在 30 秒内会显示一个特殊的图标。要隐藏时钟，需要在回调上调用 `answer()` 方法（或使用 API 方法 `answer_callback_query()`）。通常，`answer()` 方法不需要传递任何内容，但可以调用一个特殊的窗口（从顶部弹出或覆盖屏幕）：
 
@@ -291,13 +291,13 @@ async def send_random_value(callback: types.CallbackQuery):
 async def send_random_value(callback: types.CallbackQuery):
     await callback.message.answer(str(randint(1, 10)))
     await callback.answer(
-        text="Спасибо, что воспользовались ботом!",
+        text="感谢使用本机器人！",
         show_alert=True
     )
     # 或简单的 await callback.answer()
 ```
 
-![点击回调按钮时的弹出窗口](../images/ru/buttons/l03_6.png)
+![点击回调按钮时的弹出窗口](../images/buttons/l03_6.png)
 
 读者可能会问：在处理的哪个阶段使用 `answer()` 方法回复回调？通常，主要是不要忘记通知 Telegram 已收到回调请求，但我建议在最后放置 `answer()` 调用，原因如下：如果在处理回调的过程中发生了错误，机器人遇到未处理的异常，用户会看到半分钟的旋转时钟，并理解出了问题。否则，时钟会消失，用户会留下不知道他们的请求是否成功执行的疑问。
 
@@ -322,7 +322,7 @@ def get_keyboard():
             types.InlineKeyboardButton(text="-1", callback_data="num_decr"),
             types.InlineKeyboardButton(text="+1", callback_data="num_incr")
         ],
-        [types.InlineKeyboardButton(text="Подтвердить", callback_data="num_finish")]
+        [types.InlineKeyboardButton(text="确认", callback_data="num_finish")]
     ]
     keyboard = types.InlineKeyboardMarkup(inline_keyboard=buttons)
     return keyboard
@@ -330,7 +330,7 @@ def get_keyboard():
 
 async def update_num_text(message: types.Message, new_value: int):
     await message.edit_text(
-        f"Укажите число: {new_value}",
+        f"请输入数字：{new_value}",
         reply_markup=get_keyboard()
     )
 
@@ -338,7 +338,7 @@ async def update_num_text(message: types.Message, new_value: int):
 @dp.message(Command("numbers"))
 async def cmd_numbers(message: types.Message):
     user_data[message.from_user.id] = 0
-    await message.answer("Укажите число: 0", reply_markup=get_keyboard())
+    await message.answer("请输入数字：0", reply_markup=get_keyboard())
 
     
 @dp.callback_query(F.data.startswith("num_"))
@@ -353,7 +353,7 @@ async def callbacks_num(callback: types.CallbackQuery):
         user_data[callback.from_user.id] = user_value-1
         await update_num_text(callback.message, user_value-1)
     elif action == "finish":
-        await callback.message.edit_text(f"Итого: {user_value}")
+        await callback.message.edit_text(f"总计：{user_value}")
 
     await callback.answer()
 ```
@@ -367,7 +367,7 @@ async def callbacks_num(callback: types.CallbackQuery):
 `Bad Request: message is not modified: specified new message content and reply markup are exactly the same 
 as a current content and reply markup of the message`
 
-![在某些情况下发生 BadRequest 错误](../images/ru/buttons/l03_8.png)
+![在某些情况下发生 BadRequest 错误](../images/buttons/l03_8.png)
 
 您可能会在开始时经常遇到这个错误，尝试编辑消息。一般来说，这样的错误通常表明在消息中生成/更新数据的逻辑存在问题，但有时，如上例所示，可能是预期的行为。
 
@@ -382,7 +382,7 @@ from aiogram.exceptions import TelegramBadRequest
 async def update_num_text(message: types.Message, new_value: int):
     with suppress(TelegramBadRequest):
         await message.edit_text(
-            f"Укажите число: {new_value}",
+            f"请输入数字：{new_value}",
             reply_markup=get_keyboard()
         )
 ```
@@ -426,7 +426,7 @@ def get_keyboard_fab():
         text="+2", callback_data=NumbersCallbackFactory(action="change", value=2)
     )
     builder.button(
-        text="Подтвердить", callback_data=NumbersCallbackFactory(action="finish")
+        text="确认", callback_data=NumbersCallbackFactory(action="finish")
     )
     # 每行排列 4 个按钮，得到 4 + 1
     builder.adjust(4)
@@ -439,14 +439,14 @@ def get_keyboard_fab():
 async def update_num_text_fab(message: types.Message, new_value: int):
     with suppress(TelegramBadRequest):
         await message.edit_text(
-            f"Укажите число: {new_value}",
+            f"请输入数字：{new_value}",
             reply_markup=get_keyboard_fab()
         )
 
 @dp.message(Command("numbers_fab"))
 async def cmd_numbers_fab(message: types.Message):
     user_data[message.from_user.id] = 0
-    await message.answer("Укажите число: 0", reply_markup=get_keyboard_fab())
+    await message.answer("请输入数字：0", reply_markup=get_keyboard_fab())
 ```
 
 最后，我们转向主要部分——处理回调。为此，需要将具有调用 `filter()` 方法的类传递给装饰器。还会出现一个名为 `callback_data` 的附加参数
@@ -466,7 +466,7 @@ async def callbacks_num_change_fab(
         await update_num_text_fab(callback.message, user_value + callback_data.value)
     # 如果需要固定数字
     else:
-        await callback.message.edit_text(f"Итого: {user_value}")
+        await callback.message.edit_text(f"总计：{user_value}")
     await callback.answer()
 ```
 
@@ -496,11 +496,11 @@ async def callbacks_num_finish_fab(callback: types.CallbackQuery):
     # 当前值
     user_value = user_data.get(callback.from_user.id, 0)
 
-    await callback.message.edit_text(f"Итого: {user_value}")
+    await callback.message.edit_text(f"总计：{user_value}")
     await callback.answer()
 ```
 
-![回调工厂](../images/ru/buttons/callback_factory.png)
+![回调工厂](../images/buttons/callback_factory.png)
 
 乍一看，我们所做的事情可能看起来很复杂，但实际上回调工厂允许创建高级回调按钮并方便地将代码分成逻辑实体。您可以在[扫雷游戏机器人](https://github.com/MasterGroosha/telegram-bombsweeper-bot)中看到实际应用的工厂，由您最喜爱的作者编写 :)
 
@@ -526,7 +526,7 @@ dp.callback_query.middleware(CallbackAnswerMiddleware())
 ```python
 dp.callback_query.middleware(
     CallbackAnswerMiddleware(
-        pre=True, text="Готово!", show_alert=True
+        pre=True, text="完成！", show_alert=True
     )
 )
 ```
@@ -541,9 +541,9 @@ from aiogram.utils.callback_answer import CallbackAnswer
 async def my_handler(callback: CallbackQuery, callback_answer: CallbackAnswer):
     ... # 这里有一些代码
     if <everything is ok>:
-        callback_answer.text = "Отлично!"
+        callback_answer.text = "太好了！"
     else:
-        callback_answer.text = "Что-то пошло не так. Попробуйте позже"
+        callback_answer.text = "出了点问题，请稍后再试"
         callback_answer.cache_time = 10
     ... # 这里有一些代码
 ```
@@ -559,7 +559,7 @@ from aiogram.utils.callback_answer import CallbackAnswer
 async def my_handler(callback: CallbackQuery, callback_answer: CallbackAnswer):
     ... # 这里有一些代码
     if <everything is ok>:
-        callback_answer.text = "Теперь этот текст будет видно!"
+        callback_answer.text = "现在能看到这段文字了！"
     ... # 这里有一些代码
 ```
 

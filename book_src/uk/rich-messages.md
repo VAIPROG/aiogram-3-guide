@@ -136,7 +136,7 @@ async def cmd_send_rich(
 * Примітка — справжня інтерактивна, працює в обох напрямках на якорях. 
 У тексті маркер це `<sup>`, всередині якого якір `<a name="ref-1">` (точка повернення) і посилання 
 `<a href="#note-1">1</a>` на текст примітки. У футері (пункт 5) все дзеркально. 
-Тег `<a>` з атрибутом name задає якір, а `<a href="#имя">` — посилання на нього всередині повідомлення 
+Тег `<a>` з атрибутом name задає якір, а `<a href="#name">` — посилання на нього всередині повідомлення
 (з пустим `<a href="#">` посилання веде на початок).
 * Таблиця — це тег `<table>` зі рядками `<tr>` і комірками `<td>`/`<th>` (заголовочні). 
 Вирівнювання задається атрибутом `align` (`left`/`center`/`right`), а для вертикального є `valign`. 
@@ -482,8 +482,8 @@ async def on_complete_checklist(
 3. Замість аргумента `text` передаємо `rich_message` з новим вмістом — звичайний `InputRichMessage`, 
    точно такий самий, як при відправленні.
 
-![Розширене повідомлення](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![Розширене повідомлення](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![Розширене повідомлення](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![Розширене повідомлення](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### Список завдань із блоків {: id="editing-blocks" }
 
@@ -664,7 +664,7 @@ async def cmd_send_rich_stream(
 
 Як це виглядає «у дії» на відео:
 
-![тип:відео](../images/ru/rich-messages/streaming_dark.mp4)
+![тип:відео](../images/rich-messages/streaming_dark.mp4)
 
 ### Зупинка генерації {: id="streaming-stop" }
 
@@ -720,7 +720,7 @@ async def on_generation_stopped(
 
 Не тільки текст — у RM можна вбудовувати медіа. Тут виникає неприємна особливість \nRich Messages: медіафайли не можна передавати через `file_id`, лише за HTTP(S)-посиланнями. 
 
-У Rich Markdown для медіафайлів підтримується стандартний Markdown-синтаксис: `![alt-текст](URL "title")`. Однак \nчастина з alt-текстом (в звичайному вебі він використовується в разі, коли медіафайл не завантажився або в режимі «тільки текст») \nу Telegram ніде не відображається, а видимий підпис потрібно задавати одразу після URL у лапках. \nВтім, подивіться приклад нижче — і все стане зрозуміло:
+У Rich Markdown для медіафайлів підтримується стандартний Markdown-синтаксис: `![alt](URL "title")`. Однак \nчастина з altом (в звичайному вебі він використовується в разі, коли медіафайл не завантажився або в режимі «тільки текст») \nу Telegram ніде не відображається, а видимий підпис потрібно задавати одразу після URL у лапках. \nВтім, подивіться приклад нижче — і все стане зрозуміло:
 
 ```python title="bot/handlers/rich_media.py"
 from aiogram import Router
@@ -762,8 +762,8 @@ async def cmd_send_rich_media(
 
 Верхня частина готового повідомлення на скріншоті:
 
-![Розширене повідомлення](../images/ru/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
-![Розширене повідомлення](../images/ru/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
+![Розширене повідомлення](../images/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
+![Розширене повідомлення](../images/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
 
 !!! note "Колаж, слайд-шоу та інші медіа"
     Кілька зображень підряд — це базовий випадок. Для тонкого керування компонуванням у Rich HTML є окремі
@@ -838,6 +838,8 @@ def flatten_text(node) -> str:
     # У кастомних емодзі немає вкладеного text, натомість є альтернативний текст
     if getattr(node, "type", None) == "custom_emoji":             # [3]
         return node.alternative_text
+    if getattr(node, "type", None) == "button":
+        return flatten_text(node.button.text)
     return flatten_text(getattr(node, "text", None))              # [4]
 
 
@@ -882,7 +884,7 @@ async def on_rich_message(
 6. Збираємо блоки в порядку їх появи.
 7. Збираємо всі заголовки в зміст. Одночасно видно, як `flatten_text` витягує текст із заголовка, 
    навіть якщо він обгорнутий у курсив або жирний.
-8. Якщо всередині є таблиця, дістаємо її перший рядок. Комірки лежать в `table.cells` як список списків (`строки → ячейки`), 
+8. Якщо всередині є таблиця, дістаємо її перший рядок. Комірки лежать в `table.cells` як список списків (`рядки → клітинки`),
    а текст комірки — знову дерево RichText.
 
 Якщо переслати боту його власний приклад із HTTP-котиками, то ви повинні побачити таке повідомлення:

@@ -16,7 +16,7 @@ In previous chapters, the bot and user communicated with each other independentl
 that allows a user to send information on their behalf, but with the help of a bot. This is called **inline mode**
 (Inline mode), and here's what it looks like in practice:
 
-![Example of @imdb bot working in inline mode](../images/ru/inline_mode/inline_demo.png)
+![Example of @imdb bot working in inline mode](../images/inline_mode/inline_demo.png)
 
 But how can such a feature be applied in practice? I propose to look at the names of some
 semi-official Telegram bots that have inline mode:
@@ -64,7 +64,7 @@ in fact there are 11, since the remaining ones are just the same types, but with
 instead of a link to a media file. It's best not to mix different types with each other, especially Article with the rest.
 Let's consider some of them separately.
 
-![InlineQueryResultArticle type](../images/ru/inline_mode/inline_articles.jpg)
+![InlineQueryResultArticle type](../images/inline_mode/inline_articles.jpg)
 
 Perhaps the most commonly used type is [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle)
 (shown in the image above). In all major clients, it looks like a stack of rectangular blocks, which always have
@@ -79,7 +79,7 @@ the `input_message_content` argument is sent (it's mandatory), which can have 5 
 * contact
 * invoice
 
-![InlineQueryResultPhoto type](../images/ru/inline_mode/inline_pictures.png)
+![InlineQueryResultPhoto type](../images/inline_mode/inline_pictures.png)
 
 The remaining types relate to so-called "media files", which we will consider using images as an example. When responding with a set
 of images, the data is arranged either as vertical tiles, as in the screenshot above, or as a scrollable horizontal
@@ -121,7 +121,7 @@ button with text from the `switch_pm_text` argument above them, clicking on whic
 private chat with the bot, instead of the input field there will be a "START" button, and when clicked the bot will receive a message with text
 `/start TEXT`, where instead of TEXT is the value of the `switch_pm_parameter` argument.
 
-![switch_pm button](../images/ru/inline_mode/switch_pm_button.png)
+![switch_pm button](../images/inline_mode/switch_pm_button.png)
 
 This is very convenient to use if there are no results for a specific query or you want to give the user an opportunity
 to quickly add something. There's one more feature, but we'll consider it later during bot development.
@@ -506,7 +506,7 @@ To respond with text messages we need to collect a list of objects with the type
 [InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle). We already have all the necessary
 (and even additional) data:
 
-![Contents of InlineQueryResultArticle object](../images/ru/inline_mode/article_content.png "Contents of InlineQueryResultArticle object")
+![Contents of InlineQueryResultArticle object](../images/inline_mode/article_content.png "Contents of InlineQueryResultArticle object")
 
 For the `input_message_content` argument, let's write a simple nested function that will return text taking into account the presence or
 absence of a description:
@@ -558,11 +558,11 @@ async def show_user_links(inline_query: InlineQuery):
 
 As a result we get (the second record skipped the description step):
 
-![Viewing links](../images/ru/inline_mode/our_links_result.png "Viewing links")
+![Viewing links](../images/inline_mode/our_links_result.png "Viewing links")
 
 When clicked, we get a nice message like this:
 
-![Result in chat](../images/ru/inline_mode/our_links_result_in_chat.png "Result in chat")
+![Result in chat](../images/inline_mode/our_links_result_in_chat.png "Result in chat")
 
 #### Images {: id="show-images" }
 
@@ -586,7 +586,7 @@ async def show_user_images(inline_query: InlineQuery):
 
 And here's the result:
 
-![Displaying pictures in inline mode](../images/ru/inline_mode/our_images_result.png "Displaying pictures in inline mode")
+![Displaying pictures in inline mode](../images/inline_mode/our_images_result.png "Displaying pictures in inline mode")
 
 ### Deleting data {: id="delete-data" }
 
@@ -633,7 +633,7 @@ async def cmd_delete(message: Message, state: FSMContext):
 When you click on such a button, the correct value is substituted in inline mode, which will immediately open a list of links or
 images (for demonstration, I removed the popup menu for now to show the buttons):
 
-![switch_inline_query_current_chat button](../images/ru/inline_mode/cmd_delete.png "switch_inline_query_current_chat button")
+![switch_inline_query_current_chat button](../images/inline_mode/cmd_delete.png "switch_inline_query_current_chat button")
 
 If we used `switch_inline_query` instead of `switch_inline_query_current_chat`, Telegram would offer
 to select a chat where the user can write, and then substitute the specified text there.
@@ -817,7 +817,7 @@ the 195th element, then the requests will stop.
 Few people know, but Telegram allows you to collect simple statistics on bot usage in inline mode. To start,
 you need to enable the corresponding setting with @BotFather: `/mybots` - (select bot) - Bot Settings - Inline Feedback:
 
-![Example of @imdb bot working in inline mode](../images/ru/inline_mode/botfather_inline_feedback.png "Example of @imdb bot working in inline mode")
+![Example of @imdb bot working in inline mode](../images/inline_mode/botfather_inline_feedback.png "Example of @imdb bot working in inline mode")
 
 The numbers on the buttons indicate the _probability_ of receiving a [ChosenInlineResult](https://core.telegram.org/bots/api#choseninlineresult) event
 when the user selects an object in inline mode. So, for example, if set to **10%**, then each time an object is selected there is a

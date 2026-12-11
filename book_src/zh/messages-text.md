@@ -38,9 +38,9 @@ async def current_time(message: Message):
 Telegram 命令以斜杠开头，后面最多有 32 个拉丁字母、数字或下划线。在群组中，`Command` 过滤器能识别 `/start@your_bot`，并跳过发给其他机器人的命令。
 
 ```python
-from aiogram.filters import Command, CommandObject
+from aiogram.filters import Command, CommandObject, CommandStart
 
-@router.message(Command("start"))
+@router.message(CommandStart(deep_link=False))
 async def start(message: Message):
     await message.answer("你好！")
 ```
@@ -179,15 +179,15 @@ from aiogram.filters import Command, CommandObject
 from aiogram.enums import ParseMode
 
 # 如果不指定过滤器 F.text，
-# 那么处理程序甚至会对带有标题 /test 的图片起作用
-@router.message(F.text, Command("test"))
+# 那么处理程序甚至会对带有标题 /formatting 的图片起作用
+@router.message(F.text, Command("formatting"))
 async def any_message(message: Message):
     await message.answer(
         "Hello, <b>world</b>!", 
         parse_mode=ParseMode.HTML
     )
     await message.answer(
-        "Hello, *world*\!", 
+        r"Hello, *world*\!",
         parse_mode=ParseMode.MARKDOWN_V2
     )
 ```
@@ -293,8 +293,8 @@ from aiogram.utils.formatting import (
     Bold, as_list, as_marked_section, as_key_value, HashTag
 )
 
-@router.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@router.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     content = as_list(
         as_marked_section(
             Bold("Success:"),
@@ -358,7 +358,7 @@ async def echo_with_time(message: Message):
 ## 处理 entities {: id="message-entities" }
 
 Telegram 大大简化了开发人员的生活，在其一方对用户消息进行预处理。例如，
-某些实体，如电子邮件、电话号码、用户名等，可以不用 [正则表达式](https://ru.wikipedia.org/wiki/Регулярные_выражения)
+某些实体，如电子邮件、电话号码、用户名等，可以不用 [正则表达式](https://zh.wikipedia.org/wiki/正则表达式)
 提取，而可以直接从对象 [Message](https://core.telegram.org/bots/api#message) 和
 `entities` 字段中提取，该字段包含 [MessageEntity](https://core.telegram.org/bots/api#messageentity)
 类型对象的数组。作为例子，让我们编写一个处理程序，从消息中提取链接、电子邮件和等宽文本（每个一个）。
@@ -384,10 +384,10 @@ async def extract_data(message: Message):
             # 正确
             data[item.type] = item.extract_from(message.text)
     await message.reply(
-        "Вот что я нашёл:\n"
+        "我找到了以下内容：\n"
         f"URL: {html.quote(data['url'])}\n"
         f"E-mail: {html.quote(data['email'])}\n"
-        f"Пароль: {html.quote(data['code'])}"
+        f"密码：{html.quote(data['code'])}"
     )
 ```
 

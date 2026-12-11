@@ -23,24 +23,24 @@ user_data = {}
 async def cmd_start(message: types.Message):
     kb = [
         [
-            types.KeyboardButton(text="配番茄酱"),
-            types.KeyboardButton(text="不配番茄酱")
+            types.KeyboardButton(text="配土豆泥"),
+            types.KeyboardButton(text="不配土豆泥")
         ],
     ]
     keyboard = types.ReplyKeyboardMarkup(
         keyboard=kb,
         resize_keyboard=True,
-        input_field_placeholder="选择配料方式"
+        input_field_placeholder="请选择配菜"
     )
-    await message.answer("炸肉饼怎么吃？", reply_markup=keyboard)
+    await message.answer("肉饼要配什么？", reply_markup=keyboard)
 
 
-@dp.message(F.text.lower() == "配番茄酱")
+@dp.message(F.text.lower() == "配土豆泥")
 async def with_puree(message: types.Message):
-    await message.reply("很棒的选择！", reply_markup=types.ReplyKeyboardRemove())
+    await message.reply("选得好！", reply_markup=types.ReplyKeyboardRemove())
 
 
-@dp.message(F.text.lower() == "不配番茄酱")
+@dp.message(F.text.lower() == "不配土豆泥")
 async def without_puree(message: types.Message):
     await message.reply("这样不好吃！")
 

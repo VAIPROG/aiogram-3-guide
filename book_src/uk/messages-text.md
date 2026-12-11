@@ -38,9 +38,9 @@ async def current_time(message: Message):
 Команда Telegram починається зі скісної риски й містить до 32 латинських літер, цифр або підкреслень. У групі фільтр `Command` розпізнає `/start@your_bot` та пропускає команди для інших ботів.
 
 ```python
-from aiogram.filters import Command, CommandObject
+from aiogram.filters import Command, CommandObject, CommandStart
 
-@router.message(Command("start"))
+@router.message(CommandStart(deep_link=False))
 async def start(message: Message):
     await message.answer("Вітаю!")
 ```
@@ -181,14 +181,14 @@ from aiogram.enums import ParseMode
 
 # Якщо не вказати фільтр F.text, 
 # то хендлер спрацює навіть на картинку з підписом /test
-@router.message(F.text, Command("test"))
+@router.message(F.text, Command("formatting"))
 async def any_message(message: Message):
     await message.answer(
         "Hello, <b>world</b>!", 
         parse_mode=ParseMode.HTML
     )
     await message.answer(
-        "Hello, *world*\!", 
+        r"Hello, *world*\!",
         parse_mode=ParseMode.MARKDOWN_V2
     )
 ```
@@ -296,8 +296,8 @@ from aiogram.utils.formatting import (
     Bold, as_list, as_marked_section, as_key_value, HashTag
 )
 
-@router.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@router.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     content = as_list(
         as_marked_section(
             Bold("Success:"),

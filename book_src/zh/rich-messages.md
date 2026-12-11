@@ -129,7 +129,7 @@ async def cmd_send_rich(
 * 标题使用常见标签 `<h1>`…`<h6>`，段落使用标签 `<p>`. 
 * 脚注是真正的交互式的，基于锚点实现双向跳转。 
 在正文中，标记是 `<sup>`，其内部有锚点 `<a name="ref-1">`（返回点）和指向脚注文本的链接 `<a href="#note-1">1</a>`。在页脚（第5项）一切则相反。 
-带有 name 属性的标签 `<a>` 定义锚点，而 `<a href="#имя">` 是指向该锚点的消息内链接 
+带有 name 属性的标签 `<a>` 定义锚点，而 `<a href="#name">` 是指向该锚点的消息内链接
 (当 `<a href="#">` 为空时，链接会跳到开头). 
 * 表格由标签 `<table>` 构成，包含行 `<tr>` 和单元格 `<td>`/`<th>`（表头单元格）。 
 对齐由属性 `align` 指定（`left`/`center`/`right`），垂直对齐则由 `valign` 控制。 
@@ -469,8 +469,8 @@ async def on_complete_checklist(
 2. 编辑 — 通过与普通消息相同的 `edit_text()`。由于我们没有传递 `reply_markup`，编辑后按钮会消失 — 所有事项已完成，已无可按。
 3. 我们不是传递参数 `text`，而是传入包含新内容的 `rich_message` —— 普通的 `InputRichMessage`，与发送时完全相同。
 
-![富消息](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![富消息](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![富消息](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![富消息](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### 用内容块更新清单 {: id="editing-blocks" }
 
@@ -647,7 +647,7 @@ async def cmd_send_rich_stream(
 
 在视频中动态演示如下：
 
-![类型:视频](../images/ru/rich-messages/streaming_dark.mp4)
+![类型:视频](../images/rich-messages/streaming_dark.mp4)
 
 ### 停止生成 {: id="streaming-stop" }
 
@@ -704,7 +704,7 @@ async def on_generation_stopped(
 文本并不限于此 — 可以在 RM 中嵌入媒体。这里出现了一个不太令人愉快的特性
 Rich Messages: 媒体文件不能通过 `file_id` 传输，只能通过 HTTP(S) 链接。
 
-在 Rich Markdown 中，对于媒体文件支持标准的 Markdown 语法: `![alt-текст](URL "title")`. 然而
+在 Rich Markdown 中，对于媒体文件支持标准的 Markdown 语法: `![alt](URL "title")`. 然而
 带有 alt 文本的部分（在普通网页上，当媒体文件未加载或处于“仅文本”模式时会使用）
 在 Telegram 中不会显示，且可见的说明需要在 URL 之后用引号立即指定。
 不过，看看下面的示例你就会明白：
@@ -748,8 +748,8 @@ async def cmd_send_rich_media(
 
 截图中成品消息的顶部:
 
-![富消息](../images/ru/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
-![富消息](../images/ru/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
+![富消息](../images/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
+![富消息](../images/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
 
 !!! note "拼贴、幻灯片和其他媒体"
     几张图片连在一起——这是基本情况。要在 Rich HTML 中精细控制布局，有单独的
@@ -822,6 +822,8 @@ def flatten_text(node) -> str:
     # 自定义表情没有嵌套的 text，但有替代文本
     if getattr(node, "type", None) == "custom_emoji":             # [3]
         return node.alternative_text
+    if getattr(node, "type", None) == "button":
+        return flatten_text(node.button.text)
     return flatten_text(getattr(node, "text", None))              # [4]
 
 
@@ -866,7 +868,7 @@ async def on_rich_message(
 6. 按出现顺序收集块。
 7. 将所有标题收集到目录中。顺便可以看到 `flatten_text` 如何从标题中提取文本，
    即使它被斜体或加粗包裹。
-8. 如果内部有表格，则取出它的第一行。单元格位于 `table.cells` 中，作为列表的列表（`строки → ячейки`），
+8. 如果内部有表格，则取出它的第一行。单元格位于 `table.cells` 中，作为列表的列表（`行 → 单元格`），
    而单元格的文本又是一个 RichText 树。
 
 如果把机器人转发它自己的带 HTTP 猫的示例，你应该会看到以下消息：

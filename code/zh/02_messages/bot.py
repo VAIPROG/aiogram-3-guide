@@ -24,10 +24,39 @@ dp = Dispatcher()
 logging.basicConfig(level=logging.INFO)
 
 
-@dp.message(Command("test"))
+@dp.message(F.text == "日期")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+
+@dp.message(F.text == "时间")
+async def current_time(message: Message):
+    await message.answer(datetime.now().strftime("%H:%M"))
+
+
+@dp.message(CommandStart(deep_link=False))
+async def start(message: Message):
+    await message.answer("你好！")
+
+
+@dp.message(CommandStart(
+    deep_link=True,
+    magic=F.args.regexp(re.compile(r"^secretfile_(?P<file_id>[0-9]{1,6})$"))
+))
+async def file_request(message: Message, command: CommandObject):
+    await message.answer(command.magic_result["file_id"])
+
+
+@dp.message(Command("answer_and_reply"))
+async def send(message: Message):
+    await message.answer("1")
+    await message.reply("2")
+    await message.bot.send_message(chat_id=message.chat.id, text="3")
+
+
+@dp.message(Command("formatting"))
 async def any_message(message: Message):
     await message.answer("你好，<b>世界</b>！", parse_mode=ParseMode.HTML)
-    await message.answer("你好，*世界*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer(r"你好，*世界*\!", parse_mode=ParseMode.MARKDOWN_V2)
     await message.answer("带有 <u>HTML 标记</u> 的消息")
     await message.answer("没有 <s>任何标记</s> 的消息", parse_mode=None)
 
@@ -40,8 +69,8 @@ async def cmd_hello(message: Message):
     )
 
 
-@dp.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@dp.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     content = as_list(
         as_marked_section(
             Bold("成功："),
@@ -68,8 +97,8 @@ async def cmd_advanced_example(message: Message):
     await message.answer(**content.as_kwargs())
 
 
-@dp.message(Command("settimer"))
-async def cmd_settimer(
+@dp.message(Command("set_timer"))
+async def cmd_set_timer(
         message: Message,
         command: CommandObject
 ):
@@ -87,7 +116,7 @@ async def cmd_settimer(
     except ValueError:
         await message.answer(
             "错误：命令格式不正确。例子：\n"
-            "/settimer <time> <message>"
+            "/set_timer <time> <message>"
         )
         return
     await message.answer(

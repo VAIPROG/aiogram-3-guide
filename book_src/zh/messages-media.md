@@ -95,7 +95,7 @@ async def send_gif(message: Message):
     )
 ```
 
-![媒体上方的标题](../images/ru/messages/caption_above_media.jpg)
+![媒体上方的标题](../images/messages/caption_above_media.jpg)
 
 ## 下载文件 {: id="downloading-media" }
 
@@ -187,7 +187,7 @@ async def cmd_album(message: Message):
 
 结果：
 
-![构建器的工作结果](../images/ru/messages/media_group_builder.png)
+![构建器的工作结果](../images/messages/media_group_builder.png)
 
 但下载相册就困难多了...如上所述，相册只是分组的单个消息，
 这意味着它们也以不同的更新的形式到达机器人。可能不存在 100% 可靠的方式
@@ -200,7 +200,7 @@ async def cmd_album(message: Message):
 
 Telegram 中的消息分为文本、媒体文件和服务（也称为辅助）。现在是时候讨论最后一个了。
 
-![服务消息](../images/ru/messages/service_messages.png)
+![服务消息](../images/messages/service_messages.png)
 
 尽管它们看起来不寻常，与它们的交互是有限的，但这仍然是具有自己的 ID
 甚至所有者的消息。值得注意的是，多年来服务消息的应用范围发生了变化，
@@ -219,7 +219,7 @@ async def somebody_added(message: Message):
         await message.reply(f"Hello, {user.full_name}")
 ```
 
-![添加了多个用户](../images/ru/messages/multiple_add.png)
+![添加了多个用户](../images/messages/multiple_add.png)
 
 重要的是要记住，`message.new_chat_members` 是一个列表，因为一个用户可以立即添加多个参与者。
 同时，不要混淆 `message.from_user` 和 `message.new_chat_members` 字段。

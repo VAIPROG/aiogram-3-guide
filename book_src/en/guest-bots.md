@@ -17,8 +17,8 @@ Guest mode allows bots to send messages in chats where they are not members. The
 * The bot receives the message it was invoked with directly and, if the user's message is a reply to some other message, it also receives that other message (i.e., the `message` will also contain `.reply_to_message`).
 * The bot can reply exactly once and only within a short time period.
 
-![Comparison of guest mode and inline mode](../images/ru/guest_bots/intro_dark.png#only-dark)
-![Comparison of guest mode and inline mode](../images/ru/guest_bots/intro_light.png#only-light)
+![Comparison of guest mode and inline mode](../images/guest_bots/intro_dark.png#only-dark)
+![Comparison of guest mode and inline mode](../images/guest_bots/intro_light.png#only-light)
 
 Visually and architecturally, guest mode and inline mode are related. Architecturally, Guest Mode looks like inline mode with one selection option, and the message is sent on behalf of the bot itself.
 
@@ -31,7 +31,7 @@ It is important to understand: guest mode does not give the invoked bot access t
 
 Let's move on to examples, of which there will be two today: one very simple for understanding the process, and another more complex with some AI features. But first, you need to enable guest mode support for the bot: open the web app of `@BotFather` (specifically the web app!), then select your bot from the list, open `Bot Settings`, and enable `Guest Chat Mode`:
 
-![Comparison of guest mode and inline mode](../images/ru/guest_bots/guest_chat_enable.png)
+![Comparison of guest mode and inline mode](../images/guest_bots/guest_chat_enable.png)
 
 
 ## Simple Example {: id="simple-example" }
@@ -69,7 +69,7 @@ _In the block below, you can switch between "handler only" and "complete example
 
 === "Complete Example"
     ```python title="simple_example.py"
-    --8<-- "code/10_guest_mode/simple_example.py"
+    --8<-- "code/en/10_guest_mode/simple_example.py"
     ```
 
 The numbers in the "handler only" block denote:
@@ -87,8 +87,8 @@ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run simple_example.p
 
 The result is shown in the screenshot below:
 
-![Simple example](../images/ru/guest_bots/simple_example_result_dark.png#only-dark)
-![Simple example](../images/ru/guest_bots/simple_example_result_light.png#only-light)
+![Simple example](../images/guest_bots/simple_example_result_dark.png#only-dark)
+![Simple example](../images/guest_bots/simple_example_result_light.png#only-light)
 
 
 ## Advanced Example {: id="advanced-example" }
@@ -101,7 +101,7 @@ One of the most important things is the prompt. Let's set the model context, tel
 
 ??? "Prompt text (click to expand)"
 
-    --8<-- "code/10_guest_mode/bot/system_prompt.txt"
+    --8<-- "code/en/10_guest_mode/bot/system_prompt.txt"
 
 Next, the function to get a response from the provider:
 
@@ -219,12 +219,12 @@ uv run -m bot
 
 Now you can test a couple of scenarios. For example, the bot can't read pictures, but can it roughly guess what's in them, having only a description?
 
-![The bot guessed the contents of an image from a description](../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark)
-![The bot guessed the contents of an image from a description](../images/ru/guest_bots/advanced_cloudflare_light.png#only-light)
+![The bot guessed the contents of an image from a description](../images/guest_bots/advanced_cloudflare_dark.png#only-dark)
+![The bot guessed the contents of an image from a description](../images/guest_bots/advanced_cloudflare_light.png#only-light)
 
 Well, that worked out pretty well. How about a message chain and a "sense" of time?
 
-![The bot knows the current date and Durov's age](../images/ru/guest_bots/advanced_durov_dark.png#only-dark)
-![The bot knows the current date and Durov's age](../images/ru/guest_bots/advanced_durov_light.png#only-light)
+![The bot knows the current date and Durov's age](../images/guest_bots/advanced_durov_dark.png#only-dark)
+![The bot knows the current date and Durov's age](../images/guest_bots/advanced_durov_light.png#only-light)
 
 That's also correct (this text was prepared on May 10, 2026). As you can see, even without advanced features like web search and tool calling, you can get a fairly useful everyday tool. This completes our introduction to guest mode for bots.

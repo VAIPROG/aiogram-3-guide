@@ -12,7 +12,7 @@ description: Кнопки
 плутанини, визначимося з назвами. То, що причеплюється до дна екрана вашого пристрою, будемо називати **звичайними** 
 кнопками, а то, що причеплюється безпосередньо до повідомлень, назвемо **інлайн**-кнопками. Ще раз картинкою:  
 
-![Два види кнопок](../images/ru/buttons/l03_1.png)
+![Два види кнопок](../images/buttons/l03_1.png)
 
 ## Звичайні кнопки {: id="reply-buttons" }
 ### Кнопки як шаблони {: id="reply-as-text" }
@@ -42,7 +42,7 @@ async def cmd_start(message: types.Message):
 
 Що ж, запустимо бота і здивуємося від величезних кнопок:
 
-![Дуже великі звичайні кнопки](../images/ru/buttons/l03_2.png)
+![Дуже великі звичайні кнопки](../images/buttons/l03_2.png)
 
 Якось некрасиво. По-перше, хочеться зробити кнопки менше, а по-друге, розташувати їх горизонтально.  
 Чому взагалі вони такі великі? Справа в тому, що за замовчуванням «кнопкова» клавіатура повинна займати на смартфонах стільки 
@@ -72,7 +72,7 @@ async def cmd_start(message: types.Message):
 
 Дивимося — дійсно красиво:
 
-![Кнопки в один ряд](../images/ru/buttons/l03_3.png)
+![Кнопки в один ряд](../images/buttons/l03_3.png)
 
 Залишилося навчити бота реагувати на натиск таких кнопок. Як уже було сказано вище, необхідно робити перевірку 
 на повне збігання тексту. Зробимо це за допомогою _магічного фільтра_ F, детальніше про який 
@@ -91,7 +91,7 @@ async def without_puree(message: types.Message):
     await message.reply("Так невкусно!")
 ```
 
-![Реакція на натиск кнопок](../images/ru/buttons/l03_4.png)
+![Реакція на натиск кнопок](../images/buttons/l03_4.png)
 
 Щоб видалити кнопки, необхідно відправити нове повідомлення зі спеціальною «видаляючою» клавіатурою типу 
 `ReplyKeyboardRemove`. Наприклад: `await message.reply("Отличный выбор!", reply_markup=types.ReplyKeyboardRemove())`
@@ -124,7 +124,7 @@ async def reply_builder(message: types.Message):
     )
 ```
 
-![Результат роботи збирача кнопок](../images/ru/buttons/reply_builder.png)
+![Результат роботи збирача кнопок](../images/buttons/reply_builder.png)
 
 
 !!! info ""
@@ -219,7 +219,7 @@ async def cmd_special_buttons(message: types.Message):
     )
 ```
 
-![Спеціальні звичайні кнопки](../images/ru/buttons/special_buttons.png)
+![Спеціальні звичайні кнопки](../images/buttons/special_buttons.png)
 
 Напоследок, два шаблони хендлерів на прийом натисків від нижніх двох кнопок:
 
@@ -330,7 +330,7 @@ async def send_random_value(callback: types.CallbackQuery):
     await callback.message.answer(str(randint(1, 10)))
 ```
 
-![Реакція на натиск колбек-кнопки](../images/ru/buttons/l03_5.png)
+![Реакція на натиск колбек-кнопки](../images/buttons/l03_5.png)
 
 Ой, а що це за годинник? Виявляється, сервер Telegram чекає від нас підтвердження про доставку колбека, інакше протягом 30 
 секунд буде показувати спеціальну іконку. Щоб сховати годинник, потрібно викликати метод `answer()` у колбека (або використати 
@@ -348,7 +348,7 @@ async def send_random_value(callback: types.CallbackQuery):
     # или просто await callback.answer()
 ```
 
-![Вспливаюче вікно при натиску на колбек-кнопку](../images/ru/buttons/l03_6.png)
+![Вспливаюче вікно при натиску на колбек-кнопку](../images/buttons/l03_6.png)
 
 У читача може виникнути питання: в який момент обробки відповідати на колбек методом `answer()`? У загальному випадку, головне — просто не забути повідомити Telegram про отримання колбек-запиту, але я рекомендую ставити 
     виклик `answer()` в самому кінці, і ось чому: якщо раптом у процесі обробки колбека статись якась помилка і 
@@ -429,7 +429,7 @@ async def callbacks_num(callback: types.CallbackQuery):
 `Bad Request: message is not modified: specified new message content and reply markup are exactly the same 
 as a current content and reply markup of the message`
 
-![Помилка BadRequest при певних обставинах](../images/ru/buttons/l03_8.png)
+![Помилка BadRequest при певних обставинах](../images/buttons/l03_8.png)
 
 З цією помилкою ви, швидше за все, поначалу часто стикатися, намагаючись редагувати повідомлення. 
 Взагалі, подібна помилка часто говорить про проблеми з логікою генерації/оновлення даних у повідомленні, але іноді, 
@@ -582,7 +582,7 @@ async def callbacks_num_finish_fab(callback: types.CallbackQuery):
     await callback.answer()
 ```
 
-![Фабрика колбеків](../images/ru/buttons/callback_factory.png)
+![Фабрика колбеків](../images/buttons/callback_factory.png)
 
 На перший погляд те, що ми зробили, може здатися складним, але насправді фабрика колбеків дозволяє 
 створювати продвинуті колбек-кнопки і зручно дробити код на логічні сутності. Побачити застосування фабрики 

@@ -214,7 +214,7 @@ if __name__ == "__main__":
 
 Перевіряємо:
 
-![Робота фільтра в групі](../images/ru/filters-and-middlewares/group_filter.png)
+![Робота фільтра в групі](../images/filters-and-middlewares/group_filter.png)
 
 Вроді всього добре, але що, якщо у нас буде не 2 хендлери, а 10? Доведеться кожному указувати наш 
 фільтр і ніде не забути. На щастя, фільтри можна чіплятися прямо на роутери! У цьому разі перевірка 
@@ -325,7 +325,7 @@ async def message_with_usernames(
 який навішаний цей фільтр, можна додати аргумент з точно таким самим названием у функцію-обробник. Готово! 
 Тепер немає потреби ще раз парсити все повідомлення й знову витягувати список юзернеймів: 
 
-![Перерахуємо витягнені юзернейми](../images/ru/filters-and-middlewares/data_propagation_in_filter.png)
+![Перерахуємо витягнені юзернейми](../images/filters-and-middlewares/data_propagation_in_filter.png)
 
 ### Магічні фільтри {: id="magic-filters" }
 
@@ -539,7 +539,7 @@ if __name__ == "__main__":
 [іншому розділі](https://docs.aiogram.dev/en/dev-3.x/dispatcher/middlewares.html#basics) і подивимося на 
 наступне зображення:
 
-![«цибулька» з мідлварів](../images/ru/filters-and-middlewares/middlewares_structure.png)
+![«цибулька» з мідлварів](../images/filters-and-middlewares/middlewares_structure.png)
 
 Виявляється, мідлварів два види: зовнішні (outer) й внутрішні (inner або просто «мідлвари»). Яка різниця? 
 Outer виконуються до початку перевірки фільтрами, а inner — після. На практиці це означає, що повідомлення/колбек/інлайн-запит, 
@@ -757,7 +757,7 @@ async def main():
 
 Ось які результати вийшли в листопаді (11-й місяць):
 
-![У кого-то місяць щасливий, а у кого-то не дуже](../images/ru/filters-and-middlewares/happymonth.png)
+![У кого-то місяць щасливий, а у кого-то не дуже](../images/filters-and-middlewares/happymonth.png)
 
 #### Ніяких колбеків у вихідні! {: id="no-callbacks-on-weekend" }
 

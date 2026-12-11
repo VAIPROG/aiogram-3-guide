@@ -33,17 +33,46 @@ dp = Dispatcher()
 logging.basicConfig(level=logging.INFO)
 
 
-@dp.message(Command("test"))
+@dp.message(F.text == "Date")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+
+@dp.message(F.text == "Time")
+async def current_time(message: Message):
+    await message.answer(datetime.now().strftime("%H:%M"))
+
+
+@dp.message(CommandStart(deep_link=False))
+async def start(message: Message):
+    await message.answer("Hello!")
+
+
+@dp.message(CommandStart(
+    deep_link=True,
+    magic=F.args.regexp(re.compile(r"^secretfile_(?P<file_id>[0-9]{1,6})$"))
+))
+async def file_request(message: Message, command: CommandObject):
+    await message.answer(command.magic_result["file_id"])
+
+
+@dp.message(Command("answer_and_reply"))
+async def send(message: Message):
+    await message.answer("1")
+    await message.reply("2")
+    await message.bot.send_message(chat_id=message.chat.id, text="3")
+
+
+@dp.message(Command("formatting"))
 async def any_message(message: Message):
     """
-    Handler for /test command - demonstrates different parse modes
+    Handler for /formatting command - demonstrates different parse modes
     Shows how the same text is rendered with different formatting
     """
     # HTML formatting (bold text)
     await message.answer("Hello, <b>world</b>!", parse_mode=ParseMode.HTML)
     
     # Markdown V2 formatting (bold text with escaped exclamation mark)
-    await message.answer("Hello, *world*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer(r"Hello, *world*\!", parse_mode=ParseMode.MARKDOWN_V2)
     
     # HTML formatting using bot's default parse mode (HTML)
     await message.answer("Message with <u>HTML markup</u>")
@@ -64,10 +93,10 @@ async def cmd_hello(message: Message):
     )
 
 
-@dp.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@dp.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     """
-    Handler for /advanced_example command - demonstrates advanced text formatting
+    Handler for /advanced_formatting command - demonstrates advanced text formatting
     Uses aiogram's formatting utilities to create structured messages
     """
     # Create structured content using formatting utilities
@@ -101,14 +130,14 @@ async def cmd_advanced_example(message: Message):
     await message.answer(**content.as_kwargs())
 
 
-@dp.message(Command("settimer"))
-async def cmd_settimer(
+@dp.message(Command("set_timer"))
+async def cmd_set_timer(
         message: Message,
         command: CommandObject  # CommandObject contains command arguments
 ):
     """
-    Handler for /settimer command - demonstrates command argument parsing
-    Expected format: /settimer <time> <message>
+    Handler for /set_timer command - demonstrates command argument parsing
+    Expected format: /set_timer <time> <message>
     """
     # Check if any arguments were provided
     # If no arguments are passed, then command.args will be None
@@ -125,7 +154,7 @@ async def cmd_settimer(
     except ValueError:
         await message.answer(
             "Error: incorrect command format. Example:\n"
-            "/settimer <time> <message>"
+            "/set_timer <time> <message>"
         )
         return
     

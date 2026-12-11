@@ -97,7 +97,7 @@ async def send_gif(message: Message):
     )
 ```
 
-![підпис над анімацією](../images/ru/messages/caption_above_media.jpg)
+![підпис над анімацією](../images/messages/caption_above_media.jpg)
 
 ## Скачування файлів {: id="downloading-media" }
 
@@ -190,7 +190,7 @@ async def cmd_album(message: Message):
 
 Результат: 
 
-![Результат роботи білдера](../images/ru/messages/media_group_builder.png)
+![Результат роботи білдера](../images/messages/media_group_builder.png)
 
 А ось зі скачуванням альбомів все набагато гірше... Як уже було сказано вище, альбоми — це просто згруповані 
 окремі повідомлення, а це значить, що боту вони прилітають також у різних апдейтах. Навряд чи існує 100% надійний 
@@ -203,7 +203,7 @@ async def cmd_album(message: Message):
 Повідомлення в Telegram діляться на текстові, медіафайли та служебні (вони ж — сервісні). 
 Настав час поговорити про останні.
 
-![Сервісні повідомлення](../images/ru/messages/service_messages.png)
+![Сервісні повідомлення](../images/messages/service_messages.png)
 
 Незважаючи на те, що вони виглядають незвично і взаємодія з ними обмежена, це все ще 
 повідомлення, у яких є свої айдишники та навіть власник. Варто зазначити, що спектр застосування 
@@ -223,7 +223,7 @@ async def somebody_added(message: Message):
         await message.reply(f"Привіт, {user.full_name}")
 ```
 
-![Додано кілька юзерів](../images/ru/messages/multiple_add.png)
+![Додано кілька юзерів](../images/messages/multiple_add.png)
 
 Важливо пам'ятати, що `message.new_chat_members` є списком, тому що один користувач може 
 додати відразу кількох учасників. Також не надо плутати поля `message.from_user` та 

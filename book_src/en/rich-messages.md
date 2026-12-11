@@ -117,7 +117,7 @@ What's happening here:
 * The footnote is a real interactive one, working both ways via anchors.
   In the text the marker is `<sup>`, inside which there is an anchor `<a name="ref-1">` (return point) and a link
   `<a href="#note-1">1</a>` to the footnote text. In the footer (item 5) everything is mirrored.
-  The tag `<a>` with the name attribute defines an anchor, and `<a href="#имя">` is the link to it inside the message
+  The tag `<a>` with the name attribute defines an anchor, and `<a href="#name">` is the link to it inside the message
   (with an empty `<a href="#">` the link goes to the top).
 * A table is the `<table>` tag with rows `<tr>` and cells `<td>`/`<th>` (header cells).
   Alignment is set by the `align` attribute (`left`/`center`/`right`), and for vertical alignment there is `valign`.
@@ -462,8 +462,8 @@ Step by step:
 3. Instead of the `text` argument we pass `rich_message` with the new content — a regular `InputRichMessage`,
    exactly the same as when sending.
 
-![Rich Message](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![Rich Message](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![Rich Message](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![Rich Message](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### A checklist built from blocks {: id="editing-blocks" }
 
@@ -643,7 +643,7 @@ and not an `Message` object — after all, this is not a real message but a prev
 
 How this looks "in action" on video:
 
-![type:video](../images/ru/rich-messages/streaming_dark.mp4)
+![type:video](../images/rich-messages/streaming_dark.mp4)
 
 ### Stopping generation {: id="streaming-stop" }
 
@@ -699,7 +699,7 @@ async def on_generation_stopped(
 
 It's not limited to text — you can embed media inside an RM. Here an unpleasant peculiarity of Rich Messages appears: media files cannot be sent via `file_id`, only via HTTP(S) links.
 
-Rich Markdown supports the standard Markdown syntax for media files: `![alt-текст](URL "title")`. However, the alt-text part (on the regular web it's used when a media file fails to load or in "text-only" mode) is not displayed anywhere in Telegram, and the visible caption must be specified immediately after the URL in quotes. Anyway, look at the example below and you'll understand:
+Rich Markdown supports the standard Markdown syntax for media files: `![alt](URL "title")`. However, the alt-text part (on the regular web it's used when a media file fails to load or in "text-only" mode) is not displayed anywhere in Telegram, and the visible caption must be specified immediately after the URL in quotes. Anyway, look at the example below and you'll understand:
 
 ```python title="bot/handlers/rich_media.py"
 from aiogram import Router
@@ -740,8 +740,8 @@ async def cmd_send_rich_media(
 
 The top part of the finished message in the screenshot:
 
-![Rich Message](../images/ru/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
-![Rich Message](../images/ru/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
+![Rich Message](../images/rich-messages/sendrichmedia_dark.png#only-dark){ width="500" }
+![Rich Message](../images/rich-messages/sendrichmedia_light.png#only-light){ width="500" }
 
 !!! note "Collage, slideshow and other media"
     Several images in a row are the basic case. For fine-grained layout control in Rich HTML there are separate tags: `<photo>`, `<video>` and `<audio>` for single media, as well as custom `<tg-collage>` (collage) and
@@ -811,6 +811,8 @@ def flatten_text(node) -> str:
     # Custom emojis don't have nested text, but they have alternative text
     if getattr(node, "type", None) == "custom_emoji":             # [3]
         return node.alternative_text
+    if getattr(node, "type", None) == "button":
+        return flatten_text(node.button.text)
     return flatten_text(getattr(node, "text", None))              # [4]
 
 
@@ -855,7 +857,7 @@ Let's go over the key points:
 6. Collect blocks in the order they appear.
 7. Gather all headings into a table of contents. You can also see how `flatten_text` extracts text from a heading,
    even if it's wrapped in italic or bold.
-8. If there's a table inside, extract its first row. Cells are stored in `table.cells` as a list of lists (`строки → ячейки`),
+8. If there's a table inside, extract its first row. Cells are stored in `table.cells` as a list of lists (`rows → cells`),
    and a cell's text is again a RichText tree.
 
 If you forward the bot its own example with HTTP-kitties, you should see the following message:

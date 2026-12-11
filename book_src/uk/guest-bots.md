@@ -19,8 +19,8 @@ description: Гостьовий режим (Guest mode)
 є відповіддю (reply) на якесь інше повідомлення, то ще й те саме інше повідомлення (тобто у `message` буде ще `.reply_to_message`).
 * Бот може відповісти рівно один раз і лише протягом невеликого періоду часу.
 
-![Порівняння гостьового режиму та інлайн-режиму](../images/ru/guest_bots/intro_dark.png#only-dark)
-![Порівняння гостьового режиму та інлайн-режиму](../images/ru/guest_bots/intro_light.png#only-light)
+![Порівняння гостьового режиму та інлайн-режиму](../images/guest_bots/intro_dark.png#only-dark)
+![Порівняння гостьового режиму та інлайн-режиму](../images/guest_bots/intro_light.png#only-light)
 
 Візуально й архітектурно гостьовий режим та інлайн-режим є родичами. Архітектурно Guest Mode 
 виглядає як інлайн-режим з одним варіантом вибору, а повідомлення відправляється від імені самого бота.
@@ -52,7 +52,7 @@ description: Гостьовий режим (Guest mode)
 з деякими AI-фішками. Але спочатку потрібно боту увімкнути підтримку гостьового режиму: відкрийте веб-додаток у `@BotFather` 
 (саме веб-додаток!), потім виберіть зі списку свого бота, відкрийте `Bot Settings` та увімкніть `Guest Chat Mode`:
 
-![Порівняння гостьового режиму та інлайн-режиму](../images/ru/guest_bots/guest_chat_enable.png)
+![Порівняння гостьового режиму та інлайн-режиму](../images/guest_bots/guest_chat_enable.png)
 
 
 ## Простий приклад {: id="simple-example" }
@@ -91,7 +91,7 @@ _У блоці нижче ви можете перемикатися між ре
 
 === "Приклад цілком"
     ```python title="simple_example.py"
-    --8<-- "code/10_guest_mode/simple_example.py"
+    --8<-- "code/uk/10_guest_mode/simple_example.py"
     ```
 
 Цифрами в блоці «тільки хендлер» позначені:
@@ -114,8 +114,8 @@ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run simple_example.p
 
 Результат – на скриншоті нижче:
 
-![Простий приклад](../images/ru/guest_bots/simple_example_result_dark.png#only-dark)
-![Простий приклад](../images/ru/guest_bots/simple_example_result_light.png#only-light)
+![Простий приклад](../images/guest_bots/simple_example_result_dark.png#only-dark)
+![Простий приклад](../images/guest_bots/simple_example_result_light.png#only-light)
 
 
 ## Продвинутий приклад {: id="advanced-example" }
@@ -138,7 +138,7 @@ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run simple_example.p
 
 ??? "Текст промта (натисніть, щоб розгорнути)"
 
-    --8<-- "code/10_guest_mode/bot/system_prompt.txt"
+    --8<-- "code/uk/10_guest_mode/bot/system_prompt.txt"
 
 Далі функція для отримання відповіді від провайдера:
 
@@ -266,12 +266,12 @@ uv run -m bot
 Тепер можна перевірити пару сценаріїв. Наприклад, бот не вміє читати картинки, але чи може він приблизно 
 здогадатися, що там, маючи лиш опис?
 
-![Бот здогадався про вміст картинки за описом](../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark)
-![Бот здогадався про вміст картинки за описом](../images/ru/guest_bots/advanced_cloudflare_light.png#only-light)
+![Бот здогадався про вміст картинки за описом](../images/guest_bots/advanced_cloudflare_dark.png#only-dark)
+![Бот здогадався про вміст картинки за описом](../images/guest_bots/advanced_cloudflare_light.png#only-light)
 
 Що ж, цілком собі вийшло. А як у нього справи з ланцюжком повідомлень та з «чутливістю» часу?
 
-![Бот знає поточну дату та вік Дурова](../images/ru/guest_bots/advanced_durov_dark.png#only-dark)
-![Бот знає поточну дату та вік Дурова](../images/ru/guest_bots/advanced_durov_light.png#only-light)
+![Бот знає поточну дату та вік Дурова](../images/guest_bots/advanced_durov_dark.png#only-dark)
+![Бот знає поточну дату та вік Дурова](../images/guest_bots/advanced_durov_light.png#only-light)
 
 Теж коректно (цей текст готувався 10 травня 2026 року). Як бачите, навіть без продвинутих штук, типу веб-пошуку та tool calling, можна отримати доволі корисний у побуті інструмент. На цьому знайомство з гостьовим режимом ботів підходить до кінця.

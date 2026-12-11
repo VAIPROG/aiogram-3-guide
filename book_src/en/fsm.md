@@ -14,7 +14,7 @@ In this chapter, we'll discuss another important bot capability: the **dialog sy
 
 Now imagine a step-by-step flow: the bot "activates" a state where it waits for specific information from a specific user. At each step, the input is validated. If there's an error (for example, if the user says they're 250 years old), the bot requests new input. By `/cancel`, the process stops and the bot returns to normal mode. Look at the diagram below:
 
-![A process consisting of three steps](../images/ru/fsm/l04_1.svg)
+![A process consisting of three steps](../images/fsm/l04_1.svg)
 
 The **green** arrows represent transitions between steps without errors. The **blue** arrows represent staying in the current state and waiting for a corrected entry (for example, if the user provides an invalid age). The **red** arrows represent exiting the entire process due to `/cancel` or similar cancellation commands.
 
@@ -360,7 +360,7 @@ async def main():
 
 After running the bot, let's ask people in the group to interact with it:
 
-![All users are the same to the bot](../images/ru/fsm/fsm_chat_strategy.png)
+![All users are the same to the bot](../images/fsm/fsm_chat_strategy.png)
 
 Looks strange, right?
 

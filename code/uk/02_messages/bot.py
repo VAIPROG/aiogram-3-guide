@@ -33,17 +33,46 @@ dp = Dispatcher()
 logging.basicConfig(level=logging.INFO)
 
 
-@dp.message(Command("test"))
+@dp.message(F.text == "Дата")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+
+@dp.message(F.text == "Час")
+async def current_time(message: Message):
+    await message.answer(datetime.now().strftime("%H:%M"))
+
+
+@dp.message(CommandStart(deep_link=False))
+async def start(message: Message):
+    await message.answer("Вітаю!")
+
+
+@dp.message(CommandStart(
+    deep_link=True,
+    magic=F.args.regexp(re.compile(r"^secretfile_(?P<file_id>[0-9]{1,6})$"))
+))
+async def file_request(message: Message, command: CommandObject):
+    await message.answer(command.magic_result["file_id"])
+
+
+@dp.message(Command("answer_and_reply"))
+async def send(message: Message):
+    await message.answer("1")
+    await message.reply("2")
+    await message.bot.send_message(chat_id=message.chat.id, text="3")
+
+
+@dp.message(Command("formatting"))
 async def any_message(message: Message):
     """
-    Обробник команди /test - демонструє різні режими парсингу
+    Обробник команди /formatting - демонструє різні режими парсингу
     Показує, як один і той же текст відображається з різним форматуванням
     """
     # HTML форматування (жирний текст)
     await message.answer("Привіт, <b>світе</b>!", parse_mode=ParseMode.HTML)
     
     # Markdown V2 форматування (жирний текст з екранованим знаком оклику)
-    await message.answer("Привіт, *світе*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer(r"Привіт, *світе*\!", parse_mode=ParseMode.MARKDOWN_V2)
     
     # HTML форматування з використанням режиму парсингу бота за замовчуванням (HTML)
     await message.answer("Повідомлення з <u>HTML розміткою</u>")
@@ -64,10 +93,10 @@ async def cmd_hello(message: Message):
     )
 
 
-@dp.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@dp.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     """
-    Обробник команди /advanced_example - демонструє розширене форматування тексту
+    Обробник команди /advanced_formatting - демонструє розширене форматування тексту
     Використовує утиліти форматування aiogram для створення структурованих повідомлень
     """
     # Створення структурованого контенту з використанням утиліт форматування
@@ -101,14 +130,14 @@ async def cmd_advanced_example(message: Message):
     await message.answer(**content.as_kwargs())
 
 
-@dp.message(Command("settimer"))
-async def cmd_settimer(
+@dp.message(Command("set_timer"))
+async def cmd_set_timer(
         message: Message,
         command: CommandObject  # CommandObject містить аргументи команди
 ):
     """
-    Обробник команди /settimer - демонструє парсинг аргументів команди
-    Очікуваний формат: /settimer <час> <повідомлення>
+    Обробник команди /set_timer - демонструє парсинг аргументів команди
+    Очікуваний формат: /set_timer <час> <повідомлення>
     """
     # Перевірка, чи були надані якісь аргументи
     # Якщо аргументи не передані, то command.args буде None
@@ -125,7 +154,7 @@ async def cmd_settimer(
     except ValueError:
         await message.answer(
             "Помилка: неправильний формат команди. Приклад:\n"
-            "/settimer <час> <повідомлення>"
+            "/set_timer <час> <повідомлення>"
         )
         return
     

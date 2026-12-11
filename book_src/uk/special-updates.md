@@ -107,7 +107,7 @@ Insomnia/Postman та перейдемо по посиланню `https://api.te
 
 Отже, ось що приходить боту, коли хтось його блокує:
 
-![Користувач заблокував бота](../images/ru/special-updates/my_chat_member-blocked.png)
+![Користувач заблокував бота](../images/special-updates/my_chat_member-blocked.png)
 
 На що варто звернути увагу:
 
@@ -121,7 +121,7 @@ Insomnia/Postman та перейдемо по посиланню `https://api.te
 Тобто бот в приватному чаті з Groosha здійснив перехід свого стану з "member" в "kicked". Тепер подивимося, що прийшло від 
 Telegram після розблокування:
 
-![Користувач розблокував бота](../images/ru/special-updates/my_chat_member-unblocked.png)
+![Користувач розблокував бота](../images/special-updates/my_chat_member-unblocked.png)
 
 Цей снімок екрана схожий на попередній, але якщо придивитися, то можна помітити різницю: інший `update_id` 
 (збільшився на одиницю), а також статуси ДО та ПІСЛЯ поміняліся місцями. Бот в приватному чаті з Groosha здійснив перехід 
@@ -187,7 +187,7 @@ async def cmd_users(message: Message):
 
 І ось як це виглядає на практиці:
 
-![type:video](../images/ru/special-updates/my_chat_member_video.mp4)
+![type:video](../images/special-updates/my_chat_member_video.mp4)
 
 ### Додавання в групу {: id="bot-added-to-group" }
 
@@ -332,7 +332,7 @@ async def bot_added_as_member(event: ChatMemberUpdated, bot: Bot):
 зі своїм ботом [@my_id_bot](https://t.me/my_id_bot), а потім додав туди тестового бота з кодом, описаним вище. 
 Увага на картинку:
 
-![конвертація групи в супергрупу](../images/ru/special-updates/group_supergroup.png)
+![конвертація групи в супергрупу](../images/special-updates/group_supergroup.png)
 
 Ой, чомусь бот відреагував так, ніби його щойно додали, хоча начебто нічого не змінилося. 
 Насправді конвертація групи в супергрупу для бота виглядає як додавання в новий чат. На щастя, в 
@@ -533,15 +533,15 @@ if __name__ == '__main__':
 
 Тепер подивимося, що в результаті вийшло. Пробуємо викликати команду `/ban` не-адміном:
 
-![У користувача недостатньо прав](../images/ru/special-updates/ban_insufficient_rights.png)
+![У користувача недостатньо прав](../images/special-updates/ban_insufficient_rights.png)
 
 Йдемо в параметри групи та призначаємо Артура адміністратором (бот побачить зміну та повідомить про це в чаті):
 
-![Тепер прав достатньо](../images/ru/special-updates/ban_ok.png)
+![Тепер прав достатньо](../images/special-updates/ban_ok.png)
 
 Візьмемо права адміна у підопічного пацієнта та попросимо його ще раз викликати команду `/ban`:
 
-![Прав знову недостатньо](../images/ru/special-updates/ban_insufficient_again.png)
+![Прав знову недостатньо](../images/special-updates/ban_insufficient_again.png)
 
 Тепер ви знаєте, як працювати з цими «невидимими» оновленнями, ура! На закінчення рекомендую ознайомитися 
 з [ще одним демонстраційним ботом](https://github.com/MasterGroosha/telegram-report-bot), у якому 

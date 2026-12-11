@@ -69,7 +69,7 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 def get_yes_no_kb() -> ReplyKeyboardMarkup:
     kb = ReplyKeyboardBuilder()
     kb.button(text="Да")
-    kb.button(text="Нет")
+    kb.button(text="否")
     kb.adjust(2)
     return kb.as_markup(resize_keyboard=True)
 ```
@@ -89,21 +89,21 @@ router = Router()  # [1]
 @router.message(Command("start"))  # [2]
 async def cmd_start(message: Message):
     await message.answer(
-        "Вы довольны своей работой?",
+        "你对自己的工作满意吗？",
         reply_markup=get_yes_no_kb()
     )
 
 @router.message(F.text.lower() == "да")
 async def answer_yes(message: Message):
     await message.answer(
-        "Это здорово!",
+        "太好了！",
         reply_markup=ReplyKeyboardRemove()
     )
 
-@router.message(F.text.lower() == "нет")
+@router.message(F.text.lower() == "否")
 async def answer_no(message: Message):
     await message.answer(
-        "Жаль...",
+        "真遗憾……",
         reply_markup=ReplyKeyboardRemove()
     )
 ```
@@ -120,15 +120,15 @@ router = Router()
 
 @router.message(F.text)
 async def message_with_text(message: Message):
-    await message.answer("Это текстовое сообщение!")
+    await message.answer("这是文本消息！")
 
 @router.message(F.sticker)
 async def message_with_sticker(message: Message):
-    await message.answer("Это стикер!")
+    await message.answer("这是贴纸！")
 
 @router.message(F.animation)
 async def message_with_gif(message: Message):
-    await message.answer("Это GIF!")
+    await message.answer("这是 GIF 动图！")
 
 ```
 
