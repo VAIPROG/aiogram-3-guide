@@ -6,7 +6,7 @@ description: Rich Messages
 # Rich Messages
 
 !!! info ""
-    Using aiogram version: 3.29.0
+    Using aiogram version: 3.31.0
 
 For many years there were only three ways to format messages in Telegram: **plaintext** (i.e. without formatting), **HTML**, and **Markdown** in two variants, one of which is considered deprecated. When the neural network boom swept the planet, the options for decorating text in the messenger started to look quite meager. ChatGPT generates beautiful tables, formulas, and lists with footnotes, and you couldn't display all of that in Telegram without hacks. The Bot API developers added a feature called Rich Messages in the Bot API 10.1 update (June 2026) to solve this problem. In this chapter we'll talk about these Messages and how Rich they are.
 
@@ -143,6 +143,247 @@ The result looks like this:
     block is easier to express with a tag, while you want to keep the main text in markdown. And if you need full control over all
     formatting capabilities — use the full `html` variant, like we did above.
 
+## Building with blocks {: id="blocks" }
+
+Use `InputRichMessage(blocks=...)` when the shape of a report depends on data. Choose one of `blocks`, `html` or `markdown` per message. A table built from rows needs no string concatenation or HTML escaping.
+
+### How blocks work {: id="blocks-basics" }
+
+Each class sets its own `type`. Headings require a `size` from 1 (largest) to 6. A `RichText` value can be a string, a styled node or a list of both. Each list item contains its own `blocks`. Every `RichBlockTableCell` needs both `align` and `valign`. Set media captions on `RichBlockCaption(text=..., credit=...)`. Telegram ignores captions on the nested media.
+
+### Block reference {: id="blocks-catalog" }
+
+| Class | Fields |
+|---|---|
+| `InputRichBlockParagraph` | `text` |
+| `InputRichBlockSectionHeading` | `text`, `size` (1-6) |
+| `InputRichBlockPreformatted` | `text`, `language` |
+| `InputRichBlockList` | `items` |
+| `InputRichBlockListItem` | `blocks`, `has_checkbox`, `is_checked`, `value`, `type` |
+| `InputRichBlockTable` | `cells`, `is_bordered`, `is_striped`, `is_compact`, `caption` |
+| `InputRichBlockBlockQuotation` | `blocks`, `credit` |
+| `InputRichBlockPullQuotation` | `text`, `credit` |
+| `InputRichBlockExpandableBlockQuotation` | `text`, `credit` |
+| `InputRichBlockDetails` | `summary`, `blocks`, `is_open` |
+| `InputRichBlockButtons` | `buttons` (1-8), `align` |
+| `InputRichBlockDivider` | — |
+| `InputRichBlockFooter` | `text` |
+| `InputRichBlockAnchor` | `name` |
+| `InputRichBlockMathematicalExpression` | `expression` |
+| `InputRichBlockPhoto` / `Video` / `Animation` / `Audio` / `VoiceNote` | media field + `caption` |
+| `InputRichBlockDocument` | `document`, `caption` |
+| `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
+| `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
+| `InputRichBlockThinking` | `text`, only for [drafts](#streaming) |
+
+### A quarterly report {: id="blocks-example" }
+
+```python
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import (
+    InputRichBlockBlockQuotation,
+    InputRichBlockDivider,
+    InputRichBlockFooter,
+    InputRichBlockMathematicalExpression,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichBlockTable,
+    InputRichMessage,
+    Message,
+    RichBlockTableCell,
+    RichTextAnchor,
+    RichTextAnchorLink,
+    RichTextBold,
+    RichTextCode,
+    RichTextItalic,
+    RichTextSpoiler,
+    RichTextSuperscript,
+)
+
+router = Router(name="rich_blocks")
+
+METRICS = [
+    ("MRR", "$35k", "$42k"),
+    ("Active chats", "1 240", "1 510"),
+    ("Offline bots", "12", "7"),
+]
+
+
+def build_metrics_table() -> InputRichBlockTable:
+    header = [
+        RichBlockTableCell(text="Metric", align="left", valign="middle", is_header=True),
+        RichBlockTableCell(text="Before", align="right", valign="middle", is_header=True),
+        RichBlockTableCell(text="After", align="right", valign="middle", is_header=True),
+    ]
+    rows = [
+        [
+            RichBlockTableCell(text=name, align="left", valign="middle"),
+            RichBlockTableCell(text=before, align="right", valign="middle"),
+            RichBlockTableCell(text=after, align="right", valign="middle"),
+        ]
+        for name, before, after in METRICS
+    ]
+    return InputRichBlockTable(
+        cells=[header, *rows],
+        is_bordered=True,
+        is_striped=True,
+        is_compact=True,
+    )
+
+
+def build_report() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="Quarterly report", size=1),
+        InputRichBlockParagraph(text=[
+            "The report from ",
+            RichTextCode(text="/sendrich"),
+            " built with ",
+            RichTextBold(text="blocks"),
+            " without tags or escaping",
+            RichTextSuperscript(text=[
+                RichTextAnchor(name="ref-1"),
+                RichTextAnchorLink(text="1", anchor_name="note-1"),
+            ]),
+            ".",
+        ]),
+        InputRichBlockSectionHeading(text="Key metrics", size=2),
+        build_metrics_table(),
+        InputRichBlockSectionHeading(text="The calculation", size=2),
+        InputRichBlockParagraph(text="Use this formula for growth:"),
+        InputRichBlockMathematicalExpression(
+            expression="rate = (new - old) / old",
+        ),
+        InputRichBlockBlockQuotation(
+            blocks=[
+                InputRichBlockParagraph(text=[
+                    "A quotation can contain ",
+                    RichTextItalic(text="italics"),
+                    ", ",
+                    RichTextCode(text="code"),
+                    " and even a ",
+                    RichTextSpoiler(text="spoiler"),
+                    ".",
+                ]),
+            ],
+            credit="Analytics team",
+        ),
+        InputRichBlockDivider(),
+        InputRichBlockFooter(text=[
+            "1. Sample data. ",
+            RichTextAnchor(name="note-1"),
+            RichTextAnchorLink(text="↩️", anchor_name="ref-1"),
+        ]),
+    ])
+
+
+@router.message(Command("sendrichblocks"))
+async def cmd_send_rich_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_report(),
+    )
+```
+
+## Buttons inside a message {: id="buttons" }
+
+Bot API 10.3 lets you place a `RichTextButton` inside a paragraph or group 1–8 buttons in `InputRichBlockButtons`. In HTML these are `<tg-button>` and `<tg-button-row>`. Set exactly one action per button. Only callbacks support `style="link"`. Labels accept plain text, custom emoji and dates. Use `DisabledButton()` to keep an unavailable action visible. A click still sends a normal `CallbackQuery`.
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    CopyTextButton,
+    DisabledButton,
+    InputRichBlockButtons,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichMessageButton,
+    RichTextButton,
+)
+
+router = Router(name="rich_buttons")
+
+RELEASE = "v4.2.0"
+
+
+def build_release_card() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text=f"Release {RELEASE}", size=1),
+        InputRichBlockParagraph(text=[
+            "Tests passed. Release notes are ready. It’s Friday, 17:45.",
+            " You can ",
+            RichTextButton(button=RichMessageButton(
+                text="copy the version",
+                copy_text=CopyTextButton(text=RELEASE),
+            )),
+            " and choose an action below.",
+        ]),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="Deploy",
+                    style="danger",
+                    callback_data="release:deploy",
+                ),
+                RichMessageButton(
+                    text="Wait until Monday",
+                    style="success",
+                    callback_data="release:postpone",
+                ),
+            ],
+            align="center",
+        ),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="Release notes",
+                    style="primary",
+                    url="https://github.com/aiogram/aiogram/releases",
+                ),
+                RichMessageButton(
+                    text="Help",
+                    style="link",
+                    callback_data="release:help",
+                ),
+                RichMessageButton(
+                    text="Roll back",
+                    disabled=DisabledButton(),
+                ),
+            ],
+            align="left",
+        ),
+    ])
+
+
+@router.message(Command("sendrichbuttons"))
+async def cmd_send_rich_buttons(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_release_card(),
+    )
+
+
+@router.callback_query(F.data.startswith("release:"))
+async def on_release_button(
+        callback: CallbackQuery,
+) -> None:
+    answers = {
+        "release:deploy": "The on-call engineer has been notified.",
+        "release:postpone": "Enjoy the weekend!",
+        "release:help": "A regular CallbackQuery matched F.data.",
+    }
+    await callback.answer(answers[callback.data], show_alert=True)
+```
+
+![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+
 ## Editing Rich Messages {: id="editing" }
 
 We learned how to send them, now about editing. There isn't a separate method like `editRichMessage` in the Bot API:
@@ -223,6 +464,87 @@ Step by step:
 
 ![Rich Message](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
 ![Rich Message](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+
+### A checklist built from blocks {: id="editing-blocks" }
+
+Pass the next step in `callback_data`. Rebuild the list and keyboard together on each click. After the last task, return `None` to remove the keyboard.
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    InputRichBlockList,
+    InputRichBlockListItem,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichTextBold,
+)
+
+router = Router(name="rich_edit_blocks")
+
+TASKS = [
+    "Run tests",
+    "Update documentation",
+    "Deploy the bot",
+]
+
+
+def build_checklist(done: int) -> InputRichMessage:
+    progress = ["Progress: ", RichTextBold(text=f"{done} of {len(TASKS)}")]
+    if done >= len(TASKS):
+        progress.append(" 🎉")
+
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="Release checklist", size=1),
+        InputRichBlockParagraph(text=progress),
+        InputRichBlockList(items=[
+            InputRichBlockListItem(
+                blocks=[InputRichBlockParagraph(text=task)],
+                has_checkbox=True,
+                is_checked=index < done,
+            )
+            for index, task in enumerate(TASKS)
+        ]),
+    ])
+
+
+def build_keyboard(done: int) -> InlineKeyboardMarkup | None:
+    if done >= len(TASKS):
+        return None
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="Complete next task",
+            callback_data=f"checklist:{done + 1}",
+        )
+    ]])
+
+
+@router.message(Command("sendricheditblocks"))
+async def cmd_send_rich_edit_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_checklist(0),
+        reply_markup=build_keyboard(0),
+    )
+
+
+@router.callback_query(F.data.startswith("checklist:"))
+async def on_checklist_step(
+        callback: CallbackQuery,
+) -> None:
+    done = int(callback.data.split(":")[1])
+    await callback.message.edit_text(
+        rich_message=build_checklist(done),
+        reply_markup=build_keyboard(done),
+    )
+    await callback.answer()
+```
 
 ## Streaming via `sendRichMessageDraft` {: id="streaming" }
 
@@ -323,6 +645,56 @@ How this looks "in action" on video:
 
 ![type:video](../images/ru/rich-messages/streaming_dark.mp4)
 
+### Stopping generation {: id="streaming-stop" }
+
+Add this to the streaming example. Send `can_stop=True` on every update. With `keep_on_stop=True` the draft remains visible briefly. Match the event by `draft_id`, release it in `finally` and send the last chunk as a permanent message. If you set `allowed_updates` manually, include `stopped_message_generation`.
+
+```python
+from aiogram.types import MessageGenerationStopped
+
+active_drafts: dict[int, asyncio.Event] = {}
+
+
+@router.message(Command("sendrichstreamstop"))
+async def cmd_send_rich_stream_stop(
+        message: Message,
+        bot: Bot,
+) -> None:
+    draft_id = randint(1, 100_000_000)
+    stop_event = asyncio.Event()
+    active_drafts[draft_id] = stop_event
+
+    text = FINAL_MARKDOWN
+    try:
+        for chunk in _build_chunks(FINAL_MARKDOWN):
+            await bot.send_rich_message_draft(
+                chat_id=message.chat.id,
+                draft_id=draft_id,
+                rich_message=InputRichMessage(markdown=chunk),
+                can_stop=True,
+                keep_on_stop=True,
+            )
+            await asyncio.sleep(0.7)
+            if stop_event.is_set():
+                text = chunk
+                break
+    finally:
+        active_drafts.pop(draft_id, None)
+
+    await message.answer_rich(
+        rich_message=InputRichMessage(markdown=text),
+    )
+
+
+@router.stopped_message_generation()
+async def on_generation_stopped(
+        event: MessageGenerationStopped,
+) -> None:
+    stop_event = active_drafts.get(event.draft_id)
+    if stop_event is not None:
+        stop_event.set()
+```
+
 ## Media files {: id="media" }
 
 It's not limited to text — you can embed media inside an RM. Here an unpleasant peculiarity of Rich Messages appears: media files cannot be sent via `file_id`, only via HTTP(S) links.
@@ -376,6 +748,41 @@ The top part of the finished message in the screenshot:
     `<tg-slideshow>` (slideshow), into which media blocks are placed. You can try the rendering live at
     [@richtextdemobot](https://telegram.dog/richtextdemobot).
 
+
+### Local files and `file_id` {: id="media-attach" }
+
+Since Bot API 10.2, match the identifier in a `tg://photo`, `tg://video` or `tg://audio` link with an entry in `media`. Use 1–64 letters (A–Z, a–z), digits, hyphens or underscores. To reuse a file, pass a `file_id` from the same bot in place of `FSInputFile(...)`.
+
+```python
+from aiogram.types import (
+    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+)
+
+@router.message(Command("sendrichmediafile"))
+async def send_logo(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://photo?id=logo "Logo")',
+        media=[InputRichMessageMedia(
+            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+        )],
+    ))
+```
+
+### Documents {: id="media-document" }
+
+Use `tg://document` for a local document or `<tg-document>` in HTML. In block mode, set the caption on `InputRichBlockDocument` using `RichBlockCaption`.
+
+```python
+@router.message(Command("sendrichdoc"))
+async def send_notes(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://document?id=notes "v4.2.0")',
+        media=[InputRichMessageMedia(
+            id="notes",
+            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+        )],
+    ))
+```
 
 ## How to capture and parse a Rich Message {: id="parsing" }
 

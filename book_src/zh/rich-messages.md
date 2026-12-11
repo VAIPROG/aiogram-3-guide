@@ -6,7 +6,7 @@ description: 富消息
 # 富消息
 
 !!! info ""
-    使用的 aiogram 版本: 3.29.0
+    使用的 aiogram 版本: 3.31.0
 
 多年来在 Telegram 中只有三种格式化消息的方式：**plaintext**，即不进行格式化，
 **HTML** 和两种变体的 **Markdown**，其中一种已被标注为过时。当神经网络引发热潮时，消息内文本美化的能力开始显得相当匮乏。ChatGPT 能生成漂亮的表格、公式
@@ -153,6 +153,247 @@ async def cmd_send_rich(
 !!! tip "Markdown 和 HTML 可以混用"
     Rich Markdown 允许将受支持的 HTML 标签直接插入到 markdown 文本中。这在某些块用标签表达更简单而主要文本希望保留为 markdown 时很方便。如果需要对所有格式化功能进行完全控制——就像我们上面做的那样，直接使用 `html` 版本。
 
+## 用内容块构建消息 {: id="blocks" }
+
+报告的结构随数据变化时，可以用 `InputRichMessage(blocks=...)`。每条消息只选用 `blocks`、`html` 或 `markdown` 之一。用数据行生成表格时，无需拼接 HTML 或转义内容。
+
+### 内容块的结构 {: id="blocks-basics" }
+
+各个类自动设置 `type`。标题必须指定 `size`，从 1（最大）到 6。`RichText` 可以是字符串、样式节点或二者组成的列表。列表项包含自己的 `blocks`。每个 `RichBlockTableCell` 都必须指定 `align` 和 `valign`。媒体说明使用 `RichBlockCaption(text=..., credit=...)`，Telegram 会忽略内层媒体对象的说明。
+
+### 内容块速查 {: id="blocks-catalog" }
+
+| 类 | 字段 |
+|---|---|
+| `InputRichBlockParagraph` | `text` |
+| `InputRichBlockSectionHeading` | `text`, `size` (1-6) |
+| `InputRichBlockPreformatted` | `text`, `language` |
+| `InputRichBlockList` | `items` |
+| `InputRichBlockListItem` | `blocks`, `has_checkbox`, `is_checked`, `value`, `type` |
+| `InputRichBlockTable` | `cells`, `is_bordered`, `is_striped`, `is_compact`, `caption` |
+| `InputRichBlockBlockQuotation` | `blocks`, `credit` |
+| `InputRichBlockPullQuotation` | `text`, `credit` |
+| `InputRichBlockExpandableBlockQuotation` | `text`, `credit` |
+| `InputRichBlockDetails` | `summary`, `blocks`, `is_open` |
+| `InputRichBlockButtons` | `buttons` (1-8), `align` |
+| `InputRichBlockDivider` | — |
+| `InputRichBlockFooter` | `text` |
+| `InputRichBlockAnchor` | `name` |
+| `InputRichBlockMathematicalExpression` | `expression` |
+| `InputRichBlockPhoto` / `Video` / `Animation` / `Audio` / `VoiceNote` | 媒体字段 + `caption` |
+| `InputRichBlockDocument` | `document`, `caption` |
+| `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
+| `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
+| `InputRichBlockThinking` | `text`, 仅用于[草稿](#streaming) |
+
+### 季度报告示例 {: id="blocks-example" }
+
+```python
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import (
+    InputRichBlockBlockQuotation,
+    InputRichBlockDivider,
+    InputRichBlockFooter,
+    InputRichBlockMathematicalExpression,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichBlockTable,
+    InputRichMessage,
+    Message,
+    RichBlockTableCell,
+    RichTextAnchor,
+    RichTextAnchorLink,
+    RichTextBold,
+    RichTextCode,
+    RichTextItalic,
+    RichTextSpoiler,
+    RichTextSuperscript,
+)
+
+router = Router(name="rich_blocks")
+
+METRICS = [
+    ("MRR", "$35k", "$42k"),
+    ("活跃聊天", "1 240", "1 510"),
+    ("离线机器人", "12", "7"),
+]
+
+
+def build_metrics_table() -> InputRichBlockTable:
+    header = [
+        RichBlockTableCell(text="指标", align="left", valign="middle", is_header=True),
+        RichBlockTableCell(text="之前", align="right", valign="middle", is_header=True),
+        RichBlockTableCell(text="之后", align="right", valign="middle", is_header=True),
+    ]
+    rows = [
+        [
+            RichBlockTableCell(text=name, align="left", valign="middle"),
+            RichBlockTableCell(text=before, align="right", valign="middle"),
+            RichBlockTableCell(text=after, align="right", valign="middle"),
+        ]
+        for name, before, after in METRICS
+    ]
+    return InputRichBlockTable(
+        cells=[header, *rows],
+        is_bordered=True,
+        is_striped=True,
+        is_compact=True,
+    )
+
+
+def build_report() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="季度报告", size=1),
+        InputRichBlockParagraph(text=[
+            "与此命令相同的报告：",
+            RichTextCode(text="/sendrich"),
+            "，使用",
+            RichTextBold(text="内容块"),
+            "，无需标签和转义",
+            RichTextSuperscript(text=[
+                RichTextAnchor(name="ref-1"),
+                RichTextAnchorLink(text="1", anchor_name="note-1"),
+            ]),
+            ".",
+        ]),
+        InputRichBlockSectionHeading(text="关键指标", size=2),
+        build_metrics_table(),
+        InputRichBlockSectionHeading(text="计算方法", size=2),
+        InputRichBlockParagraph(text="增长率公式如下："),
+        InputRichBlockMathematicalExpression(
+            expression="rate = (new - old) / old",
+        ),
+        InputRichBlockBlockQuotation(
+            blocks=[
+                InputRichBlockParagraph(text=[
+                    "引文中可以包含",
+                    RichTextItalic(text="斜体"),
+                    ", ",
+                    RichTextCode(text="代码"),
+                    "，甚至",
+                    RichTextSpoiler(text="剧透"),
+                    ".",
+                ]),
+            ],
+            credit="分析团队",
+        ),
+        InputRichBlockDivider(),
+        InputRichBlockFooter(text=[
+            "1. 数据仅供演示。",
+            RichTextAnchor(name="note-1"),
+            RichTextAnchorLink(text="↩️", anchor_name="ref-1"),
+        ]),
+    ])
+
+
+@router.message(Command("sendrichblocks"))
+async def cmd_send_rich_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_report(),
+    )
+```
+
+## 消息内的按钮 {: id="buttons" }
+
+从 Bot API 10.3 起，可以在段落中插入 `RichTextButton`，或用 `InputRichBlockButtons` 排列一行 1 至 8 个按钮。对应的 HTML 标签是 `<tg-button>` 和 `<tg-button-row>`。每个按钮只能指定一种操作。只有回调按钮能用 `style="link"`。标签只允许纯文本、自定义表情和日期时间。用 `DisabledButton()` 可以保留暂不可用的按钮。点击回调按钮仍会收到普通的 `CallbackQuery`。
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    CopyTextButton,
+    DisabledButton,
+    InputRichBlockButtons,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichMessageButton,
+    RichTextButton,
+)
+
+router = Router(name="rich_buttons")
+
+RELEASE = "v4.2.0"
+
+
+def build_release_card() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text=f"版本{RELEASE}", size=1),
+        InputRichBlockParagraph(text=[
+            "测试通过，更新日志已写好。现在是周五 17:45。",
+            "你可以",
+            RichTextButton(button=RichMessageButton(
+                text="复制版本号",
+                copy_text=CopyTextButton(text=RELEASE),
+            )),
+            "，然后选择下方的操作。",
+        ]),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="部署",
+                    style="danger",
+                    callback_data="release:deploy",
+                ),
+                RichMessageButton(
+                    text="等到周一",
+                    style="success",
+                    callback_data="release:postpone",
+                ),
+            ],
+            align="center",
+        ),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="更新日志",
+                    style="primary",
+                    url="https://github.com/aiogram/aiogram/releases",
+                ),
+                RichMessageButton(
+                    text="帮助",
+                    style="link",
+                    callback_data="release:help",
+                ),
+                RichMessageButton(
+                    text="回滚",
+                    disabled=DisabledButton(),
+                ),
+            ],
+            align="left",
+        ),
+    ])
+
+
+@router.message(Command("sendrichbuttons"))
+async def cmd_send_rich_buttons(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_release_card(),
+    )
+
+
+@router.callback_query(F.data.startswith("release:"))
+async def on_release_button(
+        callback: CallbackQuery,
+) -> None:
+    answers = {
+        "release:deploy": "已通知值班工程师。",
+        "release:postpone": "周末愉快！",
+        "release:help": "普通的 CallbackQuery 匹配了 F.data。",
+    }
+    await callback.answer(answers[callback.data], show_alert=True)
+```
+
+![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+
 ## 编辑 Rich Messages {: id="editing" }
 
 我们学会了发送，现在来说说编辑。Bot API 并没有增加像 `editRichMessage` 这样的单独方法：
@@ -231,7 +472,88 @@ async def on_complete_checklist(
 ![富消息](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
 ![富消息](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
-## 通过 `sendRichMessageDraft` {: id="streaming" } 进行流式传输
+### 用内容块更新清单 {: id="editing-blocks" }
+
+在 `callback_data` 中传递下一步的序号。每次点击时同时重建清单和键盘。最后一步返回 `None`，移除键盘。
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    InputRichBlockList,
+    InputRichBlockListItem,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichTextBold,
+)
+
+router = Router(name="rich_edit_blocks")
+
+TASKS = [
+    "运行测试",
+    "更新文档",
+    "部署机器人",
+]
+
+
+def build_checklist(done: int) -> InputRichMessage:
+    progress = ["进度：", RichTextBold(text=f"{done} /{len(TASKS)}")]
+    if done >= len(TASKS):
+        progress.append(" 🎉")
+
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="发布清单", size=1),
+        InputRichBlockParagraph(text=progress),
+        InputRichBlockList(items=[
+            InputRichBlockListItem(
+                blocks=[InputRichBlockParagraph(text=task)],
+                has_checkbox=True,
+                is_checked=index < done,
+            )
+            for index, task in enumerate(TASKS)
+        ]),
+    ])
+
+
+def build_keyboard(done: int) -> InlineKeyboardMarkup | None:
+    if done >= len(TASKS):
+        return None
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="完成下一项",
+            callback_data=f"checklist:{done + 1}",
+        )
+    ]])
+
+
+@router.message(Command("sendricheditblocks"))
+async def cmd_send_rich_edit_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_checklist(0),
+        reply_markup=build_keyboard(0),
+    )
+
+
+@router.callback_query(F.data.startswith("checklist:"))
+async def on_checklist_step(
+        callback: CallbackQuery,
+) -> None:
+    done = int(callback.data.split(":")[1])
+    await callback.message.edit_text(
+        rich_message=build_checklist(done),
+        reply_markup=build_keyboard(done),
+    )
+    await callback.answer()
+```
+
+## 通过 `sendRichMessageDraft` 进行流式传输 {: id="streaming" }
 
 我们来谈谈文本的流式传输。在之前的某次更新中为普通消息引入了 `sendMessageDraft`，Rich Messages 也存在类似的方法。实际上，关于流式传输已经在[另一篇单独说明](../blog/posts/project_threads_llm.md#_3)中有相当详细的介绍，但有必要再重复一次基本原则。
 
@@ -327,6 +649,56 @@ async def cmd_send_rich_stream(
 
 ![类型:视频](../images/ru/rich-messages/streaming_dark.mp4)
 
+### 停止生成 {: id="streaming-stop" }
+
+把以下代码加到流式示例中，每次更新都传入 `can_stop=True`。启用 `keep_on_stop=True` 后，停止时草稿会短暂保留。按 `draft_id` 匹配事件，在 `finally` 中清理，再把最后一段内容作为正式消息发出。手动指定 `allowed_updates` 时，记得加入 `stopped_message_generation`。
+
+```python
+from aiogram.types import MessageGenerationStopped
+
+active_drafts: dict[int, asyncio.Event] = {}
+
+
+@router.message(Command("sendrichstreamstop"))
+async def cmd_send_rich_stream_stop(
+        message: Message,
+        bot: Bot,
+) -> None:
+    draft_id = randint(1, 100_000_000)
+    stop_event = asyncio.Event()
+    active_drafts[draft_id] = stop_event
+
+    text = FINAL_MARKDOWN
+    try:
+        for chunk in _build_chunks(FINAL_MARKDOWN):
+            await bot.send_rich_message_draft(
+                chat_id=message.chat.id,
+                draft_id=draft_id,
+                rich_message=InputRichMessage(markdown=chunk),
+                can_stop=True,
+                keep_on_stop=True,
+            )
+            await asyncio.sleep(0.7)
+            if stop_event.is_set():
+                text = chunk
+                break
+    finally:
+        active_drafts.pop(draft_id, None)
+
+    await message.answer_rich(
+        rich_message=InputRichMessage(markdown=text),
+    )
+
+
+@router.stopped_message_generation()
+async def on_generation_stopped(
+        event: MessageGenerationStopped,
+) -> None:
+    stop_event = active_drafts.get(event.draft_id)
+    if stop_event is not None:
+        stop_event.set()
+```
+
 ## 媒体文件 {: id="media" }
 
 文本并不限于此 — 可以在 RM 中嵌入媒体。这里出现了一个不太令人愉快的特性
@@ -385,6 +757,41 @@ async def cmd_send_rich_media(
     `<tg-slideshow>`（幻灯片），媒体块被嵌入其中。可以在
     [@richtextdemobot](https://telegram.dog/richtextdemobot) 现场体验渲染。
 
+
+### 本地文件和 `file_id` {: id="media-attach" }
+
+从 Bot API 10.2 起，`tg://photo`、`tg://video` 或 `tg://audio` 链接中的标识符必须与 `media` 中的条目一致。可用 1 至 64 个英文字母、数字、连字符或下划线。复用文件时，把 `FSInputFile(...)` 换成同一个机器人取得的 `file_id`。
+
+```python
+from aiogram.types import (
+    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+)
+
+@router.message(Command("sendrichmediafile"))
+async def send_logo(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://photo?id=logo "Logo")',
+        media=[InputRichMessageMedia(
+            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+        )],
+    ))
+```
+
+### 文档 {: id="media-document" }
+
+本地文档使用 `tg://document`，HTML 则用 `<tg-document>`。使用内容块时，通过 `RichBlockCaption` 在 `InputRichBlockDocument` 上设置说明。
+
+```python
+@router.message(Command("sendrichdoc"))
+async def send_notes(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://document?id=notes "v4.2.0")',
+        media=[InputRichMessageMedia(
+            id="notes",
+            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+        )],
+    ))
+```
 
 ## 如何捕获并解析 富消息 {: id="parsing" }
 

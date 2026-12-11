@@ -221,13 +221,6 @@ plugins:
         - ru
         - uk
 
-  # Blog plugin
-  - blog:
-      post_date_format: long
-      post_url_date_format: yyyy/MM
-      post_readtime: false
-      archive: false
-   
   # Internationalization plugin
   - i18n:
       reconfigure_material: true
@@ -531,6 +524,13 @@ plugins:
               accent: deep-purple-700
               gradient: linear-gradient(45deg, #673AB7, #4527A0)
   
+  # Blog plugin
+  - blog:
+      post_date_format: long
+      post_url_date_format: yyyy/MM
+      post_readtime: false
+      archive: false
+   
   # Git revision date plugin
   - git-revision-date-localized:
       enable_creation_date: true

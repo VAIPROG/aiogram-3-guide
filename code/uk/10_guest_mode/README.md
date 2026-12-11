@@ -1,3 +1,3 @@
 # Боти-гості
 
-У цьому каталозі знаходяться вихідні файли для розділу [guest-bots](../../../book_src/uk/guest-bots.md)
+[guest-bots](../../../book_src/uk/guest-bots.md)

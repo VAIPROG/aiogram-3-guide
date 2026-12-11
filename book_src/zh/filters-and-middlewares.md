@@ -424,7 +424,7 @@ async def any_emails(message: Message):
 
 最后，让我们简要介绍一下 [MagicData](https://docs.aiogram.dev/en/latest/dispatcher/filters/magic_data.html)。这个过滤器
 允许你在过滤方面上升到更高的水平，并操纵通过中间件或
-[分派器/轮询/网络钩子](quickstart.md#pass-extras)传入的值。假设你有一个受欢迎的机器人。现在
+[分派器/轮询/网络钩子](quickstart.md#second-bot)传入的值。假设你有一个受欢迎的机器人。现在
 是时候进行技术维护了：备份数据库、清理日志等。但同时
 你不想关闭机器人，以免失去新的用户：让它告诉用户稍等片刻。
 

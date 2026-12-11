@@ -3,12 +3,12 @@ title: my_chat_member and chat_member Updates
 description: my_chat_member and chat_member Updates
 ---
 
-# Special Updates {: id=”special-updates” }
+# Special Updates {: id="special-updates" }
 
-!!! info “”
+!!! info ""
     aiogram version used: 3.7.0
 
-## Introduction {: id=”intro” }
+## Introduction {: id="intro" }
 
 Nearly all types of events in Telegram have some external representation for the user. Service messages, regular messages, 
 callbacks, inline mode... but there are two types of updates designed specifically for the bots themselves. We’re talking about 
@@ -39,7 +39,7 @@ and status in different chats, etc.
 users joining/leaving groups, subscribing/unsubscribing from channels, changes in user rights and statuses, 
 assigning/removing admins, and much more.
 
-!!! warning “Important”
+!!! warning "Important"
     By default, Telegram does not send `chat_member` updates to bots; you need to enable receiving them separately. More details — 
     in the [corresponding section](#chat-member)
 
@@ -48,7 +48,7 @@ I strongly recommend familiarizing yourself with
 [this page](https://docs.aiogram.dev/en/dev-3.x/dispatcher/filters/chat_member_updated.html) 
 from the **aiogram 3.x** documentation.
 
-## ChatMemberUpdated Object {: id=”chatmemberupdated” }
+## ChatMemberUpdated Object {: id="chatmemberupdated" }
 
 The [ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) object itself deserves special attention. 
 To study it more closely, let’s assume that in a certain group, administrator Alice banned regular member Vitya. 
@@ -68,7 +68,7 @@ Finally, if a hypothetical Masha joined the group or channel, then in the ChatMe
 `invite_link` field of type [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) with information about which 
 invite link she used to join. 
 
-!!! warning “About Invite Links”
+!!! warning "About Invite Links"
     It’s worth noting here that each administrator of a group/channel (including bots) can create multiple invite links with 
     different parameters. If the bot “caught” a user joining via an invite link created by the bot itself, then in the `invite_link` 
     field of the ChatInviteLink object, the link will be visible in full (without `https://t.me`, of course). But if a user came 
@@ -79,9 +79,9 @@ invite link she used to join.
     Interestingly, due to some quirky Telegram logic, if you join a public group through an invite link 
     (even if not by username), the bot won’t see the link (will get `None`). Telegram 🤷‍♂️
 
-## my_chat_member Update {: id=”my-chat-member” }
+## my_chat_member Update {: id="my-chat-member" }
 
-### Bans/Unbans in Private Chat {: id=”ban-unban-pm” }
+### Bans/Unbans in Private Chat {: id="ban-unban-pm" }
 
 In specialized chats, the question periodically arises: “how do I make a broadcast to bot users 
 if someone might have blocked it?”. Of course, the first and main advice would be: 
@@ -187,7 +187,7 @@ And here’s how it looks in practice:
 
 ![type:video](../images/ru/special-updates/my_chat_member_video.mp4)
 
-### Adding to a Group {: id=”bot-added-to-group” }
+### Adding to a Group {: id="bot-added-to-group" }
 
 Another common question from beginner developers: “how do I catch the event of the bot being added to a group?”. Well, 
 let’s figure it out. But first, let’s look at what the possible 
@@ -343,7 +343,7 @@ The solution practically fully repeats the examples described above and moreover
 [like this](https://github.com/MasterGroosha/my-id-bot/blob/17fa99945dd4eb186a7f2a200567829641edbe74/bot/handlers/add_or_migrate.py)
 (stars on GitHub are always welcome)
 
-!!! info “Groups and Supergroups”
+!!! info "Groups and Supergroups"
     Contrary to popular misconception, regular groups still exist and have no intention of disappearing. The official 
     Telegram clients initially create a regular group, which implicitly converts to a supergroup when some event occurs. 
     And there are serious suspicions that such behavior won’t change in the coming years, 
@@ -355,7 +355,7 @@ The solution practically fully repeats the examples described above and moreover
     [https://t.me/tgbeta/3424](https://t.me/tgbeta/3424).
 
 
-## chat_member Update {: id=”chat-member” }
+## chat_member Update {: id="chat-member" }
 
 The next special type of updates `chat_member` is tricky. The thing is, it’s not sent by Telegram by default, 
 and for the Bot API to send it, you need to pass a list of desired event types when calling **getUpdates** or **setWebhook**. 
@@ -380,7 +380,7 @@ The aiogram developers approached this topic elegantly: if you don’t explicitl
 the framework will recursively go through all routers, starting with the dispatcher, look at the handlers, and automatically 
 collect the list of desired updates to receive. Want to override this behavior? Pass `allowed_updates` explicitly.
 
-!!! tip “Why am I not receiving the <XXX> update???”
+!!! tip "Why am I not receiving the <XXX> update???"
     In specialized chats, people regularly ask: “My code doesn’t work, doesn’t respond to the event, why?”
 
     The first thing you should do is make sure the required update is being received by the bot at all. In other words, check 
@@ -393,7 +393,7 @@ collect the list of desired updates to receive. Want to override this behavior? 
     Then carefully study the JSON in the response. If the `allowed_updates` key is present, make sure the desired 
     update type is in the list. If the key is missing, this is equivalent to “everything comes except `chat_member`”
 
-### Actualizing the Admin List in Groups {: id=”actualizing-admins” }
+### Actualizing the Admin List in Groups {: id="actualizing-admins" }
 
 A common problem for moderator bots: how to impose access rights checks on called commands. 
 For example, how to make only group administrators able to ban participants with the /ban command. 

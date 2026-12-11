@@ -1,3 +1,3 @@
 # Інлайн-режим
 
-У цьому каталозі знаходяться вихідні файли для розділу [inline-mode](../../../book_src/uk/inline-mode.md)
+[inline-mode](../../../book_src/uk/inline-mode.md)

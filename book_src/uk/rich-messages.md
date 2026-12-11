@@ -6,7 +6,7 @@ description: Розширені повідомлення
 # Розширені повідомлення
 
 !!! info ""
-    Використовувана версія aiogram: 3.29.0
+    Використовувана версія aiogram: 3.31.0
 
 Багато років у Telegram існувало лише три способи форматування повідомлень: **plaintext**, тобто без форматування,
 **HTML** та **Markdown** у двох варіантах, один із яких визнано застарілим. Коли планету охопив бум нейромереж, можливості 
@@ -162,6 +162,247 @@ async def cmd_send_rich(
     блок простіше виразити тегом, а основний текст хочеться тримати в markdown. А якщо потрібен повний контроль над усіма
     можливостями форматування — беріть цілком `html`-варіант, як ми зробили вище.
 
+## Побудова з блоків {: id="blocks" }
+
+Коли структура звіту залежить від даних, використайте `InputRichMessage(blocks=...)`. Виберіть одне поле з трьох — `blocks`, `html` або `markdown`. Для таблиці з рядків даних не доведеться склеювати рядки HTML та екранувати значення.
+
+### Як влаштовані блоки {: id="blocks-basics" }
+
+Клас сам задає `type`. Заголовок потребує `size` від 1 (найбільший) до 6. Значенням `RichText` може бути рядок, стилізований вузол або їх список. Елемент списку містить власні `blocks`. Кожна клітинка `RichBlockTableCell` потребує і `align`, і `valign`. Для підпису використайте `RichBlockCaption(text=..., credit=...)`. Telegram ігнорує підпис вкладеного медіафайла.
+
+### Довідник блоків {: id="blocks-catalog" }
+
+| Клас | Поля |
+|---|---|
+| `InputRichBlockParagraph` | `text` |
+| `InputRichBlockSectionHeading` | `text`, `size` (1-6) |
+| `InputRichBlockPreformatted` | `text`, `language` |
+| `InputRichBlockList` | `items` |
+| `InputRichBlockListItem` | `blocks`, `has_checkbox`, `is_checked`, `value`, `type` |
+| `InputRichBlockTable` | `cells`, `is_bordered`, `is_striped`, `is_compact`, `caption` |
+| `InputRichBlockBlockQuotation` | `blocks`, `credit` |
+| `InputRichBlockPullQuotation` | `text`, `credit` |
+| `InputRichBlockExpandableBlockQuotation` | `text`, `credit` |
+| `InputRichBlockDetails` | `summary`, `blocks`, `is_open` |
+| `InputRichBlockButtons` | `buttons` (1-8), `align` |
+| `InputRichBlockDivider` | — |
+| `InputRichBlockFooter` | `text` |
+| `InputRichBlockAnchor` | `name` |
+| `InputRichBlockMathematicalExpression` | `expression` |
+| `InputRichBlockPhoto` / `Video` / `Animation` / `Audio` / `VoiceNote` | поле медіа + `caption` |
+| `InputRichBlockDocument` | `document`, `caption` |
+| `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
+| `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
+| `InputRichBlockThinking` | `text`, лише для [чернеток](#streaming) |
+
+### Квартальний звіт {: id="blocks-example" }
+
+```python
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import (
+    InputRichBlockBlockQuotation,
+    InputRichBlockDivider,
+    InputRichBlockFooter,
+    InputRichBlockMathematicalExpression,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichBlockTable,
+    InputRichMessage,
+    Message,
+    RichBlockTableCell,
+    RichTextAnchor,
+    RichTextAnchorLink,
+    RichTextBold,
+    RichTextCode,
+    RichTextItalic,
+    RichTextSpoiler,
+    RichTextSuperscript,
+)
+
+router = Router(name="rich_blocks")
+
+METRICS = [
+    ("MRR", "$35k", "$42k"),
+    ("Активні чати", "1 240", "1 510"),
+    ("Недоступні боти", "12", "7"),
+]
+
+
+def build_metrics_table() -> InputRichBlockTable:
+    header = [
+        RichBlockTableCell(text="Показник", align="left", valign="middle", is_header=True),
+        RichBlockTableCell(text="Було", align="right", valign="middle", is_header=True),
+        RichBlockTableCell(text="Стало", align="right", valign="middle", is_header=True),
+    ]
+    rows = [
+        [
+            RichBlockTableCell(text=name, align="left", valign="middle"),
+            RichBlockTableCell(text=before, align="right", valign="middle"),
+            RichBlockTableCell(text=after, align="right", valign="middle"),
+        ]
+        for name, before, after in METRICS
+    ]
+    return InputRichBlockTable(
+        cells=[header, *rows],
+        is_bordered=True,
+        is_striped=True,
+        is_compact=True,
+    )
+
+
+def build_report() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="Квартальний звіт", size=1),
+        InputRichBlockParagraph(text=[
+            "Звіт із ",
+            RichTextCode(text="/sendrich"),
+            " побудовано з ",
+            RichTextBold(text="блоків"),
+            " без тегів та екранування",
+            RichTextSuperscript(text=[
+                RichTextAnchor(name="ref-1"),
+                RichTextAnchorLink(text="1", anchor_name="note-1"),
+            ]),
+            ".",
+        ]),
+        InputRichBlockSectionHeading(text="Основні показники", size=2),
+        build_metrics_table(),
+        InputRichBlockSectionHeading(text="Розрахунок", size=2),
+        InputRichBlockParagraph(text="Приріст обчислюємо за формулою:"),
+        InputRichBlockMathematicalExpression(
+            expression="rate = (new - old) / old",
+        ),
+        InputRichBlockBlockQuotation(
+            blocks=[
+                InputRichBlockParagraph(text=[
+                    "У цитаті можна використати ",
+                    RichTextItalic(text="курсив"),
+                    ", ",
+                    RichTextCode(text="код"),
+                    " і навіть ",
+                    RichTextSpoiler(text="спойлер"),
+                    ".",
+                ]),
+            ],
+            credit="Відділ аналітики",
+        ),
+        InputRichBlockDivider(),
+        InputRichBlockFooter(text=[
+            "1. Умовні дані. ",
+            RichTextAnchor(name="note-1"),
+            RichTextAnchorLink(text="↩️", anchor_name="ref-1"),
+        ]),
+    ])
+
+
+@router.message(Command("sendrichblocks"))
+async def cmd_send_rich_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_report(),
+    )
+```
+
+## Кнопки всередині повідомлення {: id="buttons" }
+
+З Bot API 10.3 можна вставити `RichTextButton` в абзац або згрупувати від 1 до 8 кнопок у `InputRichBlockButtons`. В HTML це `<tg-button>` і `<tg-button-row>`. Для кожної кнопки задайте одну дію. Лише callback-кнопки підтримують `style="link"`. Напис може містити звичайний текст, власні емодзі й дати. `DisabledButton()` залишає недоступну дію видимою. Натискання надсилає звичайний `CallbackQuery`.
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    CopyTextButton,
+    DisabledButton,
+    InputRichBlockButtons,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichMessageButton,
+    RichTextButton,
+)
+
+router = Router(name="rich_buttons")
+
+RELEASE = "v4.2.0"
+
+
+def build_release_card() -> InputRichMessage:
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text=f"Реліз {RELEASE}", size=1),
+        InputRichBlockParagraph(text=[
+            "Тести пройдено. Опис змін готовий. П’ятниця, 17:45.",
+            " Номер версії можна ",
+            RichTextButton(button=RichMessageButton(
+                text="скопіювати одним дотиком",
+                copy_text=CopyTextButton(text=RELEASE),
+            )),
+            " й вибрати дію нижче.",
+        ]),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="Розгорнути",
+                    style="danger",
+                    callback_data="release:deploy",
+                ),
+                RichMessageButton(
+                    text="До понеділка",
+                    style="success",
+                    callback_data="release:postpone",
+                ),
+            ],
+            align="center",
+        ),
+        InputRichBlockButtons(
+            buttons=[
+                RichMessageButton(
+                    text="Опис змін",
+                    style="primary",
+                    url="https://github.com/aiogram/aiogram/releases",
+                ),
+                RichMessageButton(
+                    text="Довідка",
+                    style="link",
+                    callback_data="release:help",
+                ),
+                RichMessageButton(
+                    text="Відкотити",
+                    disabled=DisabledButton(),
+                ),
+            ],
+            align="left",
+        ),
+    ])
+
+
+@router.message(Command("sendrichbuttons"))
+async def cmd_send_rich_buttons(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_release_card(),
+    )
+
+
+@router.callback_query(F.data.startswith("release:"))
+async def on_release_button(
+        callback: CallbackQuery,
+) -> None:
+    answers = {
+        "release:deploy": "Чергового попереджено.",
+        "release:postpone": "Гарних вихідних!",
+        "release:help": "Звичайний CallbackQuery пройшов фільтр F.data.",
+    }
+    await callback.answer(answers[callback.data], show_alert=True)
+```
+
+![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+
 ## Редагування Rich Messages {: id="editing" }
 
 Навчилися відправляти, тепер про редагування. Окремого методу на кшталт `editRichMessage` у Bot API не додали:
@@ -243,6 +484,87 @@ async def on_complete_checklist(
 
 ![Розширене повідомлення](../images/ru/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
 ![Розширене повідомлення](../images/ru/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+
+### Список завдань із блоків {: id="editing-blocks" }
+
+Передайте номер наступного кроку в `callback_data`. Після кожного натискання оновлюйте список разом із клавіатурою. Коли завдання закінчаться, поверніть `None`, щоб прибрати клавіатуру.
+
+```python
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    InputRichBlockList,
+    InputRichBlockListItem,
+    InputRichBlockParagraph,
+    InputRichBlockSectionHeading,
+    InputRichMessage,
+    Message,
+    RichTextBold,
+)
+
+router = Router(name="rich_edit_blocks")
+
+TASKS = [
+    "Запустити тести",
+    "Оновити документацію",
+    "Розгорнути бота",
+]
+
+
+def build_checklist(done: int) -> InputRichMessage:
+    progress = ["Прогрес: ", RichTextBold(text=f"{done} з {len(TASKS)}")]
+    if done >= len(TASKS):
+        progress.append(" 🎉")
+
+    return InputRichMessage(blocks=[
+        InputRichBlockSectionHeading(text="Список завдань до релізу", size=1),
+        InputRichBlockParagraph(text=progress),
+        InputRichBlockList(items=[
+            InputRichBlockListItem(
+                blocks=[InputRichBlockParagraph(text=task)],
+                has_checkbox=True,
+                is_checked=index < done,
+            )
+            for index, task in enumerate(TASKS)
+        ]),
+    ])
+
+
+def build_keyboard(done: int) -> InlineKeyboardMarkup | None:
+    if done >= len(TASKS):
+        return None
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="Виконати наступне завдання",
+            callback_data=f"checklist:{done + 1}",
+        )
+    ]])
+
+
+@router.message(Command("sendricheditblocks"))
+async def cmd_send_rich_edit_blocks(
+        message: Message,
+) -> None:
+    await message.answer_rich(
+        rich_message=build_checklist(0),
+        reply_markup=build_keyboard(0),
+    )
+
+
+@router.callback_query(F.data.startswith("checklist:"))
+async def on_checklist_step(
+        callback: CallbackQuery,
+) -> None:
+    done = int(callback.data.split(":")[1])
+    await callback.message.edit_text(
+        rich_message=build_checklist(done),
+        reply_markup=build_keyboard(done),
+    )
+    await callback.answer()
+```
 
 ## Стрімінг через `sendRichMessageDraft` {: id="streaming" }
 
@@ -344,6 +666,56 @@ async def cmd_send_rich_stream(
 
 ![тип:відео](../images/ru/rich-messages/streaming_dark.mp4)
 
+### Зупинка генерації {: id="streaming-stop" }
+
+Додайте цей код до прикладу стримінгу. У кожному запиті передавайте `can_stop=True`. Завдяки `keep_on_stop=True` чернетка ненадовго залишиться видимою. Знайдіть подію за `draft_id`, видаліть її у `finally` і надішліть останній фрагмент як звичайне повідомлення. Якщо задаєте `allowed_updates` вручну, додайте `stopped_message_generation`.
+
+```python
+from aiogram.types import MessageGenerationStopped
+
+active_drafts: dict[int, asyncio.Event] = {}
+
+
+@router.message(Command("sendrichstreamstop"))
+async def cmd_send_rich_stream_stop(
+        message: Message,
+        bot: Bot,
+) -> None:
+    draft_id = randint(1, 100_000_000)
+    stop_event = asyncio.Event()
+    active_drafts[draft_id] = stop_event
+
+    text = FINAL_MARKDOWN
+    try:
+        for chunk in _build_chunks(FINAL_MARKDOWN):
+            await bot.send_rich_message_draft(
+                chat_id=message.chat.id,
+                draft_id=draft_id,
+                rich_message=InputRichMessage(markdown=chunk),
+                can_stop=True,
+                keep_on_stop=True,
+            )
+            await asyncio.sleep(0.7)
+            if stop_event.is_set():
+                text = chunk
+                break
+    finally:
+        active_drafts.pop(draft_id, None)
+
+    await message.answer_rich(
+        rich_message=InputRichMessage(markdown=text),
+    )
+
+
+@router.stopped_message_generation()
+async def on_generation_stopped(
+        event: MessageGenerationStopped,
+) -> None:
+    stop_event = active_drafts.get(event.draft_id)
+    if stop_event is not None:
+        stop_event.set()
+```
+
 ## Медіафайли {: id="media" }
 
 Не тільки текст — у RM можна вбудовувати медіа. Тут виникає неприємна особливість \nRich Messages: медіафайли не можна передавати через `file_id`, лише за HTTP(S)-посиланнями. 
@@ -399,6 +771,41 @@ async def cmd_send_rich_media(
     `<tg-slideshow>` (слайд-шоу), всередину яких вкладаються медіа-блоки. Переглянути рендеринг у живому режимі можна в
     [@richtextdemobot](https://telegram.dog/richtextdemobot).
 
+
+### Локальні файли й `file_id` {: id="media-attach" }
+
+З Bot API 10.2 ідентифікатор у посиланні `tg://photo`, `tg://video` або `tg://audio` має збігатися із записом у `media`. Дозволено від 1 до 64 латинських літер, цифр, дефісів або підкреслень. Для повторного надсилання замініть `FSInputFile(...)` на `file_id`, отриманий тим самим ботом.
+
+```python
+from aiogram.types import (
+    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+)
+
+@router.message(Command("sendrichmediafile"))
+async def send_logo(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://photo?id=logo "Logo")',
+        media=[InputRichMessageMedia(
+            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+        )],
+    ))
+```
+
+### Документи {: id="media-document" }
+
+Для локального документа вкажіть `tg://document` або тег `<tg-document>` в HTML. У режимі блоків задайте підпис у `InputRichBlockDocument` через `RichBlockCaption`.
+
+```python
+@router.message(Command("sendrichdoc"))
+async def send_notes(message: Message):
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown='![](tg://document?id=notes "v4.2.0")',
+        media=[InputRichMessageMedia(
+            id="notes",
+            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+        )],
+    ))
+```
 
 ## Як перехопити та розібрати Rich Message {: id="parsing" }
 

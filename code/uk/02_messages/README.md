@@ -1,3 +1,3 @@
 # Робота з повідомленнями
 
-У цій директорії ви знайдете вихідні файли для розділу https://vadim-khristenko.github.io/aiogram-3-guide/en/messages/
+[messages-text](../../../book_src/uk/messages-text.md) · [messages-media](../../../book_src/uk/messages-media.md)
