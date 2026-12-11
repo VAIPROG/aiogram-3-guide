@@ -279,6 +279,7 @@ plugins:
             - 'Inline Mode': inline-mode.md
             - 'Payments': payments.md
             - 'Guest Mode': guest-bots.md
+            - 'Further reading': blog/index.md
             - '📚 Print edition': book.md
             - '🔒 Advanced Level': advanced-teaser.md
           
@@ -378,6 +379,7 @@ plugins:
             - 'Інлайн-режим': inline-mode.md
             - 'Платежі': payments.md
             - 'Гостьовий режим': guest-bots.md
+            - 'Додаткові матеріали': blog/index.md
             - '📚 Друкована книга': book.md
             - '🔒 Просунутий рівень': advanced-teaser.md
           
@@ -475,6 +477,7 @@ plugins:
             - '内联模式': inline-mode.md
             - '支付': payments.md
             - '访客模式': guest-bots.md
+            - '拓展阅读': blog/index.md
             - '📚 纸质书': book.md
             - '🔒 进阶内容': advanced-teaser.md
 
