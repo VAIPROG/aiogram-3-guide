@@ -387,8 +387,8 @@ async def on_release_button(
     await callback.answer(answers[callback.data], show_alert=True)
 ```
 
-![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
-![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+![Rich Message](../images/en/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![Rich Message](../images/en/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
 
 ## Editing Rich Messages {: id="editing" }
 
@@ -468,8 +468,8 @@ Step by step:
 3. Instead of the `text` argument we pass `rich_message` with the new content — a regular `InputRichMessage`,
    exactly the same as when sending.
 
-![Rich Message](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![Rich Message](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![Rich Message](../images/en/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![Rich Message](../images/en/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### A checklist built from blocks {: id="editing-blocks" }
 
