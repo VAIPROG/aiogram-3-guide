@@ -268,10 +268,10 @@ async def cmd_hello(message: Message):
 from aiogram.filters import Command, CommandObject
 from aiogram.utils.formatting import Text, Bold
 
-@router.message(Command("hello"))
-async def cmd_hello(message: Message):
+@router.message(Command("hello2"))
+async def cmd_hello2(message: Message):
     content = Text(
-        "Hello, ",
+        "你好，",
         Bold(message.from_user.full_name)
     )
     await message.answer(
@@ -484,6 +484,7 @@ async def cmd_links(message: Message):
 aiogram 开发人员为此做了一个特殊的帮助方法 `hide_link()`：
 ```python
 # 新导入！
+from aiogram.types import LinkPreviewOptions
 from aiogram.utils.markdown import hide_link
 
 @router.message(Command("hidden_link"))
@@ -494,7 +495,18 @@ async def cmd_hidden_link(message: Message):
         f"Users: *don't read documentation*\n"
         f"Pear:"
     )
+
+
+@router.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Bot API 又更新了！", link_preview_options=preview)
 ```
+
+在 `/hidden_link2` 示例中，网址由 `LinkPreviewOptions` 指定，消息正文只包含说明文字。要发送带插图的长文，可以使用[富消息](rich-messages.md)。
 
 ![带有隐藏链接的图像](../images/ru/messages/hidden_link.png)
 

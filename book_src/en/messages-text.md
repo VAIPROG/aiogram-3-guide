@@ -277,8 +277,8 @@ collect the text and information on which parts of it should be formatted separa
 from aiogram.filters import Command, CommandObject
 from aiogram.utils.formatting import Text, Bold
 
-@router.message(Command("hello"))
-async def cmd_hello(message: Message):
+@router.message(Command("hello2"))
+async def cmd_hello2(message: Message):
     content = Text(
         "Hello, ",
         Bold(message.from_user.full_name)
@@ -508,6 +508,7 @@ The aiogram developers even created a special helper method `hide_link()` for th
 
 ```python
 # new import!
+from aiogram.types import LinkPreviewOptions
 from aiogram.utils.markdown import hide_link
 
 @router.message(Command("hidden_link"))
@@ -518,7 +519,18 @@ async def cmd_hidden_link(message: Message):
         f"Users: *do not read documentation*\n"
         f"Groosha:"
     )
+
+
+@router.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Another Bot API update!", link_preview_options=preview)
 ```
+
+With `/hidden_link2`, the URL comes from `LinkPreviewOptions`. The message itself contains only the caption. For a longer illustrated article, use [Rich Messages](rich-messages.md).
 
 ![Image with Hidden Link](../images/en/messages/hidden_link.png)
 

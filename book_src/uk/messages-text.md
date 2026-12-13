@@ -270,10 +270,10 @@ async def cmd_hello(message: Message):
 from aiogram.filters import Command, CommandObject
 from aiogram.utils.formatting import Text, Bold
 
-@router.message(Command("hello"))
-async def cmd_hello(message: Message):
+@router.message(Command("hello2"))
+async def cmd_hello2(message: Message):
     content = Text(
-        "Hello, ",
+        "Вітаю, ",
         Bold(message.from_user.full_name)
     )
     await message.answer(
@@ -491,6 +491,7 @@ async def cmd_links(message: Message):
 Розробники aiogram для цього навіть зробили спеціальний допоміжний метод `hide_link()`:
 ```python
 # новий імпорт!
+from aiogram.types import LinkPreviewOptions
 from aiogram.utils.markdown import hide_link
 
 @router.message(Command("hidden_link"))
@@ -501,7 +502,18 @@ async def cmd_hidden_link(message: Message):
         f"Користувачі: *не читають документацію*\n"
         f"Груша:"
     )
+
+
+@router.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Знову оновлення Bot API!", link_preview_options=preview)
 ```
+
+У команді `/hidden_link2` адресу задає `LinkPreviewOptions`. У самому повідомленні залишається лише підпис. Для довгої статті з ілюстраціями скористайтеся [Rich Messages](rich-messages.md).
 
 ![Зображення з прихованим посиланням](../images/ru/messages/hidden_link.png)
 

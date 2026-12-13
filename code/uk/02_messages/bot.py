@@ -10,7 +10,7 @@ from aiogram.client.default import DefaultBotProperties                         
 from aiogram.enums import ParseMode                                                                  # Режими форматування тексту (HTML, Markdown)
 from aiogram.filters import Command, CommandObject, CommandStart                                     # Фільтри команд
 from aiogram.types import Message, FSInputFile, URLInputFile, BufferedInputFile, LinkPreviewOptions  # Типи повідомлень та файлів
-from aiogram.utils.formatting import as_list, as_marked_section, Bold, as_key_value, HashTag         # Утиліти форматування тексту
+from aiogram.utils.formatting import Text, as_list, as_marked_section, Bold, as_key_value, HashTag         # Утиліти форматування тексту
 from aiogram.utils.markdown import hide_link                                                         # Утиліта прихованих посилань
 from aiogram.utils.media_group import MediaGroupBuilder                                              # Для створення альбомів
 
@@ -91,6 +91,21 @@ async def cmd_hello(message: Message):
         f"Привіт, {html.bold(html.quote(message.from_user.full_name))}",
         parse_mode=ParseMode.HTML
     )
+
+
+@dp.message(Command("hello2"))
+async def cmd_hello2(message: Message):
+    content = Text("Вітаю, ", Bold(message.from_user.full_name))
+    await message.answer(**content.as_kwargs())
+
+
+@dp.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Знову оновлення Bot API!", link_preview_options=preview)
 
 
 @dp.message(Command("advanced_formatting"))
@@ -395,7 +410,9 @@ async def cmd_album(message: Message):
     )
 
 
-@dp.message(F.text)
+@dp.message(F.text, F.entities.func(lambda entities: any(
+    item.type in {"url", "email", "code"} for item in (entities or [])
+)))
 async def extract_data(message: Message):
     """
     Обробник будь-якого текстового повідомлення - демонструє витягування сутностей
@@ -435,8 +452,6 @@ async def extract_data(message: Message):
 async def echo_with_time(message: Message):
     """
     Альтернативний обробник тексту - демонструє відлуння повідомлень з міткою часу
-    ПРИМІТКА: Цей обробник зараз перевизначений обробником extract_data вище
-    Щоб використовувати цей обробник, закоментуйте попередній @dp.message(F.text) обробник
     """
     # Отримання поточного часу в часовому поясі ПК
     time_now = datetime.now().strftime('%H:%M')

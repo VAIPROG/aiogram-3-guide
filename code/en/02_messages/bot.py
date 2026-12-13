@@ -10,7 +10,7 @@ from aiogram.client.default import DefaultBotProperties                         
 from aiogram.enums import ParseMode                                                                  # Text formatting modes (HTML, Markdown)
 from aiogram.filters import Command, CommandObject, CommandStart                                     # Command filters
 from aiogram.types import Message, FSInputFile, URLInputFile, BufferedInputFile, LinkPreviewOptions  # Message and file types
-from aiogram.utils.formatting import as_list, as_marked_section, Bold, as_key_value, HashTag         # Text formatting utilities
+from aiogram.utils.formatting import Text, as_list, as_marked_section, Bold, as_key_value, HashTag         # Text formatting utilities
 from aiogram.utils.markdown import hide_link                                                         # Hidden link utility
 from aiogram.utils.media_group import MediaGroupBuilder                                              # For creating albums
 
@@ -91,6 +91,21 @@ async def cmd_hello(message: Message):
         f"Hello, {html.bold(html.quote(message.from_user.full_name))}",
         parse_mode=ParseMode.HTML
     )
+
+
+@dp.message(Command("hello2"))
+async def cmd_hello2(message: Message):
+    content = Text("Hello, ", Bold(message.from_user.full_name))
+    await message.answer(**content.as_kwargs())
+
+
+@dp.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Another Bot API update!", link_preview_options=preview)
 
 
 @dp.message(Command("advanced_formatting"))
@@ -395,7 +410,9 @@ async def cmd_album(message: Message):
     )
 
 
-@dp.message(F.text)
+@dp.message(F.text, F.entities.func(lambda entities: any(
+    item.type in {"url", "email", "code"} for item in (entities or [])
+)))
 async def extract_data(message: Message):
     """
     Handler for any text message - demonstrates entity extraction
@@ -435,8 +452,6 @@ async def extract_data(message: Message):
 async def echo_with_time(message: Message):
     """
     Alternative text handler - demonstrates message echoing with timestamp
-    NOTE: This handler is currently overridden by the extract_data handler above
-    To use this handler, comment out the previous @dp.message(F.text) handler
     """
     # Get current time in the PC's timezone
     time_now = datetime.now().strftime('%H:%M')

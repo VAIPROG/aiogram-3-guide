@@ -8,7 +8,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import Message, FSInputFile, URLInputFile, BufferedInputFile, LinkPreviewOptions
-from aiogram.utils.formatting import as_list, as_marked_section, Bold, as_key_value, HashTag
+from aiogram.utils.formatting import Text, as_list, as_marked_section, Bold, as_key_value, HashTag
 from aiogram.utils.markdown import hide_link
 from aiogram.utils.media_group import MediaGroupBuilder
 
@@ -67,6 +67,21 @@ async def cmd_hello(message: Message):
         f"你好，{html.bold(html.quote(message.from_user.full_name))}",
         parse_mode=ParseMode.HTML
     )
+
+
+@dp.message(Command("hello2"))
+async def cmd_hello2(message: Message):
+    content = Text("你好，", Bold(message.from_user.full_name))
+    await message.answer(**content.as_kwargs())
+
+
+@dp.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Bot API 又更新了！", link_preview_options=preview)
 
 
 @dp.message(Command("advanced_formatting"))
@@ -306,7 +321,9 @@ async def cmd_album(message: Message):
     )
 
 
-@dp.message(F.text)
+@dp.message(F.text, F.entities.func(lambda entities: any(
+    item.type in {"url", "email", "code"} for item in (entities or [])
+)))
 async def extract_data(message: Message):
     data = {
         "url": "<N/A>",
