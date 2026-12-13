@@ -56,3 +56,16 @@ async def send_notes(message: Message):
             media=InputMediaDocument(media=FSInputFile(Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets/release-notes.pdf")),
         )],
     ))
+
+
+@router.message(Command("sendrichmediafileid"))
+async def reuse_photo(message: Message):
+    source = message.reply_to_message
+    if source is None or not source.photo:
+        await message.answer("请回复照片并发送 /sendrichmediafileid。")
+        return
+    photo = InputMediaPhoto(media=source.photo[-1].file_id)
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown="![](tg://photo?id=logo)",
+        media=[InputRichMessageMedia(id="logo", media=photo)],
+    ))

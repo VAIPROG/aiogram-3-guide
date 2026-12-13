@@ -6,4 +6,4 @@
 python main.py
 ```
 
-`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichdoc`
+`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`

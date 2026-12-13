@@ -65,9 +65,7 @@ Rich Messages **не замінюють** старий добрий `sendMessage
 Іншими словами: якщо вам потрібно надіслати просте і коротке «Готово ✅» — це `sendMessage`. 
 Якщо вам потрібно надіслати структурований звіт з таблицями і сносками на половину екрана — це `sendRichMessage`.
 
-Ще один важливий момент, який варто згадати перед переходом до практичної частини:
-у RM не існує такого поняття, як "parse mode": мова розмітки залежить від того, який саме аргумент
-функції ви оберете — `markdown` або `html`. Краще явно, ніж неявно.
+У Rich Messages немає `parse_mode`. Укажіть рівно одне поле в `InputRichMessage` — `markdown`, `html` або [`blocks`](#blocks). З Bot API 10.2 третій варіант дає змогу скласти повідомлення з об’єктів Python.
 
 ## Як відправити Rich Message {: id="how-to-send" }
 
@@ -161,6 +159,11 @@ async def cmd_send_rich(
     Rich Markdown дозволяє вставляти підтримувані HTML-теги прямо всередину markdown-тексту. Це зручно, коли якийсь
     блок простіше виразити тегом, а основний текст хочеться тримати в markdown. А якщо потрібен повний контроль над усіма
     можливостями форматування — беріть цілком `html`-варіант, як ми зробили вище.
+Telegram автоматично виділяє посилання, адреси електронної пошти, імена користувачів, хештеги, команди, номери телефонів і карток. Щоб команда на кшталт `/reset` у прикладі залишилась звичайним текстом, вимкніть розпізнавання для цього повідомлення.
+
+```python
+InputRichMessage(markdown="/reset", skip_entity_detection=True)
+```
 
 ## Побудова з блоків {: id="blocks" }
 
@@ -194,6 +197,7 @@ async def cmd_send_rich(
 | `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
 | `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
 | `InputRichBlockThinking` | `text`, лише для [чернеток](#streaming) |
+Для карт значення `zoom` становить від 0 до 24. Ширина й висота можуть бути від 0 до 10 000, їхня сума не перевищує 10 000, а співвідношення сторін — 20∶1. Для нумерації задайте кожному пункту `value` і тип позначки `type` (`a`, `A`, `i`, `I` або `1`). Розгортана цитата зберігає вміст у `text`, звичайна блокова цитата — у `blocks`.
 
 ### Квартальний звіт {: id="blocks-example" }
 
@@ -718,9 +722,9 @@ async def on_generation_stopped(
 
 ## Медіафайли {: id="media" }
 
-Не тільки текст — у RM можна вбудовувати медіа. Тут виникає неприємна особливість \nRich Messages: медіафайли не можна передавати через `file_id`, лише за HTTP(S)-посиланнями. 
+Для загальнодоступного зображення вкажіть у розмітці HTTPS-посилання. Щоб надіслати файл із диска або повторно використати відомий боту файл, скористайтеся [вкладеннями](#media-attach).
 
-У Rich Markdown для медіафайлів підтримується стандартний Markdown-синтаксис: `![alt](URL "title")`. Однак \nчастина з altом (в звичайному вебі він використовується в разі, коли медіафайл не завантажився або в режимі «тільки текст») \nу Telegram ніде не відображається, а видимий підпис потрібно задавати одразу після URL у лапках. \nВтім, подивіться приклад нижче — і все стане зрозуміло:
+У Rich Markdown зображення записують як `![alt](URL "title")`. Telegram не показує текст у квадратних дужках. Щоб читач побачив підпис, напишіть його в лапках після URL.
 
 ```python title="bot/handlers/rich_media.py"
 from aiogram import Router
@@ -790,6 +794,21 @@ async def send_logo(message: Message):
         )],
     ))
 ```
+Кожен `file_id` прив’язаний до конкретного бота. Надішліть боту фото, а у відповідь на нього — `/sendrichmediafileid`. Обробник вибере найбільший доступний розмір фото. Посилання залишиться таким самим, як у [прикладі із завантаженням](#media-attach).
+
+```python
+@router.message(Command("sendrichmediafileid"))
+async def reuse_photo(message: Message):
+    source = message.reply_to_message
+    if source is None or not source.photo:
+        await message.answer("Надішліть /sendrichmediafileid у відповідь на фото.")
+        return
+    photo = InputMediaPhoto(media=source.photo[-1].file_id)
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown="![](tg://photo?id=logo)",
+        media=[InputRichMessageMedia(id="logo", media=photo)],
+    ))
+```
 
 ### Документи {: id="media-document" }
 
@@ -805,6 +824,19 @@ async def send_notes(message: Message):
             media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
         )],
     ))
+```
+```html
+<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
+<figcaption>Release notes</figcaption></figure>
+```
+
+```python
+from aiogram.types import InputRichBlockDocument, RichBlockCaption
+
+InputRichBlockDocument(
+    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+    caption=RichBlockCaption(text="Release notes"),
+)
 ```
 
 ## Як перехопити та розібрати Rich Message {: id="parsing" }

@@ -6,4 +6,4 @@ Run from this directory with Python 3.14 and aiogram 3.31 or later. Set `TEST_BO
 python main.py
 ```
 
-`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichdoc`
+`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`

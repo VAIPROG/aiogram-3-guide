@@ -50,7 +50,7 @@ Rich Messages **do not replace** the good old `sendMessage` with MarkdownV2 and 
 
 In other words: if you need to send a simple and short "Done ✅" — use `sendMessage`. If you need to send a structured report with tables and footnotes that fills half the screen — use `sendRichMessage`.
 
-One more important point to mention before moving on to the practical part: RMs do not have a concept of a "parse mode": the markup language depends on which function argument you choose — `markdown` or `html`. Explicit is better than implicit, right.
+Rich Messages have no `parse_mode`. Set exactly one field on `InputRichMessage` — `markdown`, `html` or [`blocks`](#blocks). Bot API 10.2 added the third option for building the message directly from Python objects.
 
 ## How to send a Rich Message {: id="how-to-send" }
 
@@ -142,6 +142,11 @@ The result looks like this:
     Rich Markdown allows inserting supported HTML tags directly into markdown text. This is convenient when a certain
     block is easier to express with a tag, while you want to keep the main text in markdown. And if you need full control over all
     formatting capabilities — use the full `html` variant, like we did above.
+Telegram automatically highlights URLs, email addresses, usernames, hashtags, commands and numbers that look like phone or card numbers. When quoting a command such as `/reset`, you may want to keep it as plain text. Disable automatic detection for this message.
+
+```python
+InputRichMessage(markdown="/reset", skip_entity_detection=True)
+```
 
 ## Building with blocks {: id="blocks" }
 
@@ -175,6 +180,7 @@ Each class sets its own `type`. Headings require a `size` from 1 (largest) to 6.
 | `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
 | `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
 | `InputRichBlockThinking` | `text`, only for [drafts](#streaming) |
+For maps, `zoom` ranges from 0 to 24. Width and height can each range from 0 to 10,000, their sum cannot exceed 10,000 and the maximum aspect ratio is 20∶1. To number a list, set each item’s `value` and marker `type` (`a`, `A`, `i`, `I` or `1`). Expandable quotations store their content in `text`, while ordinary block quotations use `blocks`.
 
 ### A quarterly report {: id="blocks-example" }
 
@@ -697,7 +703,7 @@ async def on_generation_stopped(
 
 ## Media files {: id="media" }
 
-It's not limited to text — you can embed media inside an RM. Here an unpleasant peculiarity of Rich Messages appears: media files cannot be sent via `file_id`, only via HTTP(S) links.
+For a public image, put its HTTPS URL in the markup. For a local file or a file already known to this bot, use [media attachments](#media-attach).
 
 Rich Markdown supports the standard Markdown syntax for media files: `![alt](URL "title")`. However, the alt-text part (on the regular web it's used when a media file fails to load or in "text-only" mode) is not displayed anywhere in Telegram, and the visible caption must be specified immediately after the URL in quotes. Anyway, look at the example below and you'll understand:
 
@@ -767,6 +773,21 @@ async def send_logo(message: Message):
         )],
     ))
 ```
+A `file_id` belongs to a specific bot. Send a photo to your bot, then reply to that photo with `/sendrichmediafileid`. The handler takes the largest available size from the replied-to message. The link stays the same as in the [upload example](#media-attach).
+
+```python
+@router.message(Command("sendrichmediafileid"))
+async def reuse_photo(message: Message):
+    source = message.reply_to_message
+    if source is None or not source.photo:
+        await message.answer("Reply to a photo with /sendrichmediafileid.")
+        return
+    photo = InputMediaPhoto(media=source.photo[-1].file_id)
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown="![](tg://photo?id=logo)",
+        media=[InputRichMessageMedia(id="logo", media=photo)],
+    ))
+```
 
 ### Documents {: id="media-document" }
 
@@ -782,6 +803,19 @@ async def send_notes(message: Message):
             media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
         )],
     ))
+```
+```html
+<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
+<figcaption>Release notes</figcaption></figure>
+```
+
+```python
+from aiogram.types import InputRichBlockDocument, RichBlockCaption
+
+InputRichBlockDocument(
+    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+    caption=RichBlockCaption(text="Release notes"),
+)
 ```
 
 ## How to capture and parse a Rich Message {: id="parsing" }

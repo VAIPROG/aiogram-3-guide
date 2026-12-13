@@ -61,8 +61,7 @@ Rich Messages **并不替代** 久经考验的 `sendMessage`，支持 MarkdownV2
 换句话说：如果你需要发送简单且简短的「完成 ✅」——这是 `sendMessage`. 
 如果你需要发送带表格和脚注、占据半个屏幕的结构化报告——这是 `sendRichMessage`.
 
-还有一个重要的点，值得在进入实践部分之前提一提：
-在 RM 中不存在所谓的 "parse mode"：标记语言取决于你选择的哪个函数参数 — `markdown` 或 `html`。显式优于隐式，是吧。
+富消息没有 `parse_mode`。必须且只能在 `InputRichMessage` 的 `markdown`、`html` 和 [`blocks`](#blocks) 三个字段中填写一个。Bot API 10.2 新增的第三种方式允许直接用 Python 对象构建消息。
 
 ## 如何发送 Rich Message {: id="how-to-send" }
 
@@ -152,6 +151,11 @@ async def cmd_send_rich(
 
 !!! tip "Markdown 和 HTML 可以混用"
     Rich Markdown 允许将受支持的 HTML 标签直接插入到 markdown 文本中。这在某些块用标签表达更简单而主要文本希望保留为 markdown 时很方便。如果需要对所有格式化功能进行完全控制——就像我们上面做的那样，直接使用 `html` 版本。
+Telegram 会自动识别链接、电子邮箱、用户名、标签、命令、电话号码和银行卡号。如果希望示例中的 `/reset` 保持为普通文本，可以为这条消息关闭自动识别。
+
+```python
+InputRichMessage(markdown="/reset", skip_entity_detection=True)
+```
 
 ## 用内容块构建消息 {: id="blocks" }
 
@@ -185,6 +189,7 @@ async def cmd_send_rich(
 | `InputRichBlockCollage` / `InputRichBlockSlideshow` | `blocks`, `caption` |
 | `InputRichBlockMap` | `location`, `zoom`, `width`, `height`, `caption` |
 | `InputRichBlockThinking` | `text`, 仅用于[草稿](#streaming) |
+地图的 `zoom` 取值为 0 至 24。宽和高各为 0 至 10000，两者之和不能超过 10000，长宽比最多为 20∶1。要给列表编号，请为每项设置 `value` 和编号类型 `type`（`a`、`A`、`i`、`I` 或 `1`）。可展开引文的内容放在 `text` 中，普通块引文则使用 `blocks`。
 
 ### 季度报告示例 {: id="blocks-example" }
 
@@ -701,8 +706,7 @@ async def on_generation_stopped(
 
 ## 媒体文件 {: id="media" }
 
-文本并不限于此 — 可以在 RM 中嵌入媒体。这里出现了一个不太令人愉快的特性
-Rich Messages: 媒体文件不能通过 `file_id` 传输，只能通过 HTTP(S) 链接。
+公开图片可以直接在标记中使用 HTTPS 链接。本地文件和当前机器人已接收过的文件可以通过[媒体附件](#media-attach)发送。
 
 在 Rich Markdown 中，对于媒体文件支持标准的 Markdown 语法: `![alt](URL "title")`. 然而
 带有 alt 文本的部分（在普通网页上，当媒体文件未加载或处于“仅文本”模式时会使用）
@@ -776,6 +780,21 @@ async def send_logo(message: Message):
         )],
     ))
 ```
+`file_id` 只能由获得它的机器人使用。先给机器人发一张照片，再回复这张照片并发送 `/sendrichmediafileid`。处理函数选取最大尺寸的照片。标记中的链接与[上传示例](#media-attach)相同。
+
+```python
+@router.message(Command("sendrichmediafileid"))
+async def reuse_photo(message: Message):
+    source = message.reply_to_message
+    if source is None or not source.photo:
+        await message.answer("请回复照片并发送 /sendrichmediafileid。")
+        return
+    photo = InputMediaPhoto(media=source.photo[-1].file_id)
+    await message.answer_rich(rich_message=InputRichMessage(
+        markdown="![](tg://photo?id=logo)",
+        media=[InputRichMessageMedia(id="logo", media=photo)],
+    ))
+```
 
 ### 文档 {: id="media-document" }
 
@@ -791,6 +810,19 @@ async def send_notes(message: Message):
             media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
         )],
     ))
+```
+```html
+<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
+<figcaption>Release notes</figcaption></figure>
+```
+
+```python
+from aiogram.types import InputRichBlockDocument, RichBlockCaption
+
+InputRichBlockDocument(
+    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+    caption=RichBlockCaption(text="Release notes"),
+)
 ```
 
 ## 如何捕获并解析 富消息 {: id="parsing" }
