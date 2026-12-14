@@ -358,13 +358,183 @@ async def stream_reply(message: Message, llm_client: LLMClient, messages: list[d
 
     if text.strip():
         await message.answer(text)
+        return text
+    return None
 ```
 
 ![type:video](../images/project_threads_llm/streaming_demo.mp4)
 
 ## 对话历史 {: id="history" }
 
-用 `(user_id, message_thread_id)` 作为存储键。在常规聊天中处理 `/new`，调用 `create_forum_topic`，再向返回的话题发送欢迎消息。每轮只保存一次问题和最终回答。先注册常规聊天的路由器，避免把无关消息传入模型。
+假设你在一个话题中请机器人翻译句子，在另一个话题中请它解题。如果只按用户 ID 保存记录，模型在解题时也会看到翻译请求。不同私聊中的话题 ID 也可能相同，因此需要把用户 ID 和话题 ID 组合起来作为键。
+
+用 `LLMChatMeta` 保存话题设置，`messages` 只保存用户的问题和助手的回答。每次请求时重新生成系统消息，这样切换角色后就能立即生效。
+
+```python title="src/bot/storage.py"
+from enum import StrEnum
+
+from pydantic import Field, BaseModel
+
+
+class Role(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    SYSTEM = "system"
+
+
+class Message(BaseModel):
+    role: Role
+    content: str
+
+    def to_call_dict(self):
+        return {
+            "role": self.role.value,
+            "content": self.content,
+        }
+
+    @classmethod
+    def from_call_dict(
+            cls,
+            data: dict[str, str],
+    ) -> "Message":
+        return cls(
+            role=Role(data["role"]),
+            content=data["content"],
+        )
+
+
+class LLMChatMeta(BaseModel):
+    user_id: int
+    thread_id: int
+    prompt_key: str = "default"
+    temperature: float = 0.7
+
+
+class LLMChat(BaseModel):
+    meta: LLMChatMeta
+    messages: list[Message] = Field(default_factory=list)
+
+    @property
+    def is_chat_start(self):
+        return len(self.messages) <= 2
+
+
+class InMemoryChatStorage:
+    def __init__(self):
+        self.__storage: dict[str, LLMChat] = dict()
+
+    @staticmethod
+    def _get_key(
+            user_id: int,
+            thread_id: int,
+    ) -> str:
+        return f"{user_id}_{thread_id}"
+
+    async def create(
+        self,
+        user_id: int,
+        thread_id: int,
+    ) -> None:
+        new_chat_key = self._get_key(user_id, thread_id)
+        self.__storage[new_chat_key] = LLMChat(
+            meta=LLMChatMeta(
+                user_id=user_id,
+                thread_id=thread_id,
+            )
+        )
+
+    async def get(
+            self,
+            user_id: int,
+            thread_id: int,
+    ) -> LLMChat | None:
+        return self.__storage.get(self._get_key(user_id, thread_id))
+
+    async def update(
+            self,
+            user_id: int,
+            thread_id: int,
+            new_version: LLMChat,
+    ):
+        llm_chat_id = self._get_key(user_id, thread_id)
+        self.__storage[llm_chat_id] = new_version
+
+
+memory_chat_storage = InMemoryChatStorage()
+```
+
+不用启动模型或连接 Telegram 就能验证对话是否隔离。把下面的测试追加到 `storage.py` 末尾，运行 `python src/bot/storage.py`。只有用户 7 的话题 12 中应该有答案。测试通过时程序会直接退出，没有输出。
+
+```python
+async def check_history():
+    store = InMemoryChatStorage()
+    await store.create(7, 12)
+    await store.create(7, 13)
+    await store.create(8, 12)
+    chat = await store.get(7, 12)
+    chat.messages.append(Message(role=Role.USER, content="2 + 2?"))
+    chat.messages.append(Message(role=Role.ASSISTANT, content="4"))
+    await store.update(7, 12, chat)
+    assert (await store.get(7, 12)).messages[-1].content == "4"
+    assert (await store.get(7, 13)).messages == []
+    assert (await store.get(8, 12)).messages == []
+
+
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(check_history())
+```
+
+把上一节的 `stream_reply` 保留在 `start.py` 中。它发送最终消息后会返回文本。在 `get_routers()` 中把以下路由放到 `start.router` 之后。在 General 中，`message_thread_id` 为空。发送欢迎消息时必须指定 `create_forum_topic` 返回的话题 ID，否则消息会出现在 General 中。
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import Message
+
+from ..llm import LLMClient
+from ..storage import Message as Turn, Role, memory_chat_storage as store
+from .start import stream_reply
+
+router = Router()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message):
+    topic = await message.bot.create_forum_topic(
+        chat_id=message.chat.id, name="新对话"
+    )
+    thread = topic.message_thread_id
+    await store.create(message.from_user.id, thread)
+    await message.bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread, text="请在这里发送第一个问题。"
+    )
+
+
+@router.message(F.text, F.message_thread_id.is_(None))
+async def in_general(message: Message):
+    await message.answer("请回到 General 发送 /new。")
+
+
+@router.message(F.text, F.message_thread_id)
+async def in_topic(message: Message, llm_client: LLMClient):
+    user, thread = message.from_user.id, message.message_thread_id
+    chat = await store.get(user, thread)
+    if chat is None:
+        await message.answer("请回到 General 发送 /new。")
+        return
+    question = Turn(role=Role.USER, content=message.text)
+    prompt = {"role": "system", "content": "请帮助用户解答问题。"}
+    history = [m.to_call_dict() for m in chat.messages]
+    reply = await stream_reply(message, llm_client, [prompt, *history, question.to_call_dict()])
+    if reply:
+        chat.messages.extend([question, Turn(role=Role.ASSISTANT, content=reply)])
+        await store.update(user, thread, chat)
+```
+
+发送两次 `/new`。在一个话题里告诉机器人你的名字，在另一个话题里问它你叫什么。检查发给模型的消息列表，确认两个话题各自独立。每次成功问答只会增加两条记录，草稿更新不会写入历史。重启后内存中的记录会消失，因此机器人会提示旧话题里的用户回到 General。需要长期保存时，可以让存储类的方法读写数据库。
+
+[完整项目](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/project_threads_llm/final_version/src/bot/handlers)将上述路由拆分到了多个文件。等这些模块都创建好后，再按下面的顺序注册。General 的兜底处理器放在该组最后。在话题内，先处理角色选择和命令，再处理普通文本。
 
 ```python
 from aiogram import Router, F

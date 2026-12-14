@@ -358,13 +358,183 @@ async def stream_reply(message: Message, llm_client: LLMClient, messages: list[d
 
     if text.strip():
         await message.answer(text)
+        return text
+    return None
 ```
 
 ![type:video](../images/project_threads_llm/streaming_demo.mp4)
 
 ## Історія повідомлень {: id="history" }
 
-Використайте пару `(user_id, message_thread_id)` як ключ. У загальній темі обробіть `/new`, викличте `create_forum_topic` й надішліть привітання в нову тему. Зберігайте запит і кінцеву відповідь по одному разу. Спершу зареєструйте роутер загальної теми, щоб сторонні повідомлення не потрапили в контекст моделі.
+Уявіть, що в одній темі ви просите перекласти речення, а в іншій розв’язати задачу. Якщо зберігати історію лише за ідентифікатором користувача, модель отримає обидві розмови разом. Номер теми теж може повторюватися в різних приватних чатах. Тому ключ складається з обох ідентифікаторів.
+
+Налаштування теми зберігатимемо в `LLMChatMeta`, а в `messages` лише запитання й відповіді. Системне повідомлення формуватимемо перед кожним запитом, щоб зміна ролі діяла одразу.
+
+```python title="src/bot/storage.py"
+from enum import StrEnum
+
+from pydantic import Field, BaseModel
+
+
+class Role(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    SYSTEM = "system"
+
+
+class Message(BaseModel):
+    role: Role
+    content: str
+
+    def to_call_dict(self):
+        return {
+            "role": self.role.value,
+            "content": self.content,
+        }
+
+    @classmethod
+    def from_call_dict(
+            cls,
+            data: dict[str, str],
+    ) -> "Message":
+        return cls(
+            role=Role(data["role"]),
+            content=data["content"],
+        )
+
+
+class LLMChatMeta(BaseModel):
+    user_id: int
+    thread_id: int
+    prompt_key: str = "default"
+    temperature: float = 0.7
+
+
+class LLMChat(BaseModel):
+    meta: LLMChatMeta
+    messages: list[Message] = Field(default_factory=list)
+
+    @property
+    def is_chat_start(self):
+        return len(self.messages) <= 2
+
+
+class InMemoryChatStorage:
+    def __init__(self):
+        self.__storage: dict[str, LLMChat] = dict()
+
+    @staticmethod
+    def _get_key(
+            user_id: int,
+            thread_id: int,
+    ) -> str:
+        return f"{user_id}_{thread_id}"
+
+    async def create(
+        self,
+        user_id: int,
+        thread_id: int,
+    ) -> None:
+        new_chat_key = self._get_key(user_id, thread_id)
+        self.__storage[new_chat_key] = LLMChat(
+            meta=LLMChatMeta(
+                user_id=user_id,
+                thread_id=thread_id,
+            )
+        )
+
+    async def get(
+            self,
+            user_id: int,
+            thread_id: int,
+    ) -> LLMChat | None:
+        return self.__storage.get(self._get_key(user_id, thread_id))
+
+    async def update(
+            self,
+            user_id: int,
+            thread_id: int,
+            new_version: LLMChat,
+    ):
+        llm_chat_id = self._get_key(user_id, thread_id)
+        self.__storage[llm_chat_id] = new_version
+
+
+memory_chat_storage = InMemoryChatStorage()
+```
+
+Перевіримо ізоляцію розмов без моделі й Telegram. Додайте цей тест у кінець `storage.py` і виконайте `python src/bot/storage.py`. Відповідь має бути лише в темі 12 користувача 7. Якщо перевірки пройдуть, програма завершиться без повідомлень.
+
+```python
+async def check_history():
+    store = InMemoryChatStorage()
+    await store.create(7, 12)
+    await store.create(7, 13)
+    await store.create(8, 12)
+    chat = await store.get(7, 12)
+    chat.messages.append(Message(role=Role.USER, content="2 + 2?"))
+    chat.messages.append(Message(role=Role.ASSISTANT, content="4"))
+    await store.update(7, 12, chat)
+    assert (await store.get(7, 12)).messages[-1].content == "4"
+    assert (await store.get(7, 13)).messages == []
+    assert (await store.get(8, 12)).messages == []
+
+
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(check_history())
+```
+
+Залиште функцію `stream_reply` з попереднього розділу у файлі `start.py`. Після надсилання вона повертає остаточний текст. У `get_routers()` додайте цей роутер після `start.router`. У General поле `message_thread_id` порожнє. Щоб привітання потрапило до нової теми, передайте ідентифікатор, який повернув метод `create_forum_topic`.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import Message
+
+from ..llm import LLMClient
+from ..storage import Message as Turn, Role, memory_chat_storage as store
+from .start import stream_reply
+
+router = Router()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message):
+    topic = await message.bot.create_forum_topic(
+        chat_id=message.chat.id, name="Новий чат"
+    )
+    thread = topic.message_thread_id
+    await store.create(message.from_user.id, thread)
+    await message.bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread, text="Напишіть тут перше запитання."
+    )
+
+
+@router.message(F.text, F.message_thread_id.is_(None))
+async def in_general(message: Message):
+    await message.answer("Перейдіть до General і надішліть /new.")
+
+
+@router.message(F.text, F.message_thread_id)
+async def in_topic(message: Message, llm_client: LLMClient):
+    user, thread = message.from_user.id, message.message_thread_id
+    chat = await store.get(user, thread)
+    if chat is None:
+        await message.answer("Перейдіть до General і надішліть /new.")
+        return
+    question = Turn(role=Role.USER, content=message.text)
+    prompt = {"role": "system", "content": "Допомагай користувачеві з його запитаннями."}
+    history = [m.to_call_dict() for m in chat.messages]
+    reply = await stream_reply(message, llm_client, [prompt, *history, question.to_call_dict()])
+    if reply:
+        chat.messages.extend([question, Turn(role=Role.ASSISTANT, content=reply)])
+        await store.update(user, thread, chat)
+```
+
+Двічі надішліть `/new`. В одній темі назвіть своє ім’я, а в іншій запитайте, як вас звати. Перевірте історію, яку бот надсилає моделі. Після кожної успішної відповіді в ній з’являються рівно два повідомлення. Чернетки туди не потрапляють. Після перезапуску сховище порожнє, тому в старій темі бот пропонує повернутися до General. Для тривалого зберігання перенесіть операції сховища в базу даних.
+
+У [готовому проєкті](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/project_threads_llm/final_version/src/bot/handlers) цей роутер розділено між файлами. Зібрати їх за наведеною нижче схемою можна, коли всі модулі вже створено. Загальний обробник для General реєструйте останнім у своїй групі. У темах спершу обробляйте вибір ролі й команди, а потім звичайний текст.
 
 ```python
 from aiogram import Router, F

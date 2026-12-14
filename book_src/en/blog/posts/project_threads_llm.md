@@ -358,13 +358,183 @@ async def stream_reply(message: Message, llm_client: LLMClient, messages: list[d
 
     if text.strip():
         await message.answer(text)
+        return text
+    return None
 ```
 
 ![type:video](../images/project_threads_llm/streaming_demo.mp4)
 
 ## Conversation history {: id="history" }
 
-Use the pair `(user_id, message_thread_id)` as a storage key. Handle `/new` in General, call `create_forum_topic` and send a welcome message to the returned thread. Store the user’s question and the final assistant reply once per turn. Register the General router first so that unrelated messages stay out of the model’s context.
+Imagine asking the bot to translate a sentence in one topic and solve a problem in another. If you index history by user alone, the second request includes the first conversation. A thread ID alone can also repeat across private chats. Use both IDs as the key.
+
+Keep the topic settings in `LLMChatMeta`. Store only user questions and assistant replies in `messages`. Build the system message for each request so that a change of persona takes effect immediately.
+
+```python title="src/bot/storage.py"
+from enum import StrEnum
+
+from pydantic import Field, BaseModel
+
+
+class Role(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    SYSTEM = "system"
+
+
+class Message(BaseModel):
+    role: Role
+    content: str
+
+    def to_call_dict(self):
+        return {
+            "role": self.role.value,
+            "content": self.content,
+        }
+
+    @classmethod
+    def from_call_dict(
+            cls,
+            data: dict[str, str],
+    ) -> "Message":
+        return cls(
+            role=Role(data["role"]),
+            content=data["content"],
+        )
+
+
+class LLMChatMeta(BaseModel):
+    user_id: int
+    thread_id: int
+    prompt_key: str = "default"
+    temperature: float = 0.7
+
+
+class LLMChat(BaseModel):
+    meta: LLMChatMeta
+    messages: list[Message] = Field(default_factory=list)
+
+    @property
+    def is_chat_start(self):
+        return len(self.messages) <= 2
+
+
+class InMemoryChatStorage:
+    def __init__(self):
+        self.__storage: dict[str, LLMChat] = dict()
+
+    @staticmethod
+    def _get_key(
+            user_id: int,
+            thread_id: int,
+    ) -> str:
+        return f"{user_id}_{thread_id}"
+
+    async def create(
+        self,
+        user_id: int,
+        thread_id: int,
+    ) -> None:
+        new_chat_key = self._get_key(user_id, thread_id)
+        self.__storage[new_chat_key] = LLMChat(
+            meta=LLMChatMeta(
+                user_id=user_id,
+                thread_id=thread_id,
+            )
+        )
+
+    async def get(
+            self,
+            user_id: int,
+            thread_id: int,
+    ) -> LLMChat | None:
+        return self.__storage.get(self._get_key(user_id, thread_id))
+
+    async def update(
+            self,
+            user_id: int,
+            thread_id: int,
+            new_version: LLMChat,
+    ):
+        llm_chat_id = self._get_key(user_id, thread_id)
+        self.__storage[llm_chat_id] = new_version
+
+
+memory_chat_storage = InMemoryChatStorage()
+```
+
+To test isolation without a model or Telegram, append this check to `storage.py` and run `python src/bot/storage.py`. Only user 7 in topic 12 should see the answer. A successful run finishes silently.
+
+```python
+async def check_history():
+    store = InMemoryChatStorage()
+    await store.create(7, 12)
+    await store.create(7, 13)
+    await store.create(8, 12)
+    chat = await store.get(7, 12)
+    chat.messages.append(Message(role=Role.USER, content="2 + 2?"))
+    chat.messages.append(Message(role=Role.ASSISTANT, content="4"))
+    await store.update(7, 12, chat)
+    assert (await store.get(7, 12)).messages[-1].content == "4"
+    assert (await store.get(7, 13)).messages == []
+    assert (await store.get(8, 12)).messages == []
+
+
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(check_history())
+```
+
+Keep `stream_reply` from the previous section in `start.py`. It returns the final text after sending it. Add the following router after `start.router` in `get_routers()`. In General, `message_thread_id` is absent. Send the welcome message explicitly to the ID returned by `create_forum_topic`, or it will appear in General.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import Message
+
+from ..llm import LLMClient
+from ..storage import Message as Turn, Role, memory_chat_storage as store
+from .start import stream_reply
+
+router = Router()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message):
+    topic = await message.bot.create_forum_topic(
+        chat_id=message.chat.id, name="New chat"
+    )
+    thread = topic.message_thread_id
+    await store.create(message.from_user.id, thread)
+    await message.bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread, text="Send your first question here."
+    )
+
+
+@router.message(F.text, F.message_thread_id.is_(None))
+async def in_general(message: Message):
+    await message.answer("Open General and send /new.")
+
+
+@router.message(F.text, F.message_thread_id)
+async def in_topic(message: Message, llm_client: LLMClient):
+    user, thread = message.from_user.id, message.message_thread_id
+    chat = await store.get(user, thread)
+    if chat is None:
+        await message.answer("Open General and send /new.")
+        return
+    question = Turn(role=Role.USER, content=message.text)
+    prompt = {"role": "system", "content": "Help the user with their questions."}
+    history = [m.to_call_dict() for m in chat.messages]
+    reply = await stream_reply(message, llm_client, [prompt, *history, question.to_call_dict()])
+    if reply:
+        chat.messages.extend([question, Turn(role=Role.ASSISTANT, content=reply)])
+        await store.update(user, thread, chat)
+```
+
+Try `/new` twice. Tell the bot your name in one topic and ask for it in the other. Check the outgoing history to verify isolation. Each successful turn adds exactly two messages. Draft updates never enter the history. A restart empties the store, so the handler directs users of old topics back to General. For persistent conversations, replace the storage methods with database operations.
+
+The [finished project](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/project_threads_llm/final_version/src/bot/handlers) splits this router across files. Use the following layout once those modules exist. Register the General fallback last in its group and persona and command handlers before ordinary topic text.
 
 ```python
 from aiogram import Router, F
