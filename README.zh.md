@@ -7,8 +7,8 @@
 
 这是一本使用 **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** 与 Python 开发 Telegram 机器人的教程（当前示例基线版本：**3.27.0+**）。
 
-
 **[阅读简体中文版](https://vai-rice.space/aiogram-3-guide/zh/)**
+
 所有章节源文件位于 [code 目录](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code)。
 
 历史版本：

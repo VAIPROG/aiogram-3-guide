@@ -7,8 +7,8 @@
 
 Перед вами книга по разработке Telegram-ботов на языке Python с использованием фреймворка **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** (актуальная база примеров: **3.27.0+**).
 
-
 **[Читать на русском](https://vai-rice.space/aiogram-3-guide/)**
+
 Исходные тексты ко всем главам расположены [в папке code](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code).
 
 Предыдущие версии:

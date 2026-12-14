@@ -7,8 +7,8 @@
 
 This is a book on developing Telegram bots in Python using the **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** framework (current example baseline: **3.27.0+**).
 
-
 **[Read in English](https://vai-rice.space/aiogram-3-guide/en/)**
+
 The source texts for all chapters are located [in the code folder](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code).
 
 Previous versions:

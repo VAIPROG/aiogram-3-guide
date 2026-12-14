@@ -154,9 +154,26 @@ async def file_link(bot):
     return await create_start_link(bot, "secretfile_42")
 ```
 
+Пробіл у рядку `Розділ 2` не можна передати в параметрі запуску напряму. З параметром `encode=True` [aiogram](https://docs.aiogram.dev/en/latest/utils/deep_linking.html) кодує текст у форматі URL-safe Base64. Обмеження у 64 символи діє після кодування. Спробуйте цей обробник окремо або зареєструйте його після обробників звичайних параметрів на кшталт `help`.
+
+```python
+from aiogram import html
+from aiogram.filters import CommandObject, CommandStart
+from aiogram.utils.deep_linking import create_start_link
+
+async def chapter_link(bot):
+    return await create_start_link(bot, "Розділ 2", encode=True)
+
+@router.message(CommandStart(deep_link=True, deep_link_encoded=True))
+async def start_encoded_deeplink(message: Message, command: CommandObject):
+    await message.answer(html.quote(command.args), parse_mode="HTML")
+```
+
 ### Групи й мінізастосунки {: id="groups" }
 
 Функція `create_startgroup_link()` через `startgroup` дає вибрати групу й надіслати `/start@your_bot payload`. Функція `create_startapp_link()` передає `startapp` мінізастосунку. Параметр можна ввести вручну. Перед надсиланням файла перевірте права доступу. Для запрошень перевірте, чи користувач новий і чи не запросив сам себе.
+
+У [довіднику Telegram](https://core.telegram.org/api/links) описано посилання, що відкривають чати, дописи та інші екрани застосунку.
 
 ## Надсилання тексту {: id="sending" }
 

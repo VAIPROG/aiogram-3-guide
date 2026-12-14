@@ -153,9 +153,26 @@ async def file_link(bot):
     return await create_start_link(bot, "secretfile_42")
 ```
 
+启动参数不能直接包含“第 2 章”中的汉字和空格。设置 `encode=True` 后，[aiogram](https://docs.aiogram.dev/en/latest/utils/deep_linking.html) 会用 URL 安全的 Base64 编码文本。编码后的参数不能超过 64 个字符。可以单独测试下面的处理器，也可以把它注册在处理 `help` 等明文参数的处理器之后。
+
+```python
+from aiogram import html
+from aiogram.filters import CommandObject, CommandStart
+from aiogram.utils.deep_linking import create_start_link
+
+async def chapter_link(bot):
+    return await create_start_link(bot, "第 2 章", encode=True)
+
+@router.message(CommandStart(deep_link=True, deep_link_encoded=True))
+async def start_encoded_deeplink(message: Message, command: CommandObject):
+    await message.answer(html.quote(command.args), parse_mode="HTML")
+```
+
 ### 群组和小程序 {: id="groups" }
 
 用 `create_startgroup_link()` 生成带 `startgroup` 的链接，选择群组后会发送 `/start@your_bot payload`。`create_startapp_link()` 通过 `startapp` 将参数传给小程序。任何人都能手动输入参数，所以发送文件前要检查权限。处理邀请时，还要确认被邀请人是新用户且没有邀请自己。
+
+[Telegram 客户端链接文档](https://core.telegram.org/api/links)还介绍了如何通过链接打开聊天、帖子和其他页面。
 
 ## 发送文本 {: id="sending" }
 

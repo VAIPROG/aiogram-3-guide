@@ -160,9 +160,26 @@ async def file_link(bot):
     return await create_start_link(bot, "secretfile_42")
 ```
 
+The space in `Chapter 2` cannot go into a start parameter directly. With `encode=True`, [aiogram](https://docs.aiogram.dev/en/latest/utils/deep_linking.html) converts the text to URL-safe Base64. The 64-character limit applies after encoding. Try this handler on its own, or register it after handlers for plain payloads such as `help`.
+
+```python
+from aiogram import html
+from aiogram.filters import CommandObject, CommandStart
+from aiogram.utils.deep_linking import create_start_link
+
+async def chapter_link(bot):
+    return await create_start_link(bot, "Chapter 2", encode=True)
+
+@router.message(CommandStart(deep_link=True, deep_link_encoded=True))
+async def start_encoded_deeplink(message: Message, command: CommandObject):
+    await message.answer(html.quote(command.args), parse_mode="HTML")
+```
+
 ### Groups and Mini Apps {: id="groups" }
 
 `create_startgroup_link()` uses `startgroup` to select a group and send `/start@your_bot payload`. `create_startapp_link()` passes `startapp` to a Mini App. Anyone can type a payload manually. Check access before sending a file. For referrals, verify the user is new and didn’t invite themselves.
+
+See [Telegram’s client link reference](https://core.telegram.org/api/links) for links that open chats, posts and other screens.
 
 ## Sending text {: id="sending" }
 
