@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/uk/filters-and-middlewares/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/uk/filters-and-middlewares/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/uk/filters-and-middlewares/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/uk/filters-and-middlewares/">
       
       
         <link rel="prev" href="../routers/">
@@ -481,18 +484,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Написання ботів для Telegram з aiogram 3.x - Фільтри та мідлвари">
   <meta property="og:description" content="Фільтри та мідлвари">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/uk/filters-and-middlewares/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/uk/filters-and-middlewares/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/uk/filters-and-middlewares/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/uk/filters-and-middlewares/">
   <meta name="twitter:title" content="Написання ботів для Telegram з aiogram 3.x - Фільтри та мідлвари">
   <meta name="twitter:description" content="Фільтри та мідлвари">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -669,13 +672,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -701,15 +704,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Навігація"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -726,20 +733,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -830,14 +839,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Робота з повідомленнями
+    Текстові повідомлення
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Медіафайли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1279,6 +1342,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Додаткові матеріали
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Друкована книга
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1696,7 +1815,7 @@
 </span><span id="__code-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </span></code></pre></div>
 <p>Перевіряємо:</p>
-<p><img alt="Робота фільтра в групі" src="../../images/ru/filters-and-middlewares/group_filter.png"></p>
+<p><img alt="Робота фільтра в групі" src="../../images/filters-and-middlewares/group_filter.png"></p>
 <p>Вроді всього добре, але що, якщо у нас буде не 2 хендлери, а 10? Доведеться кожному указувати наш 
 фільтр і ніде не забути. На щастя, фільтри можна чіплятися прямо на роутери! У цьому разі перевірка 
 буде виконана рівно один раз, коли оновлення долетить до цього роутера. Це може бути корисно, 
@@ -1793,7 +1912,7 @@
 словник, де витягнені юзернейми будуть лежати під ключем <code>usernames</code>. Відповідно, у хендлері, на 
 який навішаний цей фільтр, можна додати аргумент з точно таким самим названием у функцію-обробник. Готово! 
 Тепер немає потреби ще раз парсити все повідомлення й знову витягувати список юзернеймів: </p>
-<p><img alt="Перерахуємо витягнені юзернейми" src="../../images/ru/filters-and-middlewares/data_propagation_in_filter.png"></p>
+<p><img alt="Перерахуємо витягнені юзернейми" src="../../images/filters-and-middlewares/data_propagation_in_filter.png"></p>
 <h3 id="magic-filters">Магічні фільтри<a class="headerlink" href="#magic-filters" title="Permanent link">¶</a></h3>
 <p>Після знайомства з <code>ChatTypeFilter</code> з попереднього розділу, хтось може вигукнути: 
 «а навіщо взагалі так складно, якщо можна просто лямбдою: 
@@ -1877,7 +1996,7 @@
 <h3 id="magic-data">MagicData<a class="headerlink" href="#magic-data" title="Permanent link">¶</a></h3>
 <p>Нарешті, слегка торкнемося <a href="https://docs.aiogram.dev/en/latest/dispatcher/filters/magic_data.html">MagicData</a>. Цей фільтр 
 дозволяє піднятися на рівень вище в плані фільтрів, і оперувати значеннями, які передаються через мідлвари або 
-у <a href="../quickstart/#pass-extras">диспетчер/поллінг/вебхук</a>. Припустимо, у вас є популярний бот. І ось настав час 
+у <a href="../quickstart/#second-bot">диспетчер/поллінг/вебхук</a>. Припустимо, у вас є популярний бот. І ось настав час 
 провести тех.обслуговування: забекапити базу даних, почистити логи й т.д. Але при цьому не хочеться затикати бота, 
 щоб не втратити нову аудиторію: нехай він відповідає користувачам, мол, почекайте трошечко. </p>
 <p>Одне з можливих рішень — зробити спеціальний роутер, який буде перехоплювати повідомлення, колбеки й ін., якщо 
@@ -1976,7 +2095,7 @@
 <p>Давайте знову звернемося до документації aiogram 3.x, але вже в 
 <a href="https://docs.aiogram.dev/en/dev-3.x/dispatcher/middlewares.html#basics">іншому розділі</a> і подивимося на 
 наступне зображення:</p>
-<p><img alt="«цибулька» з мідлварів" src="../../images/ru/filters-and-middlewares/middlewares_structure.png"></p>
+<p><img alt="«цибулька» з мідлварів" src="../../images/filters-and-middlewares/middlewares_structure.png"></p>
 <p>Виявляється, мідлварів два види: зовнішні (outer) й внутрішні (inner або просто «мідлвари»). Яка різниця? 
 Outer виконуються до початку перевірки фільтрами, а inner — після. На практиці це означає, що повідомлення/колбек/інлайн-запит, 
 який проходить через outer-мідлварь, може так ні в один хендлер й не потрапити, але якщо він потрапив в inner, то далі 
@@ -2186,7 +2305,7 @@ Outer виконуються до початку перевірки фільтр
 </span><span id="__code-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>    <span class="n">router</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">middleware</span><span class="p">(</span><span class="n">HappyMonthMiddleware</span><span class="p">())</span>
 </span></code></pre></div>
 <p>Ось які результати вийшли в листопаді (11-й місяць):</p>
-<p><img alt="У кого-то місяць щасливий, а у кого-то не дуже" src="../../images/ru/filters-and-middlewares/happymonth.png"></p>
+<p><img alt="У кого-то місяць щасливий, а у кого-то не дуже" src="../../images/filters-and-middlewares/happymonth.png"></p>
 <h4 id="no-callbacks-on-weekend">Ніяких колбеків у вихідні!<a class="headerlink" href="#no-callbacks-on-weekend" title="Permanent link">¶</a></h4>
 <p>Припустимо, що на якомусь заводі є Telegram-бот й кожного ранку заводчане мають натискати на інлайн-кнопку, 
 щоб підтвердити свою присутність та дієздатність. Завод працює 5/2 й ми хочемо, щоб у суботу й неділю натискання 
@@ -2341,7 +2460,7 @@ Outer виконуються до початку перевірки фільтр
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 червня 2026 р. 16:11:16 UTC"><span class="timeago" datetime="2026-06-20T16:11:16+00:00" locale="uk"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 червня 2026 р. 16:11:16 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="11 грудня 2026 р. 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="uk"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="11 грудня 2026 р. 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

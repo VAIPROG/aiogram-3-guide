@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/guest-bots/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/guest-bots/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/guest-bots/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/guest-bots/">
       
       
         <link rel="prev" href="../payments/">
@@ -477,18 +480,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Пишем Telegram-ботов с aiogram 3.x - Гостевой режим (Guest mode)">
   <meta property="og:description" content="Гостевой режим (Guest mode)">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/guest-bots/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/guest-bots/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/guest-bots/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/guest-bots/">
   <meta name="twitter:title" content="Пишем Telegram-ботов с aiogram 3.x - Гостевой режим (Guest mode)">
   <meta name="twitter:description" content="Гостевой режим (Guest mode)">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -665,13 +668,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Перейти к репозиторию" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -697,15 +700,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Навигация"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href=".."
@@ -722,20 +729,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Перейти к репозиторию" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -799,14 +808,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Работа с сообщениями
+    Текстовые сообщения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Медиафайлы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1120,6 +1183,8 @@
   
   
   
+    
+  
   
     <li class="md-nav__item">
       <a href="../blog/" class="md-nav__link">
@@ -1130,6 +1195,33 @@
     
   
     Дополнительные материалы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Бумажная книга
   
 
     
@@ -1265,8 +1357,8 @@ Bot API v10.0</p>
 является ответом (reply) на какое-то другое сообщение, то ещё и то самое другое сообщение (т.е. в <code>message</code> будет ещё и <code>.reply_to_message</code>).</li>
 <li>Бот может ответить ровно один раз и только в течение небольшого периода времени.</li>
 </ul>
-<p><img alt="Сравнение гостевого режима и инлайн-режима" src="../images/ru/guest_bots/intro_dark.png#only-dark">
-<img alt="Сравнение гостевого режима и инлайн-режима" src="../images/ru/guest_bots/intro_light.png#only-light"></p>
+<p><img alt="Сравнение гостевого режима и инлайн-режима" src="../images/guest_bots/intro_dark.png#only-dark">
+<img alt="Сравнение гостевого режима и инлайн-режима" src="../images/guest_bots/intro_light.png#only-light"></p>
 <p>Визуально и архитектурно гостевой режим и инлайн-режим являются родственниками. Архитектурно Guest Mode 
 выглядит как инлайн-режим с одним вариантом выбора, а сообщение отправляется от имени самого бота.</p>
 <p>Может возникнуть вопрос: когда использовать тот или иной режим. Официальная документация даёт 
@@ -1291,7 +1383,7 @@ Bot API v10.0</p>
 <p>Перейдём к примерам, которых сегодня будет два: один совсем простой для понимания процесса, а другой посложнее 
 с некоторыми AI-фишками. Но сначала надо боту включить поддержку гостевого режима: откройте веб-апп у <code>@BotFather</code> 
 (именно веб-приложение!), затем выберите из списка своего бота, откройте <code>Bot Settings</code> и включите <code>Guest Chat Mode</code>:</p>
-<p><img alt="Сравнение гостевого режима и инлайн-режима" src="../images/ru/guest_bots/guest_chat_enable.png"></p>
+<p><img alt="Сравнение гостевого режима и инлайн-режима" src="../images/guest_bots/guest_chat_enable.png"></p>
 <h2 id="simple-example">Простой пример<a class="headerlink" href="#simple-example" title="Permanent link">¶</a></h2>
 <p>В простом примере реализуем самую базовую логику: на любой вызов бота в гостевом режиме, тот будет отвечать 
 какой-нибудь «сомневающейся» фразой. Этого более чем достаточно для понимания сути и лёгкого воспроизведения.</p>
@@ -1394,8 +1486,8 @@ Bot API v10.0</p>
 </span><span id="__code-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">BOT_TOKEN</span><span class="o">=</span><span class="m">1234567890</span>:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>simple_example.py
 </span></code></pre></div>
 <p>Результат – на скриншоте ниже:</p>
-<p><img alt="Простой пример" src="../images/ru/guest_bots/simple_example_result_dark.png#only-dark">
-<img alt="Простой пример" src="../images/ru/guest_bots/simple_example_result_light.png#only-light"></p>
+<p><img alt="Простой пример" src="../images/guest_bots/simple_example_result_dark.png#only-dark">
+<img alt="Простой пример" src="../images/guest_bots/simple_example_result_light.png#only-light"></p>
 <h2 id="advanced-example">Продвинутый пример<a class="headerlink" href="#advanced-example" title="Permanent link">¶</a></h2>
 <p>Следующим на очереди сделаем простого LLM-помощника на минималках: без поиска в Интернете, 
 без вызова различных инструментов, просто за счёт внутренних знаний какой-нибудь модели с 
@@ -1543,11 +1635,11 @@ If the request cannot be completed due to missing context, say so briefly in the
 </span></code></pre></div>
 <p>Теперь можно проверить пару сценариев. Например, бот не умеет читать картинки, но может ли он примерно 
 догадаться, что там, имея лишь описание?</p>
-<p><img alt="Бот догадался о содержимом картинки по описанию" src="../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark">
-<img alt="Бот догадался о содержимом картинки по описанию" src="../images/ru/guest_bots/advanced_cloudflare_light.png#only-light"></p>
+<p><img alt="Бот догадался о содержимом картинки по описанию" src="../images/guest_bots/advanced_cloudflare_dark.png#only-dark">
+<img alt="Бот догадался о содержимом картинки по описанию" src="../images/guest_bots/advanced_cloudflare_light.png#only-light"></p>
 <p>Что ж, вполне себе получилось. А как у него обстоят дела с цепочкой сообщений и с «чутьём» времени?</p>
-<p><img alt="Бот знает текущую дату и возраст Дурова" src="../images/ru/guest_bots/advanced_durov_dark.png#only-dark">
-<img alt="Бот знает текущую дату и возраст Дурова" src="../images/ru/guest_bots/advanced_durov_light.png#only-light"></p>
+<p><img alt="Бот знает текущую дату и возраст Дурова" src="../images/guest_bots/advanced_durov_dark.png#only-dark">
+<img alt="Бот знает текущую дату и возраст Дурова" src="../images/guest_bots/advanced_durov_light.png#only-light"></p>
 <p>Тоже корректно (этот текст готовился 10 мая 2026 года). Как видите, даже без продвинутых штук, типа веб-поиска и tool calling, можно получить довольно полезный в быту инструмент. На этом знакомство с гостевым режимом ботов подходит к концу.</p></div>
 
 
@@ -1581,7 +1673,7 @@ If the request cannot be completed due to missing context, say so briefly in the
     <span class="md-icon" title="Дата создания">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 июня 2026 г. 16:18:12 UTC"><span class="timeago" datetime="2026-06-20T16:18:12+00:00" locale="ru"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 июня 2026 г. 16:18:12 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="9 мая 2026 г. 14:14:38 UTC"><span class="timeago" datetime="2026-05-09T14:14:38+00:00" locale="ru"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="9 мая 2026 г. 14:14:38 UTC">2026-05-09</span>
   </span>
 
     

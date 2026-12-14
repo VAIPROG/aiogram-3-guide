@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/en/guest-bots/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/en/guest-bots/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,13 +120,13 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/en/guest-bots/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/en/guest-bots/">
       
       
         <link rel="prev" href="../payments/">
       
       
-        <link rel="next" href="../advanced-teaser/">
+        <link rel="next" href="../blog/">
       
       
         
@@ -479,18 +482,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - Guest Mode">
   <meta property="og:description" content="Guest Mode">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/guest-bots/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/en/guest-bots/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/guest-bots/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/en/guest-bots/">
   <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - Guest Mode">
   <meta name="twitter:description" content="Guest Mode">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -667,13 +670,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -699,15 +702,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Navigation"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -724,20 +731,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -828,14 +837,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Working with Messages
+    Text messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1149,6 +1212,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Print edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1270,14 +1389,14 @@ This is a draft chapter, written shortly after the Bot API v10.0 release.</p>
 <li>The bot receives the message it was invoked with directly and, if the user's message is a reply to some other message, it also receives that other message (i.e., the <code>message</code> will also contain <code>.reply_to_message</code>).</li>
 <li>The bot can reply exactly once and only within a short time period.</li>
 </ul>
-<p><img alt="Comparison of guest mode and inline mode" src="../../images/ru/guest_bots/intro_dark.png#only-dark">
-<img alt="Comparison of guest mode and inline mode" src="../../images/ru/guest_bots/intro_light.png#only-light"></p>
+<p><img alt="Comparison of guest mode and inline mode" src="../../images/guest_bots/intro_dark.png#only-dark">
+<img alt="Comparison of guest mode and inline mode" src="../../images/guest_bots/intro_light.png#only-light"></p>
 <p>Visually and architecturally, guest mode and inline mode are related. Architecturally, Guest Mode looks like inline mode with one selection option, and the message is sent on behalf of the bot itself.</p>
 <p>A question may arise: when to use one mode or the other. The official documentation provides <a href="https://core.telegram.org/bots/features#use-cases-guest-mode-vs-inline-mode">several examples</a>, I'll try to rephrase them in my own words. Inline mode is convenient when a person wants to prepare some message with the help of a bot, for example, find an image, video, link, without leaving the chat context in Telegram. Example: invoke the <code>@pic</code> bot to quickly find an image and send it on their behalf.</p>
 <p>Guest mode is suitable when you need to give a task to a bot from anywhere, without adding it to a group or directly to a DM with another bot. Example: the famous "@grok is this true?" from X/Twitter. The difference is in the level of human involvement in the process and how synchronous the process is. Inline mode assumes that a person inputs all the data, considers the options, and sends the desired one to the chat. Guest mode is "fire and forget", i.e., you nudge the bot and continue chatting anywhere, while the bot performs the task. Look at the screenshot above to see the similarities and differences.</p>
 <p>It is important to understand: guest mode does not give the invoked bot access to messages other than one or two (the message with which the bot was invoked and the message that invoked the bot). The guest bot also does not automatically join the group; however, unlike an inline bot, a bot in guest mode receives information about the chat in which it was invoked (ID, name, etc.). There is also an issue with deleting messages: the bot cannot delete its message sent from guest mode because <code>inline_message_id</code> is returned upon sending, which is not accepted as input to <code>deleteMessage()</code> in the API, and the person invoking the guest bot in the group may not be an administrator. The only option is to send a button with the message that, when clicked, edits the message to be "empty" (a dot or space), but the message itself will still remain.</p>
 <p>Let's move on to examples, of which there will be two today: one very simple for understanding the process, and another more complex with some AI features. But first, you need to enable guest mode support for the bot: open the web app of <code>@BotFather</code> (specifically the web app!), then select your bot from the list, open <code>Bot Settings</code>, and enable <code>Guest Chat Mode</code>:</p>
-<p><img alt="Comparison of guest mode and inline mode" src="../../images/ru/guest_bots/guest_chat_enable.png"></p>
+<p><img alt="Comparison of guest mode and inline mode" src="../../images/guest_bots/guest_chat_enable.png"></p>
 <h2 id="simple-example">Simple Example<a class="headerlink" href="#simple-example" title="Permanent link">¶</a></h2>
 <p>In the simple example, we implement the most basic logic: for any invocation of the bot in guest mode, it will respond with some "uncertain" phrase. This is more than enough to understand the essence and easy reproduction.</p>
 <p><em>In the block below, you can switch between "handler only" and "complete example" mode.</em></p>
@@ -1314,19 +1433,19 @@ This is a draft chapter, written shortly after the Bot API v10.0 release.</p>
 </span><span id="__code-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 </span><span id="__code-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bot</span><span class="p">,</span> <span class="n">Dispatcher</span><span class="p">,</span> <span class="n">F</span>
 </span><span id="__code-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">Message</span><span class="p">,</span> 
-</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">InlineQueryResultArticle</span><span class="p">,</span> 
+</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">Message</span><span class="p">,</span>
+</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">InlineQueryResultArticle</span><span class="p">,</span>
 </span><span id="__code-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">InputTextMessageContent</span><span class="p">,</span>
 </span><span id="__code-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
 </span><span id="__code-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
 </span><span id="__code-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">dp</span> <span class="o">=</span> <span class="n">Dispatcher</span><span class="p">()</span>
 </span><span id="__code-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
 </span><span id="__code-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">RESPONSES</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__code-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="s2">"Не знаю."</span><span class="p">,</span>
-</span><span id="__code-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="s2">"Не уверен."</span><span class="p">,</span>
-</span><span id="__code-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="s2">"Может быть."</span><span class="p">,</span>
-</span><span id="__code-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="s2">"Трудно сказать."</span><span class="p">,</span>
-</span><span id="__code-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="s2">"Возможно."</span><span class="p">,</span>
+</span><span id="__code-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="s2">"I don't know."</span><span class="p">,</span>
+</span><span id="__code-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="s2">"Not sure."</span><span class="p">,</span>
+</span><span id="__code-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="s2">"Maybe."</span><span class="p">,</span>
+</span><span id="__code-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="s2">"Hard to say."</span><span class="p">,</span>
+</span><span id="__code-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="s2">"Possibly."</span><span class="p">,</span>
 </span><span id="__code-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">]</span>
 </span><span id="__code-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
 </span><span id="__code-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="nd">@dp</span><span class="o">.</span><span class="n">guest_message</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
@@ -1336,7 +1455,7 @@ This is a draft chapter, written shortly after the Bot API v10.0 release.</p>
 </span><span id="__code-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer_guest_query</span><span class="p">(</span>
 </span><span id="__code-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">result</span><span class="o">=</span><span class="n">InlineQueryResultArticle</span><span class="p">(</span>
 </span><span id="__code-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>            <span class="nb">id</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span>
-</span><span id="__code-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">title</span><span class="o">=</span><span class="s2">"Любой текст, всё равно никто не увидит"</span><span class="p">,</span>
+</span><span id="__code-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">title</span><span class="o">=</span><span class="s2">"Any text, no one will see it anyway"</span><span class="p">,</span>
 </span><span id="__code-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>            <span class="n">input_message_content</span><span class="o">=</span><span class="n">InputTextMessageContent</span><span class="p">(</span>
 </span><span id="__code-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>                <span class="n">message_text</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">RESPONSES</span><span class="p">),</span>
 </span><span id="__code-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>            <span class="p">),</span>
@@ -1374,8 +1493,8 @@ This is a draft chapter, written shortly after the Bot API v10.0 release.</p>
 </span><span id="__code-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">BOT_TOKEN</span><span class="o">=</span><span class="m">1234567890</span>:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>simple_example.py
 </span></code></pre></div>
 <p>The result is shown in the screenshot below:</p>
-<p><img alt="Simple example" src="../../images/ru/guest_bots/simple_example_result_dark.png#only-dark">
-<img alt="Simple example" src="../../images/ru/guest_bots/simple_example_result_light.png#only-light"></p>
+<p><img alt="Simple example" src="../../images/guest_bots/simple_example_result_dark.png#only-dark">
+<img alt="Simple example" src="../../images/guest_bots/simple_example_result_light.png#only-light"></p>
 <h2 id="advanced-example">Advanced Example<a class="headerlink" href="#advanced-example" title="Permanent link">¶</a></h2>
 <p>Next up is to create a simple LLM assistant on a minimal budget: no Internet search, no calling various tools, just through the internal knowledge of some model from <a href="https://openrouter.ai">OpenRouter</a>. To reproduce the following code, you will need your own account on OpenRouter and an API key created there. If you don't have the ability to issue such a key, even from another provider, at least look at the example to the end, so that in the future you can quickly get to work with AI.</p>
 <p>All source code for this chapter is located on <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/10_guest_mode">GitHub</a>, and below we will consider only the important points.</p>
@@ -1503,11 +1622,11 @@ If the request cannot be completed due to missing context, say so briefly in the
 </span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>uv<span class="w"> </span>run<span class="w"> </span>-m<span class="w"> </span>bot
 </span></code></pre></div>
 <p>Now you can test a couple of scenarios. For example, the bot can't read pictures, but can it roughly guess what's in them, having only a description?</p>
-<p><img alt="The bot guessed the contents of an image from a description" src="../../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark">
-<img alt="The bot guessed the contents of an image from a description" src="../../images/ru/guest_bots/advanced_cloudflare_light.png#only-light"></p>
+<p><img alt="The bot guessed the contents of an image from a description" src="../../images/guest_bots/advanced_cloudflare_dark.png#only-dark">
+<img alt="The bot guessed the contents of an image from a description" src="../../images/guest_bots/advanced_cloudflare_light.png#only-light"></p>
 <p>Well, that worked out pretty well. How about a message chain and a "sense" of time?</p>
-<p><img alt="The bot knows the current date and Durov's age" src="../../images/ru/guest_bots/advanced_durov_dark.png#only-dark">
-<img alt="The bot knows the current date and Durov's age" src="../../images/ru/guest_bots/advanced_durov_light.png#only-light"></p>
+<p><img alt="The bot knows the current date and Durov's age" src="../../images/guest_bots/advanced_durov_dark.png#only-dark">
+<img alt="The bot knows the current date and Durov's age" src="../../images/guest_bots/advanced_durov_light.png#only-light"></p>
 <p>That's also correct (this text was prepared on May 10, 2026). As you can see, even without advanced features like web search and tool calling, you can get a fairly useful everyday tool. This completes our introduction to guest mode for bots.</p></div>
 
 
@@ -1531,7 +1650,7 @@ If the request cannot be completed due to missing context, say so briefly in the
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="June 20, 2026 16:18:12 UTC"><span class="timeago" datetime="2026-06-20T16:18:12+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="June 20, 2026 16:18:12 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 11, 2026 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 11, 2026 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

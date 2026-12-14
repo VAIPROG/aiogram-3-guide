@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/zh/special-updates/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/zh/special-updates/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/zh/special-updates/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/zh/special-updates/">
       
       
         <link rel="prev" href="../filters-and-middlewares/">
@@ -483,18 +486,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 特殊更新 my_chat_member 和 chat_member">
   <meta property="og:description" content="特殊更新 my_chat_member 和 chat_member">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/special-updates/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/zh/special-updates/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/special-updates/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/zh/special-updates/">
   <meta name="twitter:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 特殊更新 my_chat_member 和 chat_member">
   <meta name="twitter:description" content="特殊更新 my_chat_member 和 chat_member">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -671,13 +674,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -703,15 +706,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="导航栏"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -728,20 +735,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -832,14 +841,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    消息处理
+    文本消息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    媒体文件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1209,6 +1272,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 纸质书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1452,7 +1571,7 @@ Bot API 会返回一个错误。</p>
 使用信使 UI 中的选项。然后打开网络浏览器或某个 Insomnia/Postman 工具，
 并转到 <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getupdates</code> 链接，以查看尚未处理的消息（JSON 格式）。</p>
 <p>所以，当某人屏蔽机器人时会发生什么：</p>
-<p><img alt="用户屏蔽了机器人" src="../../images/ru/special-updates/my_chat_member-blocked.png"></p>
+<p><img alt="用户屏蔽了机器人" src="../../images/special-updates/my_chat_member-blocked.png"></p>
 <p>需要注意的几点：</p>
 <ul>
 <li><code>my_chat_member</code> 事件发生在用户 Groosha 的私人对话中（chat_id 等于我的 Telegram ID）。</li>
@@ -1462,7 +1581,7 @@ Bot API 会返回一个错误。</p>
 <li><code>new_chat_member</code> 中的 <code>user</code> 内容相同，但状态已经是"kicked"，即在事件**之后**机器人被用户屏蔽。</li>
 </ul>
 <p>也就是说，机器人在与 Groosha 的私人对话中的状态从"member"转变为"kicked"。现在让我们看看取消屏蔽后 Telegram 发来的内容：</p>
-<p><img alt="用户取消屏蔽了机器人" src="../../images/ru/special-updates/my_chat_member-unblocked.png"></p>
+<p><img alt="用户取消屏蔽了机器人" src="../../images/special-updates/my_chat_member-unblocked.png"></p>
 <p>这个截图与前一个类似，但如果仔细看，可以看到区别：另一个 <code>update_id</code>（增加了1），
 而且前后状态互换。机器人在与 Groosha 的私人对话中从"kicked"转变为"member"。
 此外，通常还会有另一个类型为 <code>message</code> 的更新，内容是命令 <code>/start</code>。
@@ -1517,7 +1636,7 @@ ID 分别为 111 和 222。按 <code>/start</code> 命令将用户添加到群�
 指定要捕获的结果**之后**（即更新的 <code>new_chat_member</code> 属性）。
 也就是说，在这种情况下，我们不关心用户**之前**处于什么状态。</p>
 <p>这是实际效果：</p>
-<p><div class="video-container"><video style="width:100%;max-width:800px;height:auto;margin:0 auto" controls alt="type:video"><source src="../../images/ru/special-updates/my_chat_member_video.mp4" type="video/mp4"></source></video></div></p>
+<p><div class="video-container"><video style="width:100%;max-width:800px;height:auto;margin:0 auto" controls alt="type:video"><source src="../../images/special-updates/my_chat_member_video.mp4" type="video/mp4"></source></video></div></p>
 <h3 id="bot-added-to-group">添加到群组<a class="headerlink" href="#bot-added-to-group" title="Permanent link">¶</a></h3>
 <p>初学者开发者的另一个常见问题是："如何捕获机器人被添加到群组的事件？"好吧，
 让我们来理解。但首先让我们看看用户可能有的"<a href="https://core.telegram.org/bots/api#chatmember">状态</a>"：</p>
@@ -1638,7 +1757,7 @@ ID 分别为 111 和 222。按 <code>/start</code> 命令将用户添加到群�
 <p>但像往常一样，还有一个细节，为了看到它，需要将机器人添加到群组，
 然后将其转换为超级群组。为了清晰起见，我创建了一个包含 <a href="https://t.me/my_id_bot">@my_id_bot</a> 的群组，
 然后添加了带有上述代码的测试机器人。注意图片：</p>
-<p><img alt="群组转换为超级群组" src="../../images/ru/special-updates/group_supergroup.png"></p>
+<p><img alt="群组转换为超级群组" src="../../images/special-updates/group_supergroup.png"></p>
 <p>哦，为什么机器人看起来像刚被添加，尽管似乎没有任何变化。事实上，对机器人来说，
 群组到超级群组的转换看起来像添加到新聊天。幸运的是，在这种情况下，机器人也会收到一条带有
 非空 <code>migrate_from_chat_id</code> 和 <code>migrate_to_chat_id</code> 字段的 Message。剩下的就很简单了：
@@ -1812,11 +1931,11 @@ ID 分别为 111 和 222。按 <code>/start</code> 命令将用户添加到群�
 </span><span id="__code-8-38"><a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </span></code></pre></div>
 <p>现在让我们看看最终的结果。尝试以非管理员身份调用 <code>/ban</code> 命令：</p>
-<p><img alt="用户权限不足" src="../../images/ru/special-updates/ban_insufficient_rights.png"></p>
+<p><img alt="用户权限不足" src="../../images/special-updates/ban_insufficient_rights.png"></p>
 <p>进入群组设置并将 Arthur 指定为管理员（机器人将看到更改并在聊天中报告）：</p>
-<p><img alt="现在权限足够了" src="../../images/ru/special-updates/ban_ok.png"></p>
+<p><img alt="现在权限足够了" src="../../images/special-updates/ban_ok.png"></p>
 <p>撤销测试对象的管理员权限，并要求其再次调用 <code>/ban</code> 命令：</p>
-<p><img alt="权限再次不足" src="../../images/ru/special-updates/ban_insufficient_again.png"></p>
+<p><img alt="权限再次不足" src="../../images/special-updates/ban_insufficient_again.png"></p>
 <p>现在你知道如何处理这些"无形"的更新，万岁！最后，我建议查看
 <a href="https://github.com/MasterGroosha/telegram-report-bot">另一个演示机器人</a>，
 其中使用了一些上述功能。</p></div>
@@ -1842,7 +1961,7 @@ ID 分别为 111 和 222。按 <code>/start</code> 命令将用户添加到群�
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年6月20日 23:36:49 UTC"><span class="timeago" datetime="2026-06-20T23:36:49+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年6月20日 23:36:49 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年12月11日 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年12月11日 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

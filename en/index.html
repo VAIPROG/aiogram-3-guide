@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/en/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/en/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/en/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/en/">
       
       
       
@@ -475,18 +478,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - Introduction">
   <meta property="og:description" content="A tutorial on developing bots for Telegram using the aiogram 3.x framework in Python">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/en/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/en/">
   <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - Introduction">
   <meta name="twitter:description" content="A tutorial on developing bots for Telegram using the aiogram 3.x framework in Python">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -663,13 +666,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -695,15 +698,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Navigation"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="./"
@@ -720,20 +727,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -847,56 +856,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#translation-notice" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Notice
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#support-author" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supporting the Original Author
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Supporting the Original Author">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#-telegram-stars-recommended" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💫 Telegram Stars (Recommended)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#-traditional-payment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💳 Traditional Payment
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#acknowledgments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -976,14 +935,68 @@
   
   
     <li class="md-nav__item">
-      <a href="messages/" class="md-nav__link">
+      <a href="messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Working with Messages
+    Text messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1217,6 +1230,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Print edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="advanced-teaser/" class="md-nav__link">
@@ -1310,56 +1379,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#translation-notice" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Notice
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#support-author" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supporting the Original Author
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Supporting the Original Author">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#-telegram-stars-recommended" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💫 Telegram Stars (Recommended)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#-traditional-payment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💳 Traditional Payment
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#acknowledgments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1399,7 +1418,7 @@
 
 
 <div><h1 id="welcome"><strong>Welcome!</strong><a class="headerlink" href="#welcome" title="Permanent link">¶</a></h1>
-<p>What you see before you is what I, translator <a href="https://github.com/Vadim-Khristenko/">VAI || Programmer</a>, call a book on creating Telegram bots in Python using the <a href="https://github.com/aiogram/aiogram">aiogram</a> framework. This book can be seen as a study material, referring to individual chapters as needed, but for the first reading, I recommend doing it in the order that the chapters are listed to the left of this text.</p>
+<p>I’m Alexander, also known as <strong>Groosha</strong>. This book teaches you to build Telegram bots in Python with <a href="https://github.com/aiogram/aiogram">aiogram</a>. Read the chapters in order the first time. Later, use them as a reference. You’ll need some experience with <code>asyncio</code>.</p>
 <h2 id="about-guide">About This Guide<a class="headerlink" href="#about-guide" title="Permanent link">¶</a></h2>
 <p>This is the third version of the guide, with the <a href="https://mastergroosha.github.io/telegram-tutorial/">first</a> written in 2015-2017 for the <a href="https://github.com/eternnoir/pyTelegramBotAPI">pyTelegramBotAPI</a> library, and the <a href="https://mastergroosha.github.io/aiogram-2-guide/">second</a> appearing in 2019 for aiogram 2.x. In this updated version of the book, we will be using version 3 of aiogram, which had its full release on September 1, 2023.</p>
 <h2 id="target-audience">Who is this book for?<a class="headerlink" href="#target-audience" title="Permanent link">¶</a></h2>
@@ -1412,25 +1431,12 @@ Python 3.11 (in a Virtual Environment), and the <a href="https://www.jetbrains.c
 although <a href="https://code.visualstudio.com/">Visual Studio Code</a> is also a fine choice. Meanwhile, Windows users are not left out: 
 everything related to the code will work smoothly for you too, and for specific things like systemd, you can use Ubuntu in <a href="https://www.virtualbox.org">VirtualBox</a>.</p>
 <h2 id="license">License &amp; Availability<a class="headerlink" href="#license" title="Permanent link">¶</a></h2>
-<p>The text of the book and the source code in the <a href="https://github.com/Vadim-Khristenko/aiogram-3-guide">relevant repository</a> 
+<p>The text of the book and the source code in the <a href="https://github.com/VAIPROG/aiogram-3-guide">relevant repository</a> 
 are completely free, published under the MIT license, and available to anyone for download, modification, and use for any purpose.</p>
-<h2 id="translation-notice">Translation Notice<a class="headerlink" href="#translation-notice" title="Permanent link">¶</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Important Note</p>
-<p>This is a translation and adaptation of the original Russian guide by <a href="https://mastergroosha.github.io/">Groosha</a>. While I strive for accuracy, you may find inconsistencies or translation-specific content. If you notice any errors or have suggestions for improvement, please feel free to <a href="https://github.com/Vadim-Khristenko/aiogram-3-guide/issues">create an issue</a> or contact me directly.</p>
-</div>
-<h2 id="support-author">Supporting the Original Author<a class="headerlink" href="#support-author" title="Permanent link">¶</a></h2>
-<p>The original Russian guide was created by <a href="https://mastergroosha.github.io/">Groosha</a>. If you find this guide helpful and want to support the original author, you have several options:</p>
-<h3 id="-telegram-stars-recommended">💫 Telegram Stars (Recommended)<a class="headerlink" href="#-telegram-stars-recommended" title="Permanent link">¶</a></h3>
-<p>Support via Telegram Stars through the official donation bot: <a href="https://t.me/GrooshaDonateBot">@GrooshaDonateBot</a></p>
-<h3 id="-traditional-payment">💳 Traditional Payment<a class="headerlink" href="#-traditional-payment" title="Permanent link">¶</a></h3>
-<p>For Russian users, you can also donate via <a href="https://yoomoney.ru/to/41001515922197">YooMoney</a></p>
-<div class="admonition info">
-<p class="admonition-title">Why Support?</p>
-<p>Creating and maintaining comprehensive guides like this requires significant time and effort. Your support helps ensure continued development and updates to keep the content current with the latest aiogram features.</p>
-</div>
+<p>For questions, join the <a href="https://telegram.dog/+DE0_2nCvbXozZjUy">Telegram group</a>. You can support the author through <a href="https://telegram.dog/grooshadonatebot">@GrooshaDonateBot</a>. Donations are voluntary and confer no privileges.</p>
 <h2 id="acknowledgments">Acknowledgments<a class="headerlink" href="#acknowledgments" title="Permanent link">¶</a></h2>
-<p>Thanks to <a href="https://mastergroosha.github.io/">Groosha</a> for creating the original excellent guide, the creator of aiogram <a href="https://github.com/JrooTJunior">Alex JRootJunior</a>, contributors to aiogram itself <a href="https://github.com/aiogram/aiogram">aiogram</a>, and to you, dear readers, for the existence and current form of this book!</p></div>
+<p>Thanks to <a href="https://mastergroosha.github.io/">Groosha</a> for creating the original excellent guide, the creator of aiogram <a href="https://github.com/JrooTJunior">Alex JRootJunior</a>, contributors to aiogram itself <a href="https://github.com/aiogram/aiogram">aiogram</a>, and to you, dear readers, for the existence and current form of this book!</p>
+<p>You can also buy the <a href="book/">print edition</a>. I receive a small share of each sale.</p></div>
 
 
 
@@ -1453,7 +1459,7 @@ are completely free, published under the MIT license, and available to anyone fo
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="July 7, 2025 18:23:44 UTC"><span class="timeago" datetime="2025-07-07T18:23:44+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="July 7, 2025 18:23:44 UTC">2025-07-07</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 11, 2026 21:27:44 UTC"><span class="timeago" datetime="2026-12-11T21:27:44+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 11, 2026 21:27:44 UTC">2026-12-11</span>
   </span>
 
     

@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/zh/guest-bots/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/zh/guest-bots/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,13 +120,13 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/zh/guest-bots/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/zh/guest-bots/">
       
       
         <link rel="prev" href="../payments/">
       
       
-        <link rel="next" href="../advanced-teaser/">
+        <link rel="next" href="../blog/">
       
       
         
@@ -483,18 +486,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 客人模式（Guest mode）">
   <meta property="og:description" content="客人模式（Guest mode）">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/guest-bots/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/zh/guest-bots/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/guest-bots/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/zh/guest-bots/">
   <meta name="twitter:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 客人模式（Guest mode）">
   <meta name="twitter:description" content="客人模式（Guest mode）">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -671,13 +674,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -703,15 +706,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="导航栏"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -728,20 +735,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -832,14 +841,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    消息处理
+    文本消息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    媒体文件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1153,6 +1216,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 纸质书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1274,14 +1393,14 @@
 <li>机器人接收它被调用的直接消息，如果用户的消息是对其他消息的回复（reply），那么它也接收那条其他消息（即在 <code>message</code> 中还会有 <code>.reply_to_message</code>）。</li>
 <li>机器人只能在短时间内恰好回复一次。</li>
 </ul>
-<p><img alt="客人模式和内联模式的比较" src="../../images/ru/guest_bots/intro_dark.png#only-dark">
-<img alt="客人模式和内联模式的比较" src="../../images/ru/guest_bots/intro_light.png#only-light"></p>
+<p><img alt="客人模式和内联模式的比较" src="../../images/guest_bots/intro_dark.png#only-dark">
+<img alt="客人模式和内联模式的比较" src="../../images/guest_bots/intro_light.png#only-light"></p>
 <p>在视觉上和架构上，客人模式和内联模式是亲戚。架构上，Guest Mode 看起来像一个单一选项的内联模式，消息由机器人本身代表发送。</p>
 <p>可能会出现这样的问题：何时使用哪种模式。官方文档给出了 <a href="https://core.telegram.org/bots/features#use-cases-guest-mode-vs-inline-mode">几个示例</a>，我将尝试用自己的话重新讲述它们。内联模式很方便，当一个人想要在使用机器人的帮助下准备某条消息时，例如，找到一张图片、视频、链接，而不离开 Telegram 中的聊天上下文。示例：调用 <code>@pic</code> 机器人以快速找到图像并从自己的名字发送它。</p>
 <p>客人模式适用于需要从任何地方给机器人一个任务的情况，而不是将其添加到组或直接与另一个机器人到 LS。示例：著名的来自 X/Twitter 的 "@grok is this true?"。区别在于一个人在这个过程中的参与程度，以及这个过程有多同步。内联模式意味着一个人输入所有数据，查看选项并将所需的发送到聊天。客人模式 - 这是"fire and forget"，即戳机器人，继续在任何地方聊天，而机器人执行任务。看看上面的截图，以了解相似之处和差异。</p>
 <p>重要的是要理解：客人模式不给被召唤的机器人访问消息的权限，除了一两条（机器人被调用的消息和调用机器人的消息）。客人机器人也不会自动加入组，但与内联机器人不同，客人模式中的机器人获取关于在其中被调用的聊天的信息（ID、名称等）。同时，删除消息也存在问题：机器人无法删除从客人模式发送的消息，因为发送时返回的是 <code>inline_message_id</code>，它不被接受作为 API 中 <code>deleteMessage()</code> 的输入，而在组中调用客人机器人的人可能不是管理员。唯一的方法是随消息一起发送一个按钮，点击它可以将消息编辑为"空"（点或空格），但消息本身会保留。</p>
 <p>让我们继续进行示例，今天将有两个示例：一个非常简单，便于理解该过程，另一个更复杂，具有一些 AI 功能。但首先，我们需要为机器人启用客人模式支持：在 <code>@BotFather</code> 中打开网络应用（正是网络应用！），然后从列表中选择您的机器人，打开 <code>Bot Settings</code> 并启用 <code>Guest Chat Mode</code>：</p>
-<p><img alt="比较客人模式和内联模式" src="../../images/ru/guest_bots/guest_chat_enable.png"></p>
+<p><img alt="比较客人模式和内联模式" src="../../images/guest_bots/guest_chat_enable.png"></p>
 <h2 id="simple-example">简单示例<a class="headerlink" href="#simple-example" title="Permanent link">¶</a></h2>
 <p>在简单的示例中，我们将实现最基本的逻辑：对于客人模式中的任何机器人调用，它将用某种"犹豫不决"的短语进行响应。这对于理解本质和轻松重现已经足够了。</p>
 <p><em>在下面的块中，您可以在"仅处理程序"和"完整示例"模式之间切换。</em></p>
@@ -1318,19 +1437,19 @@
 </span><span id="__code-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 </span><span id="__code-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bot</span><span class="p">,</span> <span class="n">Dispatcher</span><span class="p">,</span> <span class="n">F</span>
 </span><span id="__code-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">Message</span><span class="p">,</span> 
-</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">InlineQueryResultArticle</span><span class="p">,</span> 
+</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">Message</span><span class="p">,</span>
+</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">InlineQueryResultArticle</span><span class="p">,</span>
 </span><span id="__code-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">InputTextMessageContent</span><span class="p">,</span>
 </span><span id="__code-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
 </span><span id="__code-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
 </span><span id="__code-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">dp</span> <span class="o">=</span> <span class="n">Dispatcher</span><span class="p">()</span>
 </span><span id="__code-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
 </span><span id="__code-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">RESPONSES</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__code-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="s2">"Не знаю."</span><span class="p">,</span>
-</span><span id="__code-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="s2">"Не уверен."</span><span class="p">,</span>
-</span><span id="__code-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="s2">"Может быть."</span><span class="p">,</span>
-</span><span id="__code-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="s2">"Трудно сказать."</span><span class="p">,</span>
-</span><span id="__code-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="s2">"Возможно."</span><span class="p">,</span>
+</span><span id="__code-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="s2">"不知道。"</span><span class="p">,</span>
+</span><span id="__code-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="s2">"不确定。"</span><span class="p">,</span>
+</span><span id="__code-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="s2">"也许吧。"</span><span class="p">,</span>
+</span><span id="__code-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="s2">"难说。"</span><span class="p">,</span>
+</span><span id="__code-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="s2">"可能。"</span><span class="p">,</span>
 </span><span id="__code-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">]</span>
 </span><span id="__code-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
 </span><span id="__code-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="nd">@dp</span><span class="o">.</span><span class="n">guest_message</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
@@ -1340,7 +1459,7 @@
 </span><span id="__code-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer_guest_query</span><span class="p">(</span>
 </span><span id="__code-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">result</span><span class="o">=</span><span class="n">InlineQueryResultArticle</span><span class="p">(</span>
 </span><span id="__code-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>            <span class="nb">id</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span>
-</span><span id="__code-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">title</span><span class="o">=</span><span class="s2">"Любой текст, всё равно никто не увидит"</span><span class="p">,</span>
+</span><span id="__code-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">title</span><span class="o">=</span><span class="s2">"任意文字，反正没人会看到"</span><span class="p">,</span>
 </span><span id="__code-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>            <span class="n">input_message_content</span><span class="o">=</span><span class="n">InputTextMessageContent</span><span class="p">(</span>
 </span><span id="__code-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>                <span class="n">message_text</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">RESPONSES</span><span class="p">),</span>
 </span><span id="__code-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>            <span class="p">),</span>
@@ -1354,11 +1473,11 @@
 </span><span id="__code-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 </span><span id="__code-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>
 </span><span id="__code-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>    <span class="n">bot</span> <span class="o">=</span> <span class="n">Bot</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">bot_token</span><span class="p">)</span>
-</span><span id="__code-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Starting bot..."</span><span class="p">)</span>
+</span><span id="__code-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"机器人启动中..."</span><span class="p">)</span>
 </span><span id="__code-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>    <span class="k">try</span><span class="p">:</span>
 </span><span id="__code-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>        <span class="k">await</span> <span class="n">dp</span><span class="o">.</span><span class="n">start_polling</span><span class="p">(</span><span class="n">bot</span><span class="p">)</span>
 </span><span id="__code-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>    <span class="k">finally</span><span class="p">:</span>
-</span><span id="__code-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"Bot stopped"</span><span class="p">)</span>
+</span><span id="__code-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"机器人已停止"</span><span class="p">)</span>
 </span><span id="__code-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>
 </span><span id="__code-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>
 </span><span id="__code-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
@@ -1379,34 +1498,34 @@
 </span><span id="__code-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">BOT_TOKEN</span><span class="o">=</span><span class="m">1234567890</span>:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>simple_example.py
 </span></code></pre></div>
 <p>结果 - 在下面的截图中：</p>
-<p><img alt="简单示例" src="../../images/ru/guest_bots/simple_example_result_dark.png#only-dark">
-<img alt="简单示例" src="../../images/ru/guest_bots/simple_example_result_light.png#only-light"></p>
+<p><img alt="简单示例" src="../../images/guest_bots/simple_example_result_dark.png#only-dark">
+<img alt="简单示例" src="../../images/guest_bots/simple_example_result_light.png#only-light"></p>
 <h2 id="advanced-example">高级示例<a class="headerlink" href="#advanced-example" title="Permanent link">¶</a></h2>
 <p>接下来是创建一个最小的 LLM 助手：没有互联网搜索，没有调用各种工具，只是由于 <a href="https://openrouter.ai">OpenRouter</a> 中某个模型的内部知识。要重复以下代码，您需要在 OpenRouter 上拥有自己的帐户并在那里创建 API 密钥。如果您没有机会发出这样的密钥，即使来自另一个提供商，至少看完这个例子，以便将来快速开始使用 AI。</p>
 <p>本章的所有源代码位于 <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/10_guest_mode">GitHub</a> 上，下面的文本只会考虑重要时刻。</p>
 <p>最重要的事情之一是提示。让我们为模型设置上下文，说只用未格式化的文本进行响应，描述消息处理和对另一条消息的回复的逻辑，以及让它简洁回复，以尽量不超过 4096 个字符的限制。最后，让我们写下当前日期，这样 AI 就不会认为日历上是 2024 或 2025 年：</p>
 <details>
 <summary>提示文本（单击以展开）</summary>
-<p>You are a helpful AI assistant integrated into Telegram Messenger as a guest bot.
-You receive only the summoning message and, when available, the message it replies to.
-You do not have access to the chat history, participant list, or any context beyond what is provided below.</p>
-<p>Context:
-Original message (if any):
+<p>您是一个集成在 Telegram Messenger 中的访客机器人助手。
+您只接收召唤消息以及（如果有的话）它所回复的消息。
+您无法访问聊天记录、参与者列表或下面提供内容之外的任何上下文。</p>
+<p>上下文：
+原始消息（如有）：
 {{replied_message}}</p>
-<p>Summoning message:
+<p>召唤消息：
 {{current_message}}</p>
-<p>Respond to the summoning message. Interpret it in relation to the original message when one is provided.
-If the request cannot be completed due to missing context, say so briefly in the user's language.</p>
-<p>Rules:
-1. Respond in the language of the summoning message.
-2. Be concise, direct, and helpful.
-3. Use only the provided context and reliable general knowledge. Do not invent facts, names, dates, or quotes.
-4. Do not claim to have seen anything not included in the provided context.
-5. Do not use internal labels like "Original message" or "Summoning message" in your response.
-6. Do not identify yourself as an AI.
-7. Use plain text only — no Markdown, HTML, code blocks, or tables.
-8. Output only the final reply text, nothing else.</p>
-<p>Today's date is {{date_today}} (in the format dd.mm.yyyy).</p>
+<p>请回应召唤消息。如果提供了原始消息，请结合原始消息来理解召唤消息。
+如果由于缺少上下文而无法完成请求，请用用户的语言简短说明。</p>
+<p>规则：
+1. 用召唤消息的语言回复。
+2. 简洁、直接、有帮助。
+3. 仅使用所提供的上下文和可靠的常识。不要编造事实、姓名、日期或引文。
+4. 不要声称看到了提供内容之外的任何内容。
+5. 回复中不要使用"原始消息"或"召唤消息"等内部标签。
+6. 不要表明自己是 AI。
+7. 仅使用纯文本——不使用 Markdown、HTML、代码块或表格。
+8. 只输出最终回复文本，不包含其他内容。</p>
+<p>今天的日期是 {{date_today}}（格式为 dd.mm.yyyy）。</p>
 </details>
 <p>接下来是从提供商获取响应的函数：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_llm_response</span><span class="p">(</span>
@@ -1508,11 +1627,11 @@ If the request cannot be completed due to missing context, say so briefly in the
 </span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>uv<span class="w"> </span>run<span class="w"> </span>-m<span class="w"> </span>bot
 </span></code></pre></div>
 <p>现在您可以测试几个场景。例如，机器人不能读取图片，但根据描述，它能猜测出大概是什么吗？</p>
-<p><img alt="机器人根据描述猜测了图片内容" src="../../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark">
-<img alt="机器人根据描述猜测了图片内容" src="../../images/ru/guest_bots/advanced_cloudflare_light.png#only-light"></p>
+<p><img alt="机器人根据描述猜测了图片内容" src="../../images/guest_bots/advanced_cloudflare_dark.png#only-dark">
+<img alt="机器人根据描述猜测了图片内容" src="../../images/guest_bots/advanced_cloudflare_light.png#only-light"></p>
 <p>相当不错。消息链和"时间感觉"呢？</p>
-<p><img alt="机器人知道当前日期和 Durov 的年龄" src="../../images/ru/guest_bots/advanced_durov_dark.png#only-dark">
-<img alt="机器人知道当前日期和 Durov 的年龄" src="../../images/ru/guest_bots/advanced_durov_light.png#only-light"></p>
+<p><img alt="机器人知道当前日期和 Durov 的年龄" src="../../images/guest_bots/advanced_durov_dark.png#only-dark">
+<img alt="机器人知道当前日期和 Durov 的年龄" src="../../images/guest_bots/advanced_durov_light.png#only-light"></p>
 <p>也是正确的（本文是在 2026 年 5 月 10 日准备的）。如您所见，即使没有高级功能，例如网络搜索和工具调用，您也可以获得一个相当有用的日常工具。这样，对客人模式机器人的熟悉就快结束了。</p></div>
 
 
@@ -1536,7 +1655,7 @@ If the request cannot be completed due to missing context, say so briefly in the
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年6月20日 23:36:49 UTC"><span class="timeago" datetime="2026-06-20T23:36:49+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年6月20日 23:36:49 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年12月11日 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年12月11日 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

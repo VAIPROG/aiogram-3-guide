@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/en/special-updates/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/en/special-updates/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/en/special-updates/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/en/special-updates/">
       
       
         <link rel="prev" href="../filters-and-middlewares/">
@@ -479,18 +482,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - my_chat_member and chat_member Updates">
   <meta property="og:description" content="my_chat_member and chat_member Updates">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/special-updates/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/en/special-updates/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/special-updates/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/en/special-updates/">
   <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - my_chat_member and chat_member Updates">
   <meta name="twitter:description" content="my_chat_member and chat_member Updates">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -511,7 +514,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#”special-updates”" class="md-skip">
+        <a href="#special-updates" class="md-skip">
           Skip to content
         </a>
       
@@ -667,13 +670,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -699,15 +702,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Navigation"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -724,20 +731,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -828,14 +837,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Working with Messages
+    Text messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -996,7 +1059,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#”intro”" class="md-nav__link">
+  <a href="#intro" class="md-nav__link">
     <span class="md-ellipsis">
       
         Introduction
@@ -1007,7 +1070,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#”chatmemberupdated”" class="md-nav__link">
+  <a href="#chatmemberupdated" class="md-nav__link">
     <span class="md-ellipsis">
       
         ChatMemberUpdated Object
@@ -1018,7 +1081,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#”my-chat-member”" class="md-nav__link">
+  <a href="#my-chat-member" class="md-nav__link">
     <span class="md-ellipsis">
       
         my_chat_member Update
@@ -1030,10 +1093,49 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#”ban-unban-pm”" class="md-nav__link">
+  <a href="#ban-unban-pm" class="md-nav__link">
     <span class="md-ellipsis">
       
         Bans/Unbans in Private Chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bot-added-to-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding to a Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chat_member Update
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="chat_member Update">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actualizing-admins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualizing the Admin List in Groups
       
     </span>
   </a>
@@ -1166,6 +1268,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Print edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1215,7 +1373,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#”intro”" class="md-nav__link">
+  <a href="#intro" class="md-nav__link">
     <span class="md-ellipsis">
       
         Introduction
@@ -1226,7 +1384,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#”chatmemberupdated”" class="md-nav__link">
+  <a href="#chatmemberupdated" class="md-nav__link">
     <span class="md-ellipsis">
       
         ChatMemberUpdated Object
@@ -1237,7 +1395,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#”my-chat-member”" class="md-nav__link">
+  <a href="#my-chat-member" class="md-nav__link">
     <span class="md-ellipsis">
       
         my_chat_member Update
@@ -1249,10 +1407,49 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#”ban-unban-pm”" class="md-nav__link">
+  <a href="#ban-unban-pm" class="md-nav__link">
     <span class="md-ellipsis">
       
         Bans/Unbans in Private Chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bot-added-to-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding to a Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chat_member Update
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="chat_member Update">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actualizing-admins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualizing the Admin List in Groups
       
     </span>
   </a>
@@ -1292,10 +1489,11 @@
   
 
 
-<div><h1 id="”special-updates”">Special Updates<a class="headerlink" href="#%E2%80%9Dspecial-updates%E2%80%9D" title="Permanent link">¶</a></h1>
-<p>!!! info “”
-    aiogram version used: 3.7.0</p>
-<h2 id="”intro”">Introduction<a class="headerlink" href="#%E2%80%9Dintro%E2%80%9D" title="Permanent link">¶</a></h2>
+<div><h1 id="special-updates">Special Updates<a class="headerlink" href="#special-updates" title="Permanent link">¶</a></h1>
+<div class="admonition info">
+<p>aiogram version used: 3.7.0</p>
+</div>
+<h2 id="intro">Introduction<a class="headerlink" href="#intro" title="Permanent link">¶</a></h2>
 <p>Nearly all types of events in Telegram have some external representation for the user. Service messages, regular messages, 
 callbacks, inline mode... but there are two types of updates designed specifically for the bots themselves. We’re talking about 
 <code>my_chat_member</code> and <code>chat_member</code>.</p>
@@ -1322,14 +1520,16 @@ and status in different chats, etc.</li>
 users joining/leaving groups, subscribing/unsubscribing from channels, changes in user rights and statuses, 
 assigning/removing admins, and much more.</li>
 </ul>
-<p>!!! warning “Important”
-    By default, Telegram does not send <code>chat_member</code> updates to bots; you need to enable receiving them separately. More details — 
-    in the <a href="#chat-member">corresponding section</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Important</p>
+<p>By default, Telegram does not send <code>chat_member</code> updates to bots; you need to enable receiving them separately. More details — 
+in the <a href="#chat-member">corresponding section</a></p>
+</div>
 <p>In this chapter, we’ll try to consider these updates for the most commonly needed tasks, but before moving to the next sections, 
 I strongly recommend familiarizing yourself with 
 <a href="https://docs.aiogram.dev/en/dev-3.x/dispatcher/filters/chat_member_updated.html">this page</a> 
 from the <strong>aiogram 3.x</strong> documentation.</p>
-<h2 id="”chatmemberupdated”">ChatMemberUpdated Object<a class="headerlink" href="#%E2%80%9Dchatmemberupdated%E2%80%9D" title="Permanent link">¶</a></h2>
+<h2 id="chatmemberupdated">ChatMemberUpdated Object<a class="headerlink" href="#chatmemberupdated" title="Permanent link">¶</a></h2>
 <p>The <a href="https://core.telegram.org/bots/api#chatmemberupdated">ChatMemberUpdated</a> object itself deserves special attention. 
 To study it more closely, let’s assume that in a certain group, administrator Alice banned regular member Vitya. 
 With the <code>chat</code> and <code>date</code> fields, everything is obvious, we’ll skip them.</p>
@@ -1344,18 +1544,18 @@ about Vitya, and in <code>new_chat_member</code> — a <a href="https://core.tel
 <p>Finally, if a hypothetical Masha joined the group or channel, then in the ChatMemberUpdated object there will be a non-empty 
 <code>invite_link</code> field of type <a href="https://core.telegram.org/bots/api#chatinvitelink">ChatInviteLink</a> with information about which 
 invite link she used to join. </p>
-<p>!!! warning “About Invite Links”
-    It’s worth noting here that each administrator of a group/channel (including bots) can create multiple invite links with 
-    different parameters. If the bot “caught” a user joining via an invite link created by the bot itself, then in the <code>invite_link</code> 
-    field of the ChatInviteLink object, the link will be visible in full (without <code>https://t.me</code>, of course). But if a user came 
-    through another administrator’s link, the bot will only see the first part, with the second part replaced by ellipsis. </p>
-<div class="highlight"><pre><span></span><code>Most likely, this was done to prevent bots from sending invite links created by other chat administrators to just anyone.
-
-Interestingly, due to some quirky Telegram logic, if you join a public group through an invite link 
-(even if not by username), the bot won’t see the link (will get `None`). Telegram 🤷‍♂️
-</code></pre></div>
-<h2 id="”my-chat-member”">my_chat_member Update<a class="headerlink" href="#%E2%80%9Dmy-chat-member%E2%80%9D" title="Permanent link">¶</a></h2>
-<h3 id="”ban-unban-pm”">Bans/Unbans in Private Chat<a class="headerlink" href="#%E2%80%9Dban-unban-pm%E2%80%9D" title="Permanent link">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">About Invite Links</p>
+<p>It’s worth noting here that each administrator of a group/channel (including bots) can create multiple invite links with 
+different parameters. If the bot “caught” a user joining via an invite link created by the bot itself, then in the <code>invite_link</code> 
+field of the ChatInviteLink object, the link will be visible in full (without <code>https://t.me</code>, of course). But if a user came 
+through another administrator’s link, the bot will only see the first part, with the second part replaced by ellipsis. </p>
+<p>Most likely, this was done to prevent bots from sending invite links created by other chat administrators to just anyone.</p>
+<p>Interestingly, due to some quirky Telegram logic, if you join a public group through an invite link 
+(even if not by username), the bot won’t see the link (will get <code>None</code>). Telegram 🤷‍♂️</p>
+</div>
+<h2 id="my-chat-member">my_chat_member Update<a class="headerlink" href="#my-chat-member" title="Permanent link">¶</a></h2>
+<h3 id="ban-unban-pm">Bans/Unbans in Private Chat<a class="headerlink" href="#ban-unban-pm" title="Permanent link">¶</a></h3>
 <p>In specialized chats, the question periodically arises: “how do I make a broadcast to bot users 
 if someone might have blocked it?”. Of course, the first and main advice would be: 
 “create a <a href="https://telegram.org/faq_channels">channel</a>”, because channels are the best way to inform users 
@@ -1375,7 +1575,7 @@ block and unblock it using the options in the messenger’s UI. Then we’ll ope
 Insomnia/Postman tool and go to the URL <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getupdates</code> to see the unprocessed messages 
 in JSON format.</p>
 <p>So, here’s what the bot receives when someone blocks it:</p>
-<p><img alt="User blocked the bot" src="../../images/ru/special-updates/my_chat_member-blocked.png"></p>
+<p><img alt="User blocked the bot" src="../../images/special-updates/my_chat_member-blocked.png"></p>
 <p>Things to pay attention to:</p>
 <ul>
 <li>The <code>my_chat_member</code> event occurred in a private chat with the user Groosha (chat_id equals my Telegram ID).</li>
@@ -1387,7 +1587,7 @@ blocked by the user.</li>
 </ul>
 <p>That is, the bot in the private chat with Groosha made a transition from “member” to “kicked” status. Now let’s see what came from 
 Telegram after unblocking:</p>
-<p><img alt="User unblocked the bot" src="../../images/ru/special-updates/my_chat_member-unblocked.png"></p>
+<p><img alt="User unblocked the bot" src="../../images/special-updates/my_chat_member-unblocked.png"></p>
 <p>This screenshot is similar to the previous one, but if you look closely, you can notice a difference: different <code>update_id</code> 
 (increased by one), and also the statuses before and after have swapped places. The bot in the private chat with Groosha made a transition 
 from “kicked” to “member”.<br>
@@ -1399,113 +1599,116 @@ bot users with IDs 111 and 222. With the <code>/start</code> command, we’ll ad
 command, we’ll display the IDs of those who haven’t blocked the bot (in other words, when the bot is blocked, we’ll remove the ID 
 from the list, and when unblocked, we’ll add it again).</p>
 <p>Here’s a ready-made router for the conditions described above:</p>
-<p>```python title=”handlers/in_pm.py”
-from aiogram import F, Router
-from aiogram.filters.chat_member_updated import \
-    ChatMemberUpdatedFilter, MEMBER, KICKED
-from aiogram.filters.command import \
-    CommandStart, Command
-from aiogram.types import ChatMemberUpdated, Message</p>
-<p>router = Router()
-router.my_chat_member.filter(F.chat.type == “private”)
-router.message.filter(F.chat.type == “private”)</p>
-<h1 id="for-example-purposes-only">For example purposes only!<a class="headerlink" href="#for-example-purposes-only" title="Permanent link">¶</a></h1>
-<h1 id="in-real-life-use-more-reliable">In real life, use more reliable<a class="headerlink" href="#in-real-life-use-more-reliable" title="Permanent link">¶</a></h1>
-<h1 id="sources-of-user-ids">sources of user IDs<a class="headerlink" href="#sources-of-user-ids" title="Permanent link">¶</a></h1>
-<p>users = {111, 222}</p>
-<p>@router.my_chat_member(
-    ChatMemberUpdatedFilter(member_status_changed=KICKED)
-)
-async def user_blocked_bot(event: ChatMemberUpdated):
-    users.discard(event.from_user.id)</p>
-<p>@router.my_chat_member(
-    ChatMemberUpdatedFilter(member_status_changed=MEMBER)
-)
-async def user_unblocked_bot(event: ChatMemberUpdated):
-    users.add(event.from_user.id)</p>
-<p>@router.message(CommandStart())
-async def cmd_start(message: Message):
-    await message.answer(“Hello”)
-    users.add(message.from_user.id)</p>
-<p>@router.message(Command(“users”))
-async def cmd_users(message: Message):
-    await message.answer(“\n”.join(f”• {user_id}” for user_id in users))</p>
-<div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Pay attention: for handlers on the `my_chat_member` update, we use the `ChatMemberUpdatedFilter` filter with 
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>specifying the result we’re catching AFTER (i.e., the `new_chat_member` attribute of the update). That is, in this case, 
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>we don’t care what state the user was in BEFORE.
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>And here’s how it looks in practice:
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>![type:video](../images/ru/special-updates/my_chat_member_video.mp4)
-</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>### Adding to a Group {: id=”bot-added-to-group” }
-</span><span id="__code-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-</span><span id="__code-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Another common question from beginner developers: “how do I catch the event of the bot being added to a group?”. Well, 
-</span><span id="__code-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>let’s figure it out. But first, let’s look at what the possible 
-</span><span id="__code-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>“[statuses](https://core.telegram.org/bots/api#chatmember)” of a user can be:
-</span><span id="__code-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-</span><span id="__code-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>* creator (also owner) — chat owner. It seems that a bot cannot have such a status. The owner unconditionally has 
-</span><span id="__code-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>all possible rights in the chat except “anonymity”, which can be switched freely.
-</span><span id="__code-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>* administrator — any other administrator. In the application interface, you can remove all their rights, 
-</span><span id="__code-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>but they will still remain an administrator and can, for example, view Recent Actions and ignore slow mode.
-</span><span id="__code-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>* member — chat participant with default rights. These “default rights” for groups can be found by calling 
-</span><span id="__code-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>the [getChat](https://core.telegram.org/bots/api#getchat) API method and looking at the `permissions` field.
-</span><span id="__code-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>* restricted — a user with restrictions on certain rights. For example, in so-called “read-only” mode. 
-</span><span id="__code-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>**IMPORTANT**: in the `restricted` state, a user can both be in the group and not be in it, so 
-</span><span id="__code-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>with [ChatMemberRestricted](https://youtu.be/ndTTmWiOS-M) you must additionally check the `is_member` flag.
-</span><span id="__code-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>* left — “they flew away, but promised to come back”, i.e., the user left the group, 
-</span><span id="__code-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>but can return if desired. And at the time of leaving, they were not in a `restricted` state.
-</span><span id="__code-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>* banned — the user is banned and cannot return on their own until they are 
-</span><span id="__code-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>[unbanned](https://core.telegram.org/bots/api#unbanchatmember).
-</span><span id="__code-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-</span><span id="__code-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>With this information at hand, it’s not hard to guess that the event “bot was added to a group” is a transition from 
-</span><span id="__code-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>the set of states `{banned, left, restricted(is_member=False)}` 
-</span><span id="__code-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>to the set `{restricted(is_member=True), member, administrator}`. Such a transition in English is called a transition, and 
-</span><span id="__code-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>in **aiogram 3.x** there are already templates for this. 
-</span><span id="__code-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-</span><span id="__code-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>Option #1: simply list all states before and after:
-</span><span id="__code-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
-</span><span id="__code-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>```python
-</span><span id="__code-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a># Don’t forget the imports:
-</span><span id="__code-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>from aiogram.filters.chat_member_updated import \
-</span><span id="__code-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    ChatMemberUpdatedFilter, KICKED, LEFT, MEMBER, \
-</span><span id="__code-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    RESTRICTED, ADMINISTRATOR, CREATOR
-</span><span id="__code-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
-</span><span id="__code-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>@router.my_chat_member(
-</span><span id="__code-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    ChatMemberUpdatedFilter(
-</span><span id="__code-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>        member_status_changed=
-</span><span id="__code-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>        (KICKED | LEFT | -RESTRICTED)
-</span><span id="__code-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>        &gt;&gt;
-</span><span id="__code-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>        (+RESTRICTED | MEMBER | ADMINISTRATOR | CREATOR)
-</span><span id="__code-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    )
-</span><span id="__code-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>)
+<div class="highlight"><span class="filename">handlers/in_pm.py</span><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Router</span>
+</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">MEMBER</span><span class="p">,</span> <span class="n">KICKED</span>
+</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.command</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">CommandStart</span><span class="p">,</span> <span class="n">Command</span>
+</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatMemberUpdated</span><span class="p">,</span> <span class="n">Message</span>
+</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">router</span> <span class="o">=</span> <span class="n">Router</span><span class="p">()</span>
+</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"private"</span><span class="p">)</span>
+</span><span id="__code-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">router</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"private"</span><span class="p">)</span>
+</span><span id="__code-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__code-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># For example purposes only!</span>
+</span><span id="__code-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># In real life, use more reliable</span>
+</span><span id="__code-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># sources of user IDs</span>
+</span><span id="__code-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">users</span> <span class="o">=</span> <span class="p">{</span><span class="mi">111</span><span class="p">,</span> <span class="mi">222</span><span class="p">}</span>
+</span><span id="__code-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__code-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__code-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span><span class="n">member_status_changed</span><span class="o">=</span><span class="n">KICKED</span><span class="p">)</span>
+</span><span id="__code-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">)</span>
+</span><span id="__code-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">user_blocked_bot</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">):</span>
+</span><span id="__code-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">users</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">from_user</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__code-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+</span><span id="__code-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span><span class="n">member_status_changed</span><span class="o">=</span><span class="n">MEMBER</span><span class="p">)</span>
+</span><span id="__code-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="p">)</span>
+</span><span id="__code-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">user_unblocked_bot</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">):</span>
+</span><span id="__code-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="n">users</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">from_user</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
+</span><span id="__code-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__code-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">CommandStart</span><span class="p">())</span>
+</span><span id="__code-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_start</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
+</span><span id="__code-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
+</span><span id="__code-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="n">users</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">from_user</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+</span><span id="__code-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
+</span><span id="__code-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"users"</span><span class="p">))</span>
+</span><span id="__code-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_users</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
+</span><span id="__code-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"• </span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">user_id</span> <span class="ow">in</span> <span class="n">users</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Pay attention: for handlers on the <code>my_chat_member</code> update, we use the <code>ChatMemberUpdatedFilter</code> filter with 
+specifying the result we’re catching AFTER (i.e., the <code>new_chat_member</code> attribute of the update). That is, in this case, 
+we don’t care what state the user was in BEFORE.</p>
+<p>And here’s how it looks in practice:</p>
+<p><div class="video-container"><video style="width:100%;max-width:800px;height:auto;margin:0 auto" controls alt="type:video"><source src="../../images/special-updates/my_chat_member_video.mp4" type="video/mp4"></source></video></div></p>
+<h3 id="bot-added-to-group">Adding to a Group<a class="headerlink" href="#bot-added-to-group" title="Permanent link">¶</a></h3>
+<p>Another common question from beginner developers: “how do I catch the event of the bot being added to a group?”. Well, 
+let’s figure it out. But first, let’s look at what the possible 
+“<a href="https://core.telegram.org/bots/api#chatmember">statuses</a>” of a user can be:</p>
+<ul>
+<li>creator (also owner) — chat owner. It seems that a bot cannot have such a status. The owner unconditionally has 
+all possible rights in the chat except “anonymity”, which can be switched freely.</li>
+<li>administrator — any other administrator. In the application interface, you can remove all their rights, 
+but they will still remain an administrator and can, for example, view Recent Actions and ignore slow mode.</li>
+<li>member — chat participant with default rights. These “default rights” for groups can be found by calling 
+the <a href="https://core.telegram.org/bots/api#getchat">getChat</a> API method and looking at the <code>permissions</code> field.</li>
+<li>restricted — a user with restrictions on certain rights. For example, in so-called “read-only” mode. 
+<strong>IMPORTANT</strong>: in the <code>restricted</code> state, a user can both be in the group and not be in it, so 
+with <a href="https://youtu.be/ndTTmWiOS-M">ChatMemberRestricted</a> you must additionally check the <code>is_member</code> flag.</li>
+<li>left — “they flew away, but promised to come back”, i.e., the user left the group, 
+but can return if desired. And at the time of leaving, they were not in a <code>restricted</code> state.</li>
+<li>banned — the user is banned and cannot return on their own until they are 
+<a href="https://core.telegram.org/bots/api#unbanchatmember">unbanned</a>.</li>
+</ul>
+<p>With this information at hand, it’s not hard to guess that the event “bot was added to a group” is a transition from 
+the set of states <code>{banned, left, restricted(is_member=False)}</code> 
+to the set <code>{restricted(is_member=True), member, administrator}</code>. Such a transition in English is called a transition, and 
+in <strong>aiogram 3.x</strong> there are already templates for this. </p>
+<p>Option #1: simply list all states before and after:</p>
+<div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Don't forget the imports:</span>
+</span><span id="__code-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">KICKED</span><span class="p">,</span> <span class="n">LEFT</span><span class="p">,</span> <span class="n">MEMBER</span><span class="p">,</span> \
+</span><span id="__code-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">RESTRICTED</span><span class="p">,</span> <span class="n">ADMINISTRATOR</span><span class="p">,</span> <span class="n">CREATOR</span>
+</span><span id="__code-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__code-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">member_status_changed</span><span class="o">=</span>
+</span><span id="__code-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="p">(</span><span class="n">KICKED</span> <span class="o">|</span> <span class="n">LEFT</span> <span class="o">|</span> <span class="o">-</span><span class="n">RESTRICTED</span><span class="p">)</span>
+</span><span id="__code-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="o">&gt;&gt;</span>
+</span><span id="__code-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="p">(</span><span class="o">+</span><span class="n">RESTRICTED</span> <span class="o">|</span> <span class="n">MEMBER</span> <span class="o">|</span> <span class="n">ADMINISTRATOR</span> <span class="o">|</span> <span class="n">CREATOR</span><span class="p">)</span>
+</span><span id="__code-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="p">)</span>
+</span><span id="__code-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>The vertical bar means “or”, the bitwise operator “&gt;&gt;” shows the direction of the transition, 
 and the “plus” and “minus” symbols around RESTRICTED relate to the <code>is_member</code> flag (plus - True, minus - False).</p>
 <p>But the aiogram developer went further and wrapped these two sets in separate states <code>IS_NOT_MEMBER</code> and <code>IS_MEMBER</code> 
 respectively. Let’s simplify our code as option #2:</p>
-<div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Slightly different imports</span>
-</span><span id="__code-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
-</span><span id="__code-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">IS_NOT_MEMBER</span><span class="p">,</span> <span class="n">IS_MEMBER</span>
-</span><span id="__code-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__code-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
-</span><span id="__code-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
-</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">member_status_changed</span><span class="o">=</span>
-</span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">IS_NOT_MEMBER</span> <span class="o">&gt;&gt;</span> <span class="n">IS_MEMBER</span>
-</span><span id="__code-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="p">)</span>
-</span><span id="__code-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>But since, I repeat, such a transition is quite common in bots, the developer went <em>even further</em> and 
-wrapped such a transition in the <code>JOIN_TRANSITION</code> variable, getting option #3:</p>
-<div class="highlight"><pre><span></span><code><span id="__code-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Even fewer imports</span>
+<div class="highlight"><pre><span></span><code><span id="__code-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Slightly different imports</span>
 </span><span id="__code-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
-</span><span id="__code-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">JOIN_TRANSITION</span>
+</span><span id="__code-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">IS_NOT_MEMBER</span><span class="p">,</span> <span class="n">IS_MEMBER</span>
 </span><span id="__code-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
 </span><span id="__code-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
 </span><span id="__code-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
-</span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">member_status_changed</span><span class="o">=</span><span class="n">JOIN_TRANSITION</span>
-</span><span id="__code-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="p">)</span>
-</span><span id="__code-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span>
+</span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">member_status_changed</span><span class="o">=</span>
+</span><span id="__code-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="n">IS_NOT_MEMBER</span> <span class="o">&gt;&gt;</span> <span class="n">IS_MEMBER</span>
+</span><span id="__code-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="p">)</span>
+</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>But since, I repeat, such a transition is quite common in bots, the developer went <em>even further</em> and 
+wrapped such a transition in the <code>JOIN_TRANSITION</code> variable, getting option #3:</p>
+<div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Even fewer imports</span>
+</span><span id="__code-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">JOIN_TRANSITION</span>
+</span><span id="__code-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__code-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="n">member_status_changed</span><span class="o">=</span><span class="n">JOIN_TRANSITION</span>
+</span><span id="__code-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="p">)</span>
+</span><span id="__code-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>I strongly recommend checking out all the state sets and transitions 
 <a href="https://docs.aiogram.dev/en/dev-3.x/dispatcher/filters/chat_member_updated.html">in the documentation</a> 
@@ -1513,114 +1716,115 @@ to make your code cleaner.</p>
 <p>Now let’s create another router with two handlers that react to adding the bot 
 to a group or supergroup as an administrator and regular member. 
 When added, we’ll send a summary of where the bot was added to the chat:</p>
-<p>```python title=”handlers/bot_in_group.py”
-from aiogram import F, Router
-from aiogram.filters.chat_member_updated import \
-    ChatMemberUpdatedFilter, IS_NOT_MEMBER, MEMBER, ADMINISTRATOR
-from aiogram.types import ChatMemberUpdated</p>
-<p>router = Router()
-router.my_chat_member.filter(F.chat.type.in_({“group”, “supergroup”}))</p>
-<p>chats_variants = {
-    “group”: “group”,
-    “supergroup”: “supergroup”
-}</p>
-<h1 id="couldnt-reproduce-the-case-of-adding-the-bot-as-restricted">Couldn’t reproduce the case of adding the bot as Restricted,<a class="headerlink" href="#couldnt-reproduce-the-case-of-adding-the-bot-as-restricted" title="Permanent link">¶</a></h1>
-<h1 id="so-there-will-be-no-example-with-it">so there will be no example with it<a class="headerlink" href="#so-there-will-be-no-example-with-it" title="Permanent link">¶</a></h1>
-<p>@router.my_chat_member(
-    ChatMemberUpdatedFilter(
-        member_status_changed=IS_NOT_MEMBER &gt;&gt; ADMINISTRATOR
-    )
-)
-async def bot_added_as_admin(event: ChatMemberUpdated):
-    # Simplest case: bot added as admin.
-    # We can easily send a message
-    await event.answer(
-        text=f”Hello! Thank you for adding me to “
-             f’the {chats_variants[event.chat.type]} “{event.chat.title}” ‘
-             f”as an administrator. Chat ID: {event.chat.id}”
-    )</p>
-<p>@router.my_chat_member(
-    ChatMemberUpdatedFilter(
-        member_status_changed=IS_NOT_MEMBER &gt;&gt; MEMBER
-    )
-)
-async def bot_added_as_member(event: ChatMemberUpdated, bot: Bot):
-    # More complex case: bot added as regular member.
-    # But there may be no write permission, so let’s check in advance.
-    chat_info = await bot.get_chat(event.chat.id)
-    if chat_info.permissions.can_send_messages:
-        await event.answer(
-            text=f”Hello! Thank you for adding me to “
-                 f’the {chats_variants[event.chat.type]} “{event.chat.title}” ‘
-                 f”as a regular member. Chat ID: {event.chat.id}”
-        )
-    else:
-        print(“Log this situation somehow”)
-</p><div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>But, as always, there’s a nuance, and to see it, you need to add the bot to a group, 
-</span><span id="__code-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>and then convert it to a supergroup. For clarity, I created a group 
-</span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>with my bot [@my_id_bot](https://t.me/my_id_bot), and then added a test bot with the code described above. 
-</span><span id="__code-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Pay attention to the screenshot:
-</span><span id="__code-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>![converting a group to a supergroup](../images/ru/special-updates/group_supergroup.png)
-</span><span id="__code-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-</span><span id="__code-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>Oh, why did the bot react as if it was just added, when nothing seems to have changed. 
-</span><span id="__code-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>In fact, converting a group to a supergroup looks to the bot like adding to a new chat. Fortunately, in 
-</span><span id="__code-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>this case, the bot also receives a Message with non-empty 
-</span><span id="__code-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>`migrate_from_chat_id` and `migrate_to_chat_id` fields. And then it’s simple: when the `my_chat_member` event 
-</span><span id="__code-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>triggers on adding to a supergroup, check that there haven’t been any messages 
-</span><span id="__code-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>with a non-empty `migrate_to_chat_id` field recently (say, in the last couple of seconds).
-</span><span id="__code-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
-</span><span id="__code-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>The solution practically fully repeats the examples described above and moreover, it’s implemented in my [@my_id_bot](https://t.me/my_id_bot): 
-</span><span id="__code-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>[like this](https://github.com/MasterGroosha/my-id-bot/blob/17fa99945dd4eb186a7f2a200567829641edbe74/bot/handlers/add_or_migrate.py)
-</span><span id="__code-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>(stars on GitHub are always welcome)
-</span><span id="__code-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
-</span><span id="__code-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>!!! info “Groups and Supergroups”
-</span><span id="__code-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    Contrary to popular misconception, regular groups still exist and have no intention of disappearing. The official 
-</span><span id="__code-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    Telegram clients initially create a regular group, which implicitly converts to a supergroup when some event occurs. 
-</span><span id="__code-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    And there are serious suspicions that such behavior won’t change in the coming years, 
-</span><span id="__code-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    especially given that regular (non-premium) accounts have a limit of 500 supergroups and channels combined.
-</span><span id="__code-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>
-</span><span id="__code-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    During conversion, in addition to the chat ID change, there are also some side effects, so often the simplest thing 
-</span><span id="__code-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    to do is convert the group to a supergroup immediately after creation, get the final ID, and not worry about it. 
-</span><span id="__code-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    The complete list of actions that lead to converting a group to a supergroup can be seen here: 
-</span><span id="__code-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    [https://t.me/tgbeta/3424](https://t.me/tgbeta/3424).
-</span><span id="__code-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>
-</span><span id="__code-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>
-</span><span id="__code-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>## chat_member Update {: id=”chat-member” }
-</span><span id="__code-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>
-</span><span id="__code-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>The next special type of updates `chat_member` is tricky. The thing is, it’s not sent by Telegram by default, 
-</span><span id="__code-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>and for the Bot API to send it, you need to pass a list of desired event types when calling **getUpdates** or **setWebhook**. 
-</span><span id="__code-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>For example:
-</span><span id="__code-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>
-</span><span id="__code-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>```python
-</span><span id="__code-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a># imports here
-</span><span id="__code-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>
-</span><span id="__code-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>async def main():
-</span><span id="__code-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>    # code here
-</span><span id="__code-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>    dp = Dispatcher()
-</span><span id="__code-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>    bot = Bot(“token”)
-</span><span id="__code-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>    await dp.start_polling(
-</span><span id="__code-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>        bot, 
-</span><span id="__code-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>        allowed_updates=[“message”, “inline_query”, “chat_member”]
-</span><span id="__code-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>    )
+<div class="highlight"><span class="filename">handlers/bot_in_group.py</span><pre><span></span><code><span id="__code-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Router</span>
+</span><span id="__code-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">IS_NOT_MEMBER</span><span class="p">,</span> <span class="n">MEMBER</span><span class="p">,</span> <span class="n">ADMINISTRATOR</span>
+</span><span id="__code-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatMemberUpdated</span>
+</span><span id="__code-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__code-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">router</span> <span class="o">=</span> <span class="n">Router</span><span class="p">()</span>
+</span><span id="__code-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">in_</span><span class="p">({</span><span class="s2">"group"</span><span class="p">,</span> <span class="s2">"supergroup"</span><span class="p">}))</span>
+</span><span id="__code-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__code-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">chats_variants</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__code-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"group"</span><span class="p">,</span>
+</span><span id="__code-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="s2">"supergroup"</span><span class="p">:</span> <span class="s2">"supergroup"</span>
+</span><span id="__code-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
+</span><span id="__code-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+</span><span id="__code-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+</span><span id="__code-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Couldn't reproduce the case of adding the bot as Restricted,</span>
+</span><span id="__code-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># so there will be no example with it</span>
+</span><span id="__code-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+</span><span id="__code-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+</span><span id="__code-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="n">member_status_changed</span><span class="o">=</span><span class="n">IS_NOT_MEMBER</span> <span class="o">&gt;&gt;</span> <span class="n">ADMINISTRATOR</span>
+</span><span id="__code-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="p">)</span>
+</span><span id="__code-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="p">)</span>
+</span><span id="__code-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">bot_added_as_admin</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">):</span>
+</span><span id="__code-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="c1"># Simplest case: bot added as admin.</span>
+</span><span id="__code-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="c1"># We can easily send a message</span>
+</span><span id="__code-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    <span class="k">await</span> <span class="n">event</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Hello! Thank you for adding me to "</span>
+</span><span id="__code-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>             <span class="sa">f</span><span class="s1">'the </span><span class="si">{</span><span class="n">chats_variants</span><span class="p">[</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">type</span><span class="p">]</span><span class="si">}</span><span class="s1"> "</span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">" '</span>
+</span><span id="__code-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>             <span class="sa">f</span><span class="s2">"as an administrator. Chat ID: </span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__code-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>    <span class="p">)</span>
+</span><span id="__code-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>
+</span><span id="__code-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>
+</span><span id="__code-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="nd">@router</span><span class="o">.</span><span class="n">my_chat_member</span><span class="p">(</span>
+</span><span id="__code-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>        <span class="n">member_status_changed</span><span class="o">=</span><span class="n">IS_NOT_MEMBER</span> <span class="o">&gt;&gt;</span> <span class="n">MEMBER</span>
+</span><span id="__code-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>    <span class="p">)</span>
+</span><span id="__code-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="p">)</span>
+</span><span id="__code-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">bot_added_as_member</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">,</span> <span class="n">bot</span><span class="p">:</span> <span class="n">Bot</span><span class="p">):</span>
+</span><span id="__code-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>    <span class="c1"># More complex case: bot added as regular member.</span>
+</span><span id="__code-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>    <span class="c1"># But there may be no write permission, so let's check in advance.</span>
+</span><span id="__code-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>    <span class="n">chat_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bot</span><span class="o">.</span><span class="n">get_chat</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>    <span class="k">if</span> <span class="n">chat_info</span><span class="o">.</span><span class="n">permissions</span><span class="o">.</span><span class="n">can_send_messages</span><span class="p">:</span>
+</span><span id="__code-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>        <span class="k">await</span> <span class="n">event</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>            <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Hello! Thank you for adding me to "</span>
+</span><span id="__code-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>                 <span class="sa">f</span><span class="s1">'the </span><span class="si">{</span><span class="n">chats_variants</span><span class="p">[</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">type</span><span class="p">]</span><span class="si">}</span><span class="s1"> "</span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">" '</span>
+</span><span id="__code-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>                 <span class="sa">f</span><span class="s2">"as a regular member. Chat ID: </span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__code-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a>        <span class="p">)</span>
+</span><span id="__code-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__code-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"Log this situation somehow"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>But, as always, there’s a nuance, and to see it, you need to add the bot to a group, 
+and then convert it to a supergroup. For clarity, I created a group 
+with my bot <a href="https://t.me/my_id_bot">@my_id_bot</a>, and then added a test bot with the code described above. 
+Pay attention to the screenshot:</p>
+<p><img alt="converting a group to a supergroup" src="../../images/special-updates/group_supergroup.png"></p>
+<p>Oh, why did the bot react as if it was just added, when nothing seems to have changed. 
+In fact, converting a group to a supergroup looks to the bot like adding to a new chat. Fortunately, in 
+this case, the bot also receives a Message with non-empty 
+<code>migrate_from_chat_id</code> and <code>migrate_to_chat_id</code> fields. And then it’s simple: when the <code>my_chat_member</code> event 
+triggers on adding to a supergroup, check that there haven’t been any messages 
+with a non-empty <code>migrate_to_chat_id</code> field recently (say, in the last couple of seconds).</p>
+<p>The solution practically fully repeats the examples described above and moreover, it’s implemented in my <a href="https://t.me/my_id_bot">@my_id_bot</a>: 
+<a href="https://github.com/MasterGroosha/my-id-bot/blob/17fa99945dd4eb186a7f2a200567829641edbe74/bot/handlers/add_or_migrate.py">like this</a>
+(stars on GitHub are always welcome)</p>
+<div class="admonition info">
+<p class="admonition-title">Groups and Supergroups</p>
+<p>Contrary to popular misconception, regular groups still exist and have no intention of disappearing. The official 
+Telegram clients initially create a regular group, which implicitly converts to a supergroup when some event occurs. 
+And there are serious suspicions that such behavior won’t change in the coming years, 
+especially given that regular (non-premium) accounts have a limit of 500 supergroups and channels combined.</p>
+<p>During conversion, in addition to the chat ID change, there are also some side effects, so often the simplest thing 
+to do is convert the group to a supergroup immediately after creation, get the final ID, and not worry about it. 
+The complete list of actions that lead to converting a group to a supergroup can be seen here: 
+<a href="https://t.me/tgbeta/3424">https://t.me/tgbeta/3424</a>.</p>
+</div>
+<h2 id="chat-member">chat_member Update<a class="headerlink" href="#chat-member" title="Permanent link">¶</a></h2>
+<p>The next special type of updates <code>chat_member</code> is tricky. The thing is, it’s not sent by Telegram by default, 
+and for the Bot API to send it, you need to pass a list of desired event types when calling <strong>getUpdates</strong> or <strong>setWebhook</strong>. 
+For example:</p>
+<div class="highlight"><pre><span></span><code><span id="__code-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># imports here</span>
+</span><span id="__code-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__code-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span id="__code-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="c1"># code here</span>
+</span><span id="__code-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">dp</span> <span class="o">=</span> <span class="n">Dispatcher</span><span class="p">()</span>
+</span><span id="__code-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">bot</span> <span class="o">=</span> <span class="n">Bot</span><span class="p">(</span><span class="s2">"token"</span><span class="p">)</span>
+</span><span id="__code-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="k">await</span> <span class="n">dp</span><span class="o">.</span><span class="n">start_polling</span><span class="p">(</span>
+</span><span id="__code-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="n">bot</span><span class="p">,</span> 
+</span><span id="__code-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="n">allowed_updates</span><span class="o">=</span><span class="p">[</span><span class="s2">"message"</span><span class="p">,</span> <span class="s2">"inline_query"</span><span class="p">,</span> <span class="s2">"chat_member"</span><span class="p">]</span>
+</span><span id="__code-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="p">)</span>
 </span></code></pre></div>
 <p>Then, after starting the bot, Telegram will start sending the three specified types of events, but without all the others.</p>
 <p>The aiogram developers approached this topic elegantly: if you don’t explicitly specify <code>allowed_updates</code>, then 
 the framework will recursively go through all routers, starting with the dispatcher, look at the handlers, and automatically 
 collect the list of desired updates to receive. Want to override this behavior? Pass <code>allowed_updates</code> explicitly.</p>
-<p>!!! tip “Why am I not receiving the <xxx> update???”
-    In specialized chats, people regularly ask: “My code doesn’t work, doesn’t respond to the event, why?”</xxx></p>
-<div class="highlight"><pre><span></span><code>The first thing you should do is make sure the required update is being received by the bot at all. In other words, check 
-what `allowed_updates` was used when polling/webhooks were last called. The easiest way to do this is right in the browser:
-
-1. Take the bot token, let’s call it AAAAA
-2. Form a URL like `https://api.telegram.org/botAAAAA/getWebhookInfo`
-3. Go to it
-
-Then carefully study the JSON in the response. If the `allowed_updates` key is present, make sure the desired 
-update type is in the list. If the key is missing, this is equivalent to “everything comes except `chat_member`”
-</code></pre></div>
-<h3 id="”actualizing-admins”">Actualizing the Admin List in Groups<a class="headerlink" href="#%E2%80%9Dactualizing-admins%E2%80%9D" title="Permanent link">¶</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Why am I not receiving the <xxx> update???</xxx></p>
+<p>In specialized chats, people regularly ask: “My code doesn’t work, doesn’t respond to the event, why?”</p>
+<p>The first thing you should do is make sure the required update is being received by the bot at all. In other words, check 
+what <code>allowed_updates</code> was used when polling/webhooks were last called. The easiest way to do this is right in the browser:</p>
+<ol>
+<li>Take the bot token, let’s call it AAAAA</li>
+<li>Form a URL like <code>https://api.telegram.org/botAAAAA/getWebhookInfo</code></li>
+<li>Go to it</li>
+</ol>
+<p>Then carefully study the JSON in the response. If the <code>allowed_updates</code> key is present, make sure the desired 
+update type is in the list. If the key is missing, this is equivalent to “everything comes except <code>chat_member</code>”</p>
+</div>
+<h3 id="actualizing-admins">Actualizing the Admin List in Groups<a class="headerlink" href="#actualizing-admins" title="Permanent link">¶</a></h3>
 <p>A common problem for moderator bots: how to impose access rights checks on called commands. 
 For example, how to make only group administrators able to ban participants with the /ban command. </p>
 <p>The first and naive idea is to call getChatMember each time to determine the calling user’s status in the group. 
@@ -1630,116 +1834,125 @@ and then listen to chat_member updates about changes in their composition and ed
 Did the bot restart? No problem, we get the current list again and work with it.</p>
 <p>Let’s write a router in which we’ll monitor changes in the admin composition and update the externally passed list 
 (more precisely, in Python terms, it will be a set):</p>
-<p>```python title=”handlers/admin_changes_in_group.py”
-from aiogram import F, Router
-from aiogram.filters.chat_member_updated import \
-    ChatMemberUpdatedFilter, KICKED, LEFT, \
-    RESTRICTED, MEMBER, ADMINISTRATOR, CREATOR
-from aiogram.types import ChatMemberUpdated</p>
-<p>from config_reader import config</p>
-<p>router = Router()
-router.chat_member.filter(F.chat.id == config.main_chat_id)</p>
-<p>@router.chat_member(
-    ChatMemberUpdatedFilter(
-        member_status_changed=
-        (KICKED | LEFT | RESTRICTED | MEMBER)
-        &gt;&gt;
-        (ADMINISTRATOR | CREATOR)
-    )
-)
-async def admin_promoted(event: ChatMemberUpdated, admins: set[int]):
-    admins.add(event.new_chat_member.user.id)
-    await event.answer(
-        f”{event.new_chat_member.user.first_name} “
-        f”was promoted to Administrator!”
-    )</p>
-<p>@router.chat_member(
-    ChatMemberUpdatedFilter(
-        # Pay attention to the arrow direction
-        # Or you could swap the objects in the parentheses
-        member_status_changed=
-        (KICKED | LEFT | RESTRICTED | MEMBER)
-        &lt;&lt;
-        (ADMINISTRATOR | CREATOR)
-    )
-)
-async def admin_demoted(event: ChatMemberUpdated, admins: set[int]):
-    admins.discard(event.new_chat_member.user.id)
-    await event.answer(
-        f”{event.new_chat_member.user.first_name} “
-        f”was demoted to regular user!”
-    )
-</p><div class="highlight"><pre><span></span><code><span id="__code-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Now let’s write another router with a handler for the `/ban` command. In the handler itself, we’ll check if the calling 
-</span><span id="__code-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>user’s ID is in the `admins` set and allow or disallow the ban based on this:
-</span><span id="__code-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__code-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>```python title=”handlers/events_in_group.py”
-</span><span id="__code-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>from aiogram import Router, F
-</span><span id="__code-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>from aiogram.filters.command import Command
-</span><span id="__code-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>from aiogram.types import Message
-</span><span id="__code-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__code-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>router = Router()
-</span><span id="__code-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-</span><span id="__code-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a># Actually, you can hang a custom filter on the router
-</span><span id="__code-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a># that checks if the calling user’s ID is in the admins set.
-</span><span id="__code-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a># Then all handlers in the router will automatically be called
-</span><span id="__code-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a># only for people from admins, this will reduce code and avoid unnecessary if
-</span><span id="__code-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a># But for the example, we’ll do it through if-else, to make it clearer
-</span><span id="__code-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-</span><span id="__code-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-</span><span id="__code-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>@router.message(Command(“ban”), F.reply_to_message)
-</span><span id="__code-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>async def cmd_ban(message: Message, admins: set[int]):
-</span><span id="__code-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    if message.from_user.id not in admins:
-</span><span id="__code-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        await message.answer(
-</span><span id="__code-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>            “You don’t have enough rights to perform this action”
-</span><span id="__code-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>        )
-</span><span id="__code-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    else:
-</span><span id="__code-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        await message.chat.ban(
-</span><span id="__code-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>            user_id=message.reply_to_message.from_user.id
-</span><span id="__code-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>        )
-</span><span id="__code-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        await message.answer(“Violator has been banned”)
+<div class="highlight"><span class="filename">handlers/admin_changes_in_group.py</span><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Router</span>
+</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.chat_member_updated</span><span class="w"> </span><span class="kn">import</span> \
+</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">,</span> <span class="n">KICKED</span><span class="p">,</span> <span class="n">LEFT</span><span class="p">,</span> \
+</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">RESTRICTED</span><span class="p">,</span> <span class="n">MEMBER</span><span class="p">,</span> <span class="n">ADMINISTRATOR</span><span class="p">,</span> <span class="n">CREATOR</span>
+</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatMemberUpdated</span>
+</span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">config_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+</span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">router</span> <span class="o">=</span> <span class="n">Router</span><span class="p">()</span>
+</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">router</span><span class="o">.</span><span class="n">chat_member</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">config</span><span class="o">.</span><span class="n">main_chat_id</span><span class="p">)</span>
+</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__code-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nd">@router</span><span class="o">.</span><span class="n">chat_member</span><span class="p">(</span>
+</span><span id="__code-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        <span class="n">member_status_changed</span><span class="o">=</span>
+</span><span id="__code-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="p">(</span><span class="n">KICKED</span> <span class="o">|</span> <span class="n">LEFT</span> <span class="o">|</span> <span class="n">RESTRICTED</span> <span class="o">|</span> <span class="n">MEMBER</span><span class="p">)</span>
+</span><span id="__code-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="o">&gt;&gt;</span>
+</span><span id="__code-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>        <span class="p">(</span><span class="n">ADMINISTRATOR</span> <span class="o">|</span> <span class="n">CREATOR</span><span class="p">)</span>
+</span><span id="__code-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="p">)</span>
+</span><span id="__code-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="p">)</span>
+</span><span id="__code-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">admin_promoted</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">,</span> <span class="n">admins</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+</span><span id="__code-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="n">admins</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">new_chat_member</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="k">await</span> <span class="n">event</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">new_chat_member</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">first_name</span><span class="si">}</span><span class="s2"> "</span>
+</span><span id="__code-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        <span class="sa">f</span><span class="s2">"was promoted to Administrator!"</span>
+</span><span id="__code-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    <span class="p">)</span>
+</span><span id="__code-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+</span><span id="__code-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
+</span><span id="__code-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="nd">@router</span><span class="o">.</span><span class="n">chat_member</span><span class="p">(</span>
+</span><span id="__code-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>    <span class="n">ChatMemberUpdatedFilter</span><span class="p">(</span>
+</span><span id="__code-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>        <span class="c1"># Pay attention to the arrow direction</span>
+</span><span id="__code-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>        <span class="c1"># Or you could swap the objects in the parentheses</span>
+</span><span id="__code-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>        <span class="n">member_status_changed</span><span class="o">=</span>
+</span><span id="__code-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>        <span class="p">(</span><span class="n">KICKED</span> <span class="o">|</span> <span class="n">LEFT</span> <span class="o">|</span> <span class="n">RESTRICTED</span> <span class="o">|</span> <span class="n">MEMBER</span><span class="p">)</span>
+</span><span id="__code-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>        <span class="o">&lt;&lt;</span>
+</span><span id="__code-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>        <span class="p">(</span><span class="n">ADMINISTRATOR</span> <span class="o">|</span> <span class="n">CREATOR</span><span class="p">)</span>
+</span><span id="__code-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>    <span class="p">)</span>
+</span><span id="__code-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="p">)</span>
+</span><span id="__code-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">admin_demoted</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">ChatMemberUpdated</span><span class="p">,</span> <span class="n">admins</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+</span><span id="__code-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>    <span class="n">admins</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">new_chat_member</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__code-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>    <span class="k">await</span> <span class="n">event</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">new_chat_member</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">first_name</span><span class="si">}</span><span class="s2"> "</span>
+</span><span id="__code-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>        <span class="sa">f</span><span class="s2">"was demoted to regular user!"</span>
+</span><span id="__code-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p>Now let’s write another router with a handler for the <code>/ban</code> command. In the handler itself, we’ll check if the calling 
+user’s ID is in the <code>admins</code> set and allow or disallow the ban based on this:</p>
+<div class="highlight"><span class="filename">handlers/events_in_group.py</span><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Router</span><span class="p">,</span> <span class="n">F</span>
+</span><span id="__code-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.filters.command</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span>
+</span><span id="__code-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Message</span>
+</span><span id="__code-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__code-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">router</span> <span class="o">=</span> <span class="n">Router</span><span class="p">()</span>
+</span><span id="__code-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__code-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Actually, you can hang a custom filter on the router</span>
+</span><span id="__code-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># that checks if the calling user's ID is in the admins set.</span>
+</span><span id="__code-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1"># Then all handlers in the router will automatically be called</span>
+</span><span id="__code-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1"># only for people from admins, this will reduce code and avoid unnecessary if</span>
+</span><span id="__code-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="c1"># But for the example, we'll do it through if-else, to make it clearer</span>
+</span><span id="__code-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
+</span><span id="__code-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+</span><span id="__code-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"ban"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">reply_to_message</span><span class="p">)</span>
+</span><span id="__code-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_ban</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">,</span> <span class="n">admins</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+</span><span id="__code-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">from_user</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">admins</span><span class="p">:</span>
+</span><span id="__code-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>        <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="s2">"You don't have enough rights to perform this action"</span>
+</span><span id="__code-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>        <span class="p">)</span>
+</span><span id="__code-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__code-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">ban</span><span class="p">(</span>
+</span><span id="__code-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>            <span class="n">user_id</span><span class="o">=</span><span class="n">message</span><span class="o">.</span><span class="n">reply_to_message</span><span class="o">.</span><span class="n">from_user</span><span class="o">.</span><span class="n">id</span>
+</span><span id="__code-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>        <span class="p">)</span>
+</span><span id="__code-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>        <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"Violator has been banned"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>It remains to register the routers in the main file and load the admin list at startup. Here’s the full 
 contents, along with all the previous changes.</p>
-<p>```python title=”bot.py”
-import asyncio
-import logging</p>
-<p>from aiogram import Bot, Dispatcher
-from aiogram.client.default import DefaultBotProperties
-from aiogram.enums import ParseMode</p>
-<p>from config_reader import config
-from handlers import in_pm, bot_in_group, admin_changes_in_group, events_in_group</p>
-<p>async def main():
-    logging.basicConfig(
-        level=logging.INFO,
-        format=”%(asctime)s - %(levelname)s - %(name)s - %(message)s”,
-    )</p>
-<div class="highlight"><pre><span></span><code>dp = Dispatcher()
-bot = Bot(
-    config.bot_token.get_secret_value(),
-    default=DefaultBotProperties(
-        parse_mode=ParseMode.HTML
-    )
-)
-dp.include_routers(
-    in_pm.router, events_in_group.router,
-    bot_in_group.router, admin_changes_in_group.router
-)
-
-# Loading the admin list
-admins = await bot.get_chat_administrators(config.main_chat_id)
-admin_ids = {admin.user.id for admin in admins}
-
-await dp.start_polling(bot, admins=admin_ids)
-</code></pre></div>
-<p>if <strong>name</strong> == ‘<strong>main</strong>’:
-    asyncio.run(main())
-```</p>
+<div class="highlight"><span class="filename">bot.py</span><pre><span></span><code><span id="__code-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span id="__code-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="__code-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__code-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bot</span><span class="p">,</span> <span class="n">Dispatcher</span>
+</span><span id="__code-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.client.default</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultBotProperties</span>
+</span><span id="__code-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParseMode</span>
+</span><span id="__code-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__code-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">config_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+</span><span id="__code-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">handlers</span><span class="w"> </span><span class="kn">import</span> <span class="n">in_pm</span><span class="p">,</span> <span class="n">bot_in_group</span><span class="p">,</span> <span class="n">admin_changes_in_group</span><span class="p">,</span> <span class="n">events_in_group</span>
+</span><span id="__code-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+</span><span id="__code-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+</span><span id="__code-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span id="__code-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
+</span><span id="__code-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>        <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+</span><span id="__code-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="__code-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="p">)</span>
+</span><span id="__code-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+</span><span id="__code-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="n">dp</span> <span class="o">=</span> <span class="n">Dispatcher</span><span class="p">()</span>
+</span><span id="__code-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    <span class="n">bot</span> <span class="o">=</span> <span class="n">Bot</span><span class="p">(</span>
+</span><span id="__code-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="n">config</span><span class="o">.</span><span class="n">bot_token</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">(),</span>
+</span><span id="__code-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="n">default</span><span class="o">=</span><span class="n">DefaultBotProperties</span><span class="p">(</span>
+</span><span id="__code-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>            <span class="n">parse_mode</span><span class="o">=</span><span class="n">ParseMode</span><span class="o">.</span><span class="n">HTML</span>
+</span><span id="__code-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>        <span class="p">)</span>
+</span><span id="__code-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>    <span class="p">)</span>
+</span><span id="__code-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>    <span class="n">dp</span><span class="o">.</span><span class="n">include_routers</span><span class="p">(</span>
+</span><span id="__code-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>        <span class="n">in_pm</span><span class="o">.</span><span class="n">router</span><span class="p">,</span> <span class="n">events_in_group</span><span class="o">.</span><span class="n">router</span><span class="p">,</span>
+</span><span id="__code-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>        <span class="n">bot_in_group</span><span class="o">.</span><span class="n">router</span><span class="p">,</span> <span class="n">admin_changes_in_group</span><span class="o">.</span><span class="n">router</span>
+</span><span id="__code-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="p">)</span>
+</span><span id="__code-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>
+</span><span id="__code-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>    <span class="c1"># Loading the admin list</span>
+</span><span id="__code-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>    <span class="n">admins</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bot</span><span class="o">.</span><span class="n">get_chat_administrators</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">main_chat_id</span><span class="p">)</span>
+</span><span id="__code-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>    <span class="n">admin_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">admin</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">admin</span> <span class="ow">in</span> <span class="n">admins</span><span class="p">}</span>
+</span><span id="__code-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>
+</span><span id="__code-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a>    <span class="k">await</span> <span class="n">dp</span><span class="o">.</span><span class="n">start_polling</span><span class="p">(</span><span class="n">bot</span><span class="p">,</span> <span class="n">admins</span><span class="o">=</span><span class="n">admin_ids</span><span class="p">)</span>
+</span><span id="__code-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a>
+</span><span id="__code-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a>
+</span><span id="__code-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+</span><span id="__code-8-38"><a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span></code></pre></div>
 <p>Now let’s see what we ended up with. Try calling the <code>/ban</code> command as a non-admin:</p>
-<p><img alt="User doesn’t have enough rights" src="../../images/ru/special-updates/ban_insufficient_rights.png"></p>
+<p><img alt="User doesn’t have enough rights" src="../../images/special-updates/ban_insufficient_rights.png"></p>
 <p>Go to the group settings and make Arthur an administrator (the bot will see the change and report it in the chat):</p>
-<p><img alt="Now there’s enough rights" src="../../images/ru/special-updates/ban_ok.png"></p>
+<p><img alt="Now there’s enough rights" src="../../images/special-updates/ban_ok.png"></p>
 <p>Revoke admin rights from our test subject and ask them to call the <code>/ban</code> command again:</p>
-<p><img alt="Not enough rights again" src="../../images/ru/special-updates/ban_insufficient_again.png"></p>
+<p><img alt="Not enough rights again" src="../../images/special-updates/ban_insufficient_again.png"></p>
 <p>Now you know how to work with these “invisible” updates, hooray! Finally, I recommend checking out 
 <a href="https://github.com/MasterGroosha/telegram-report-bot">one more demonstration bot</a>, which 
 uses some of the tricks described above.</p></div>
@@ -1765,7 +1978,7 @@ uses some of the tricks described above.</p></div>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="June 20, 2026 16:11:16 UTC"><span class="timeago" datetime="2026-06-20T16:11:16+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="June 20, 2026 16:11:16 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 11, 2026 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 11, 2026 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

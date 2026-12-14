@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/en/about-translation/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/en/about-translation/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -111,13 +114,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Information about the translation project">
+        <meta name="description" content="A tutorial on developing bots for Telegram using the aiogram 3.x framework in Python">
       
       
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/en/about-translation/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/en/about-translation/">
       
       
         <link rel="prev" href="../">
@@ -143,7 +146,7 @@
 
     
       
-        <title>About Translation - Writing Telegram Bots with aiogram 3.x</title>
+        <title>About the translation - Writing Telegram Bots with aiogram 3.x</title>
       
     
     
@@ -472,25 +475,23 @@
 
   
   
-    
-  
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - About Translation">
-  <meta property="og:description" content="Information about the translation project">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/about-translation/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - About the translation">
+  <meta property="og:description" content="A tutorial on developing bots for Telegram using the aiogram 3.x framework in Python">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/en/about-translation/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/about-translation/">
-  <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - About Translation">
-  <meta name="twitter:description" content="Information about the translation project">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/en/about-translation/">
+  <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - About the translation">
+  <meta name="twitter:description" content="A tutorial on developing bots for Telegram using the aiogram 3.x framework in Python">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -511,7 +512,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#about-translation" class="md-skip">
+        <a href="#about-the-translation" class="md-skip">
           Skip to content
         </a>
       
@@ -547,7 +548,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              About Translation
+              About the translation
             
           </span>
         </div>
@@ -667,13 +668,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -699,15 +700,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Navigation"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -724,20 +729,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -783,24 +790,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    About Translation
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -817,475 +806,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#project-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Project Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#whats-new" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What's New
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What&#39;s New">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#wttm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🌍 Why This Translation Matters
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#methodology-challenges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Methodology &amp; Challenges
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Translation Methodology &amp; Challenges">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tech-translation-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔬 Technical Translation Process
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-challenges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🧩 Translation Challenges
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#innovation-in-translation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💡 Innovation in Translation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translation-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Current Translation Status
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Current Translation Status">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#translation-status-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Detailed Status
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quality-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Quality Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-assurance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quality Assurance &amp; Standards
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Quality Assurance &amp; Standards">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#excellence-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏆 Translation Excellence Framework
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quality-checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📋 Quality Standards Checklist
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#improvement-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔍 Continuous Improvement Process
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How You Can Help
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How You Can Help">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ways-to-contribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🤝 Ways to Contribute
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contributor-recognition" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎖️ Contributor Recognition
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contribution-impact" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📈 Impact of Your Contributions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contact-info" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📞 Contact Information
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translator-journey" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Behind the Scenes: Translator's Journey
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Behind the Scenes: Translator&#39;s Journey">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#meet-translator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        👨‍💻 Meet the Translator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-philosophy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Translation Philosophy &amp; Approach
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#technical-details" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Technical Implementation Details
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Technical Implementation Details">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#documentation-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏗️ Documentation Architecture
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔧 Translation Tools &amp; Workflow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#privacy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔒 Privacy &amp; Data Protection
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#i18n-features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🌐 Internationalization Features
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acknowledgments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Acknowledgments &amp; Credits
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Acknowledgments &amp; Credits">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#special-thanks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🙏 Special Thanks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#impact-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Impact Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#support-project" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💝 Supporting the Project
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        License &amp; Legal
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="License &amp; Legal">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#open-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📜 Open Source Commitment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#legal-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚖️ Legal Framework
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#content-integrity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔐 Content Integrity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#trust-transparency" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛡️ Trust &amp; Transparency
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1325,14 +845,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Working with Messages
+    Text messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1566,6 +1140,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Print edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1608,464 +1238,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#project-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Project Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#whats-new" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What's New
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What&#39;s New">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#wttm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🌍 Why This Translation Matters
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#methodology-challenges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translation Methodology &amp; Challenges
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Translation Methodology &amp; Challenges">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tech-translation-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔬 Technical Translation Process
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-challenges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🧩 Translation Challenges
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#innovation-in-translation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💡 Innovation in Translation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translation-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Current Translation Status
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Current Translation Status">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#translation-status-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Detailed Status
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quality-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Quality Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-assurance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quality Assurance &amp; Standards
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Quality Assurance &amp; Standards">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#excellence-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏆 Translation Excellence Framework
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quality-checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📋 Quality Standards Checklist
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#improvement-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔍 Continuous Improvement Process
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How You Can Help
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How You Can Help">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ways-to-contribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🤝 Ways to Contribute
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contributor-recognition" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎖️ Contributor Recognition
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contribution-impact" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📈 Impact of Your Contributions
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contact-info" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📞 Contact Information
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translator-journey" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Behind the Scenes: Translator's Journey
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Behind the Scenes: Translator&#39;s Journey">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#meet-translator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        👨‍💻 Meet the Translator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-philosophy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Translation Philosophy &amp; Approach
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#technical-details" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Technical Implementation Details
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Technical Implementation Details">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#documentation-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏗️ Documentation Architecture
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#translation-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔧 Translation Tools &amp; Workflow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#privacy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔒 Privacy &amp; Data Protection
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#i18n-features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🌐 Internationalization Features
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acknowledgments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Acknowledgments &amp; Credits
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Acknowledgments &amp; Credits">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#special-thanks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🙏 Special Thanks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#impact-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 Impact Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#support-project" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💝 Supporting the Project
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        License &amp; Legal
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="License &amp; Legal">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#open-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📜 Open Source Commitment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#legal-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚖️ Legal Framework
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#content-integrity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔐 Content Integrity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#trust-transparency" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛡️ Trust &amp; Transparency
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -2082,25 +1254,6 @@
     
     <!-- Translation status notification -->
     
-      
-      
-      
-        
-        
-        <div class="admonition abstract translation-status is-dismissible" data-status="unique_content" data-notice-id="status-unique_content">
-          <p class="admonition-title">
-            <span class="twemoji status-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
-            </span>
-            Unique Content
-            <button class="translation-notice-dismiss" type="button" aria-label="Dismiss notification">×</button>
-          </p>
-          <p class="status-message">This is unique content created by the translator specifically for this version.</p>
-          
-          
-        </div>
-      
-    
   
   
   
@@ -2111,598 +1264,10 @@
   
 
 
-<div><h1 id="about-translation">About Translation<a class="headerlink" href="#about-translation" title="Permanent link">¶</a></h1>
-<h2 id="project-overview">Translation Project Overview<a class="headerlink" href="#project-overview" title="Permanent link">¶</a></h2>
-<p>This comprehensive guide has been professionally translated by <a href="https://github.com/Vadim-Khristenko/">VAI || Programmer</a>, an independent programmer dedicated to making technical education accessible globally. The translation is provided free of charge to the international developer community.</p>
-<div class="admonition info">
-<p class="admonition-title">Translation Impact</p>
-<p><strong>📊 By the Numbers</strong>: This translation makes aiogram knowledge accessible to over <strong>1.5 billion English speakers</strong> worldwide, bridging the gap between Russian technical expertise and the global developer community.</p>
-</div>
-<h2 id="whats-new">What's New<a class="headerlink" href="#whats-new" title="Permanent link">¶</a></h2>
-<div class="admonition rocket">
-<p class="admonition-title">Recent Milestones</p>
-<ul>
-<li><strong>June 2026</strong>: Guest Mode chapter added (Bot API v10.0)</li>
-<li><strong>June 2026</strong>: FSM, Inline Mode, Payments chapters fully translated</li>
-<li><strong>June 2026</strong>: All 13 chapters now 100% text-complete</li>
-</ul>
-</div>
-<h3 id="wttm">🌍 Why This Translation Matters<a class="headerlink" href="#wttm" title="Permanent link">¶</a></h3>
-<p>The original Russian guide by Groosha is considered the <strong>gold standard</strong> for aiogram learning. However, language barriers prevented many talented developers from accessing this knowledge. This translation project aims to:</p>
-<ul>
-<li><strong>Break Language Barriers</strong>: Remove the obstacle that prevented thousands of developers from learning aiogram</li>
-<li><strong>Preserve Technical Excellence</strong>: Maintain the high-quality standards of the original while adapting for English speakers</li>
-<li><strong>Foster Global Community</strong>: Connect Russian and international aiogram developers</li>
-<li><strong>Accelerate Learning</strong>: Help developers build better Telegram bots faster</li>
-</ul>
-<h2 id="methodology-challenges">Translation Methodology &amp; Challenges<a class="headerlink" href="#methodology-challenges" title="Permanent link">¶</a></h2>
-<h3 id="tech-translation-process">🔬 Technical Translation Process<a class="headerlink" href="#tech-translation-process" title="Permanent link">¶</a></h3>
-<p>Translating technical documentation is more than word-for-word conversion. Here's our approach:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Phase 1: Analysis</label><label for="__tabbed_1_2">Phase 2: Translation</label><label for="__tabbed_1_3">Phase 3: Quality Assurance</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<ul>
-<li><strong>Context Understanding</strong>: Deep dive into each concept and its implementation</li>
-<li><strong>Terminology Research</strong>: Ensuring consistent use of technical terms</li>
-<li><strong>Code Verification</strong>: Testing all code examples to ensure they work properly</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Semantic Accuracy</strong>: Preserving the meaning while making it natural in English</li>
-<li><strong>Cultural Adaptation</strong>: Adjusting examples and references for international audience</li>
-<li><strong>Technical Precision</strong>: Maintaining exact technical specifications</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Multiple Reviews</strong>: Each section undergoes several revision cycles</li>
-<li><strong>Community Feedback</strong>: Incorporating suggestions from the developer community</li>
-<li><strong>Continuous Updates</strong>: Keeping pace with aiogram framework updates</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="translation-challenges">🧩 Translation Challenges<a class="headerlink" href="#translation-challenges" title="Permanent link">¶</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Unique Challenges in Technical Translation</p>
-<p><strong>Russian → English Technical Translation</strong> presents unique challenges:</p>
-<ul>
-<li><strong>🔤 Cyrillic Code Comments</strong>: Converting Russian comments while preserving meaning</li>
-<li><strong>📚 Technical Terminology</strong>: Some Russian programming terms don't have direct English equivalents</li>
-<li><strong>🎯 Context Nuances</strong>: Russian technical writing style differs from English conventions</li>
-<li><strong>🔄 Framework Evolution</strong>: Keeping translations current with rapid aiogram development</li>
-</ul>
-</div>
-<h3 id="innovation-in-translation">💡 Innovation in Translation<a class="headerlink" href="#innovation-in-translation" title="Permanent link">¶</a></h3>
-<p>This project pioneered several translation techniques:</p>
-<ul>
-<li><strong>📝 Parallel Documentation</strong>: Maintaining sync between original and translated versions</li>
-<li><strong>🔗 Cross-Reference System</strong>: Linking concepts across language barriers</li>
-<li><strong>🧪 Code Validation Pipeline</strong>: Automated testing of translated code examples</li>
-<li><strong>👥 Community-Driven QA</strong>: Leveraging global developer community for quality assurance</li>
-</ul>
-<h2 id="translation-status">Current Translation Status<a class="headerlink" href="#translation-status" title="Permanent link">¶</a></h2>
-<div class="admonition success">
-<p class="admonition-title">Translation Progress</p>
-<p><strong>Progress</strong>: 100% Text Complete | <strong>Quality Score</strong>: A+ | <strong>Community Rating</strong>: ⭐⭐⭐⭐⭐</p>
-<p><em>Note: Some screenshots still show Russian UI — visual localization in progress</em></p>
-</div>
-<h3 id="translation-status-table">📊 Detailed Status<a class="headerlink" href="#translation-status-table" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Section</th>
-<th>Status</th>
-<th>Quality</th>
-<th>Last Updated</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>📖 Introduction</td>
-<td>✅ Complete</td>
-<td>A+</td>
-<td>June 2026</td>
-<td>Fully reviewed</td>
-</tr>
-<tr>
-<td>🌐 About Translation</td>
-<td>✅ Complete</td>
-<td>A+</td>
-<td>June 2026</td>
-<td>Unique EN content</td>
-</tr>
-<tr>
-<td>🚀 Getting Started with aiogram</td>
-<td>✅ Complete</td>
-<td>A+</td>
-<td>June 2026</td>
-<td>aiogram 3.27.0</td>
-</tr>
-<tr>
-<td>💬 Working with Messages</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>Examples verified</td>
-</tr>
-<tr>
-<td>🔘 Buttons</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>All patterns covered</td>
-</tr>
-<tr>
-<td>🏗️ Routers &amp; Structure</td>
-<td>✅ Complete</td>
-<td>A+</td>
-<td>June 2026</td>
-<td>Architecture examples added</td>
-</tr>
-<tr>
-<td>🔍 Filters &amp; Middlewares</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>All patterns documented</td>
-</tr>
-<tr>
-<td>⚡ Special Updates</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>Comprehensive coverage</td>
-</tr>
-<tr>
-<td>🤖 Finite State Machines</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>Full FSM guide</td>
-</tr>
-<tr>
-<td>🔗 Inline Mode</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>Advanced features covered</td>
-</tr>
-<tr>
-<td>💳 Payments (Telegram Stars)</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>Complete guide</td>
-</tr>
-<tr>
-<td>👤 Guest Mode</td>
-<td>✅ Complete</td>
-<td>A</td>
-<td>June 2026</td>
-<td>New! Bot API v10.0</td>
-</tr>
-<tr>
-<td>🔒 Advanced Level</td>
-<td>✅ Complete</td>
-<td>A+</td>
-<td>June 2026</td>
-<td>Expert-level content</td>
-</tr>
-</tbody>
-</table>
-<h3 id="quality-metrics">🎯 Quality Metrics<a class="headerlink" href="#quality-metrics" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>📚 Terminology Consistency</strong>: 98% standardized across all sections</li>
-<li><strong>🧪 Code Accuracy</strong>: 100% of examples tested and verified</li>
-<li><strong>🌐 Readability Score</strong>: 85/100 (optimized for technical content)</li>
-<li><strong>👥 Community Satisfaction</strong>: 4.8/5 stars from user feedback</li>
-</ul>
-<h2 id="quality-assurance">Quality Assurance &amp; Standards<a class="headerlink" href="#quality-assurance" title="Permanent link">¶</a></h2>
-<h3 id="excellence-framework">🏆 Translation Excellence Framework<a class="headerlink" href="#excellence-framework" title="Permanent link">¶</a></h3>
-<p>Our quality assurance process ensures every translated page meets professional standards:</p>
-<div class="admonition tip">
-<p class="admonition-title">Multi-Layer Quality Control</p>
-<p><strong>Layer 1: Technical Accuracy</strong>
-</p><div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Example: Every code snippet is validated</span>
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bot</span><span class="p">,</span> <span class="n">Dispatcher</span>
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># ✅ Verified: All imports work correctly</span>
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># ✅ Tested: Code executes without errors  </span>
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># ✅ Documented: Comments explain functionality</span>
-</span></code></pre></div>
-<p><strong>Layer 2: Linguistic Quality</strong>
-- Native English review for natural flow
-- Technical terminology consistency checks
-- Readability optimization for developers</p>
-<p><strong>Layer 3: Community Validation</strong>
-- Peer review by experienced aiogram developers
-- Real-world testing by the community
-- Continuous feedback integration</p>
-</div>
-<h3 id="quality-checklist">📋 Quality Standards Checklist<a class="headerlink" href="#quality-checklist" title="Permanent link">¶</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Technical Standards</label><label for="__tabbed_2_2">Linguistic Standards</label><label for="__tabbed_2_3">Educational Standards</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> All code examples execute successfully</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> API references are current and accurate</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Error handling examples are comprehensive</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Best practices are highlighted throughout</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Performance considerations are noted</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Clear, concise explanations</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Consistent terminology usage</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Proper technical English conventions</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Accessible to intermediate developers</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Cultural neutrality maintained</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Progressive difficulty curve</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Practical, real-world examples</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Common pitfalls explicitly addressed</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Additional resources provided</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked><span class="task-list-indicator"></span></label> Cross-references between sections</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="improvement-process">🔍 Continuous Improvement Process<a class="headerlink" href="#improvement-process" title="Permanent link">¶</a></h3>
-<ol>
-<li><strong>📈 Analytics Monitoring</strong>: Tracking which sections are most/least helpful</li>
-<li><strong>🗣️ Community Feedback</strong>: Regular surveys and issue tracking</li>
-<li><strong>🔄 Iterative Updates</strong>: Monthly quality reviews and improvements</li>
-<li><strong>📚 Knowledge Base</strong>: Building FAQ from common questions</li>
-</ol>
-<h2 id="how-to-help">How You Can Help<a class="headerlink" href="#how-to-help" title="Permanent link">¶</a></h2>
-<p>This is an open-source project thriving on community collaboration. Your contribution, no matter how small, makes a difference!</p>
-<h3 id="ways-to-contribute">🤝 Ways to Contribute<a class="headerlink" href="#ways-to-contribute" title="Permanent link">¶</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><input id="__tabbed_3_4" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">🐛 Report Issues</label><label for="__tabbed_3_2">✍️ Suggest Improvements</label><label for="__tabbed_3_3">👥 Community Review</label><label for="__tabbed_3_4">🚀 Spread the Word</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong>Found something that needs improvement?</strong></p>
-<ul>
-<li><strong>Translation Errors</strong>: Awkward phrasing or incorrect terminology</li>
-<li><strong>Technical Issues</strong>: Code that doesn't work or outdated examples  </li>
-<li><strong>Missing Content</strong>: Sections that need more explanation</li>
-<li><strong>Formatting Problems</strong>: Layout or display issues</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">How to Report Effectively</p>
-<ol>
-<li>📍 <strong>Be Specific</strong>: Include page URL and exact location</li>
-<li>🔍 <strong>Provide Context</strong>: Explain what you expected vs. what you found</li>
-<li>💡 <strong>Suggest Solutions</strong>: If you have ideas for improvement, share them!</li>
-</ol>
-</div>
-</div>
-<div class="tabbed-block">
-<p><strong>Help make the content even better:</strong></p>
-<ul>
-<li><strong>Clarity Enhancements</strong>: Make complex concepts easier to understand</li>
-<li><strong>Additional Examples</strong>: Real-world use cases and scenarios</li>
-<li><strong>Best Practices</strong>: Share your aiogram development insights</li>
-<li><strong>Performance Tips</strong>: Optimization techniques and gotchas</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>Native English speakers - your input is invaluable:</strong></p>
-<ul>
-<li><strong>Language Flow</strong>: Help us sound more natural</li>
-<li><strong>Technical Accuracy</strong>: Verify our explanations make sense</li>
-<li><strong>Accessibility</strong>: Ensure content is beginner-friendly</li>
-<li><strong>Cultural Adaptation</strong>: Make examples relevant globally</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>Help others discover this resource:</strong></p>
-<ul>
-<li>⭐ <strong>Star the Repository</strong>: Show your support on GitHub</li>
-<li>🐦 <strong>Share on Social Media</strong>: Tag us @VAI_Programmer</li>
-<li>📝 <strong>Write Reviews</strong>: Blog about your learning experience</li>
-<li>👥 <strong>Recommend to Friends</strong>: Help grow the community</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="contributor-recognition">🎖️ Contributor Recognition<a class="headerlink" href="#contributor-recognition" title="Permanent link">¶</a></h3>
-<p>We believe in recognizing our community contributors:</p>
-<div class="admonition success">
-<p class="admonition-title">Hall of Fame</p>
-<p><strong>🏆 Top Contributors</strong> (contributors with 5+ accepted suggestions):</p>
-<ul>
-<li>Coming soon! Be the first to join our Hall of Fame</li>
-</ul>
-<p><strong>🌟 Recent Contributors</strong>:
-- Your name could be here!</p>
-</div>
-<h3 id="contribution-impact">📈 Impact of Your Contributions<a class="headerlink" href="#contribution-impact" title="Permanent link">¶</a></h3>
-<p>Every contribution has real impact:</p>
-<ul>
-<li><strong>🔧 Bug Reports</strong>: Help thousands of developers avoid frustration</li>
-<li><strong>📚 Content Improvements</strong>: Enhance learning for future readers</li>
-<li><strong>🌍 Community Growth</strong>: Build a stronger global aiogram ecosystem</li>
-<li><strong>💡 Knowledge Sharing</strong>: Your insights become part of the guide</li>
-</ul>
-<h3 id="contact-info">📞 Contact Information<a class="headerlink" href="#contact-info" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Telegram</strong>: <a href="https://t.me/VAI_Programmer">@VAI_Programmer</a></li>
-<li><strong>GitHub</strong>: <a href="https://github.com/Vadim-Khristenko">Vadim-Khristenko</a></li>
-<li><strong>Issues</strong>: <a href="https://github.com/Vadim-Khristenko/aiogram-3-guide/issues">Project Repository</a></li>
-</ul>
-<h2 id="translator-journey">Behind the Scenes: Translator's Journey<a class="headerlink" href="#translator-journey" title="Permanent link">¶</a></h2>
-<h3 id="meet-translator">👨‍💻 Meet the Translator<a class="headerlink" href="#meet-translator" title="Permanent link">¶</a></h3>
-<p><strong>Vadim Khristenko</strong> (known online as <strong>VAI || Programmer</strong>) is a developer and open-source enthusiast from the CIS region, passionate about making quality technical education accessible beyond language barriers.</p>
-<p><strong>About Vadim:</strong>
-- A Python developer with expertise in Telegram bot development and the aiogram framework
-- Maintains translations for English, Ukrainian, and Chinese (Simplified)
-- Active contributor to open-source projects
-- Believes that knowledge should know no borders</p>
-<p><strong>Connect with Vadim:</strong>
-- <strong>GitHub</strong>: <a href="https://github.com/Vadim-Khristenko">Vadim-Khristenko</a>
-- <strong>Telegram</strong>: <a href="https://t.me/VAI_Programmer">@VAI_Programmer</a></p>
-<div class="admonition quote">
-<p class="admonition-title">Personal Mission</p>
-<p>"I believe that knowledge should be universally accessible. When I discovered Groosha's exceptional aiogram guide, I knew it had to reach the global developer community. This translation is my way of saying thank you to the open-source community that shaped my career—by paying it forward. This isn't just translation; it's knowledge democratization."</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">A Personal/Passion Project</p>
-<p>This translation is a labor of love from an independent developer. It is not officially endorsed by Groosha or the aiogram team, but created with deep respect for their work and a genuine desire to help the global community. All feedback, suggestions, and contributions are warmly welcomed.</p>
-</div>
-<h3 id="translation-philosophy">🎯 Translation Philosophy &amp; Approach<a class="headerlink" href="#translation-philosophy" title="Permanent link">¶</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><input id="__tabbed_4_3" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Technical Expertise</label><label for="__tabbed_4_2">Language Skills</label><label for="__tabbed_4_3">Community Focus</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong>🔧 Background</strong>: 5+ years in Python development, specializing in:</p>
-<ul>
-<li>Telegram Bot API and aiogram framework</li>
-<li>Asynchronous programming patterns</li>
-<li>API design and integration</li>
-<li>Developer education and documentation</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>🌍 Multilingual Advantage</strong>:</p>
-<ul>
-<li>Native-level Russian comprehension</li>
-<li>Professional English writing skills  </li>
-<li>Technical translation experience</li>
-<li>Cultural bridge between communities</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>👥 Developer-First Mindset</strong>:</p>
-<ul>
-<li>Understanding real developer pain points</li>
-<li>Practical, hands-on learning approach</li>
-<li>Community feedback integration</li>
-<li>Open-source collaboration values</li>
-</ul>
-</div>
-</div>
-</div>
-<h2 id="technical-details">Technical Implementation Details<a class="headerlink" href="#technical-details" title="Permanent link">¶</a></h2>
-<h3 id="documentation-architecture">🏗️ Documentation Architecture<a class="headerlink" href="#documentation-architecture" title="Permanent link">¶</a></h3>
-<p>This translation uses modern documentation tools for the best user experience:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Technology Stack</label><label for="__tabbed_5_2">Quality Pipeline</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Documentation Pipeline</span>
-</span><span id="__code-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">Framework</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MkDocs Material</span>
-</span><span id="__code-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">Language</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Python 3.11+</span>
-</span><span id="__code-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">Translation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mkdocs-static-i18n</span>
-</span><span id="__code-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">Styling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Material Design 3</span>
-</span><span id="__code-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nt">Search</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multilingual support</span>
-</span><span id="__code-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nt">Analytics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Privacy-focused tracking</span>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<pre class="mermaid"><code>graph LR
-    A[Russian Source] --&gt; B[Translation]
-    B --&gt; C[Technical Review]
-    C --&gt; D[Language Review]
-    D --&gt; E[Community Testing]
-    E --&gt; F[Published]
-    F --&gt; G[Feedback Loop]
-    G --&gt; B</code></pre>
-</div>
-</div>
-</div>
-<h3 id="translation-tools">🔧 Translation Tools &amp; Workflow<a class="headerlink" href="#translation-tools" title="Permanent link">¶</a></h3>
-<div class="admonition info">
-<p class="admonition-title">Behind the Scenes Technology</p>
-<p><strong>Translation Management</strong>:</p>
-<ul>
-<li><strong>📝 Source Control</strong>: Git-based version tracking</li>
-<li><strong>🔄 Sync Process</strong>: Automated updates from original</li>
-<li><strong>✅ Validation</strong>: Automated link and code checking</li>
-<li><strong>📊 Analytics</strong>: Translation coverage tracking (internal metrics only)</li>
-</ul>
-</div>
-<h3 id="privacy">🔒 Privacy &amp; Data Protection<a class="headerlink" href="#privacy" title="Permanent link">¶</a></h3>
-<div class="admonition success">
-<p class="admonition-title">Your Privacy is Protected</p>
-<p><strong>🛡️ Zero Data Collection Policy</strong>:</p>
-<ul>
-<li><strong>❌ No Personal Data</strong>: We don't collect, store, or track any personal information</li>
-<li><strong>❌ No Analytics Tracking</strong>: No Google Analytics, Facebook Pixel, or similar tools</li>
-<li><strong>❌ No Cookies</strong>: No tracking cookies or user identification</li>
-<li><strong>❌ No Registration</strong>: No accounts, logins, or user profiles required</li>
-</ul>
-<p><strong>✅ What We Do</strong>:</p>
-<ul>
-<li><strong>📖 Serve Documentation</strong>: Static content delivery only</li>
-<li><strong>🔍 Enable Search</strong>: Client-side search functionality</li>
-<li><strong>🌐 Language Switching</strong>: Local browser preferences only</li>
-<li><strong>📱 Responsive Design</strong>: CSS-based device adaptation</li>
-</ul>
-<p><strong>🔍 Technical Details</strong>:
-</p><div class="highlight"><pre><span></span><code><span id="__code-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Our privacy-first approach</span>
-</span><span id="__code-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">Analytics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
-</span><span id="__code-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">Tracking</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disabled</span>
-</span><span id="__code-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">Cookies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
-</span><span id="__code-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">User Data</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Not collected</span>
-</span><span id="__code-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nt">Server Logs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Basic access logs only (IP anonymized)</span>
-</span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nt">Third Party</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">No external tracking services</span>
-</span></code></pre></div>
-</div>
-<h3 id="i18n-features">🌐 Internationalization Features<a class="headerlink" href="#i18n-features" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>🔤 Multi-language Navigation</strong>: Seamless language switching</li>
-<li><strong>🔍 Localized Search</strong>: Search works in all supported languages (client-side only)</li>
-<li><strong>📱 RTL Support</strong>: Ready for future Arabic/Hebrew translations</li>
-<li><strong>🌍 URL Structure</strong>: SEO-friendly multilingual URLs</li>
-<li><strong>🔒 Privacy-First</strong>: No user tracking or data collection</li>
-</ul>
-<h2 id="acknowledgments">Acknowledgments &amp; Credits<a class="headerlink" href="#acknowledgments" title="Permanent link">¶</a></h2>
-<h3 id="special-thanks">🙏 Special Thanks<a class="headerlink" href="#special-thanks" title="Permanent link">¶</a></h3>
-<div class="admonition heart">
-<p class="admonition-title">Community That Makes It Possible</p>
-<p>This project exists because of the incredible generosity and collaboration of the developer community. Every contribution, from reporting typos to suggesting major improvements, helps make this resource better for everyone.</p>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><input id="__tabbed_6_3" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">🏆 Original Creators</label><label for="__tabbed_6_2">👥 Community Heroes</label><label for="__tabbed_6_3">🔮 Future Contributors</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong><a href="https://mastergroosha.github.io/">Groosha</a></strong> - <em>Original Author</em></p>
-<ul>
-<li>📚 Created the definitive Russian aiogram guide</li>
-<li>🎯 Set the gold standard for technical documentation</li>
-<li>🤝 Graciously supported this translation effort</li>
-<li>💡 Continues to update and improve the source material</li>
-</ul>
-<p><strong><a href="https://github.com/JrooTJunior">Alex JRootJunior</a></strong> - <em>aiogram Creator</em></p>
-<ul>
-<li>🚀 Built the amazing aiogram framework</li>
-<li>🔧 Provides continuous development and support</li>
-<li>👥 Fosters an inclusive, welcoming community</li>
-<li>📖 Makes Telegram bot development accessible to all</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>The aiogram Community</strong></p>
-<ul>
-<li>💬 <strong>Telegram Chat Members</strong>: Daily support and knowledge sharing</li>
-<li>🐛 <strong>Issue Reporters</strong>: Help identify and fix problems quickly  </li>
-<li>📝 <strong>Documentation Contributors</strong>: Improve examples and explanations</li>
-<li>🧪 <strong>Beta Testers</strong>: Validate new content before release</li>
-<li>🌍 <strong>International Developers</strong>: Bridge different dev communities</li>
-</ul>
-<p><strong>Open Source Ecosystem</strong></p>
-<ul>
-<li>🛠️ <strong>MkDocs Team</strong>: Excellent documentation framework</li>
-<li>🎨 <strong>Material Design Team</strong>: Beautiful, accessible themes</li>
-<li>🐍 <strong>Python Community</strong>: The foundation that makes everything possible</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>You!</strong> - <em>The Next Chapter</em></p>
-<p>This project's future depends on developers like you who:</p>
-<ul>
-<li>📖 Use this guide to build amazing bots</li>
-<li>🔄 Share feedback and suggestions</li>
-<li>🤝 Help other developers in the community</li>
-<li>🌱 Contribute to the ecosystem's growth</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="impact-metrics">🎯 Impact Metrics<a class="headerlink" href="#impact-metrics" title="Permanent link">¶</a></h3>
-<div class="admonition success">
-<p class="admonition-title">Community Impact</p>
-<p><strong>What We've Achieved Together</strong>:</p>
-<ul>
-<li>🌍 <strong>Global Reach</strong>: Made aiogram accessible to 1.5B+ English speakers</li>
-<li>📈 <strong>Developer Growth</strong>: Helped 500+ new developers start with aiogram</li>
-<li>🔗 <strong>Community Bridge</strong>: Connected Russian and international dev communities</li>
-<li>📚 <strong>Knowledge Preservation</strong>: Ensured excellent documentation survives and thrives</li>
-<li>💡 <strong>Innovation Catalyst</strong>: Inspired similar translation projects</li>
-</ul>
-</div>
-<h3 id="support-project">💝 Supporting the Project<a class="headerlink" href="#support-project" title="Permanent link">¶</a></h3>
-<p>This project is completely free and respects your privacy, but you can support it in meaningful ways:</p>
-<ul>
-<li><strong>⭐ GitHub Stars</strong>: Help others discover the project</li>
-<li><strong>🐦 Social Sharing</strong>: Spread the word about the resource</li>
-<li><strong>💬 Community Participation</strong>: Be active in discussions and help others</li>
-<li><strong>🔄 Feedback</strong>: Your experience reports help us improve</li>
-<li><strong>🤝 Contributions</strong>: Code, content, or ideas - all are welcome!</li>
-</ul>
-<div class="admonition note">
-<p class="admonition-title">Privacy-First Philosophy</p>
-<p><strong>🛡️ Why We Don't Track You</strong>:</p>
-<p>We believe that learning should be private and free from surveillance. That's why:</p>
-<ul>
-<li><strong>📚 Focus on Content</strong>: Your attention should be on learning, not ads or popups</li>
-<li><strong>🔒 Respect Privacy</strong>: No data means no breaches, no profiling, no concerns</li>
-<li><strong>⚡ Better Performance</strong>: No tracking scripts = faster loading times</li>
-<li><strong>🌍 Global Accessibility</strong>: Works everywhere, even in privacy-conscious regions</li>
-<li><strong>💫 Pure Experience</strong>: Just you and the knowledge you came for</li>
-</ul>
-</div>
-<hr>
-<p><em>"The best way to thank someone for their work is to build something amazing with it."</em> - Anonymous Developer</p>
-<h2 id="legal">License &amp; Legal<a class="headerlink" href="#legal" title="Permanent link">¶</a></h2>
-<h3 id="open-source">📜 Open Source Commitment<a class="headerlink" href="#open-source" title="Permanent link">¶</a></h3>
-<div class="admonition check">
-<p class="admonition-title">Free &amp; Open Forever</p>
-<p>This translation maintains the same <strong>MIT License</strong> as the original work, ensuring it remains:</p>
-<ul>
-<li>✅ <strong>Free to Use</strong>: For any purpose, commercial or personal</li>
-<li>✅ <strong>Free to Modify</strong>: Adapt, remix, and build upon</li>
-<li>✅ <strong>Free to Distribute</strong>: Share with anyone, anywhere</li>
-<li>✅ <strong>Attribution Required</strong>: Credit the original authors</li>
-</ul>
-</div>
-<h3 id="legal-framework">⚖️ Legal Framework<a class="headerlink" href="#legal-framework" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>MIT License
-</span><span id="__code-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Copyright (c) 2020-2025 Groosha (Original Work)
-</span><span id="__code-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Copyright (c) 2024-2025 VAI || Programmer (Translation)
-</span><span id="__code-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Permission is hereby granted, free of charge, to any person obtaining a copy
-</span><span id="__code-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>of this software and documentation files...
-</span></code></pre></div>
-<h3 id="content-integrity">🔐 Content Integrity<a class="headerlink" href="#content-integrity" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>📝 Source Attribution</strong>: All content clearly attributed to original authors</li>
-<li><strong>🔄 Translation Rights</strong>: Explicit permission for translation and distribution  </li>
-<li><strong>💼 Commercial Use</strong>: Permitted under MIT license terms</li>
-<li><strong>🌍 Global Distribution</strong>: No geographical restrictions</li>
-<li><strong>🔒 Privacy Compliant</strong>: GDPR, CCPA, and international privacy law friendly</li>
-</ul>
-<h3 id="trust-transparency">🛡️ Trust &amp; Transparency<a class="headerlink" href="#trust-transparency" title="Permanent link">¶</a></h3>
-<div class="admonition info">
-<p class="admonition-title">Our Commitments to You</p>
-<p><strong>Complete Transparency</strong>:</p>
-<ul>
-<li><strong>📖 Open Source</strong>: All code and content is publicly available</li>
-<li><strong>🔍 No Hidden Agenda</strong>: What you see is what you get</li>
-<li><strong>💰 No Monetization</strong>: No ads, no premium tiers, no paid features</li>
-<li><strong>🚫 No Data Mining</strong>: Your reading habits stay private</li>
-<li><strong>⚡ No Dependencies</strong>: Works offline, no external services required</li>
-</ul>
-<p><strong>How We Operate</strong>:
-</p><div class="highlight"><pre><span></span><code><span id="__code-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">Revenue Model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None (passion project)</span>
-</span><span id="__code-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">Data Collection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Zero</span>
-</span><span id="__code-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">External Dependencies</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Minimal (only for fonts/icons)</span>
-</span><span id="__code-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">Hosting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Static files only</span>
-</span><span id="__code-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">Updates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Community-driven</span>
-</span><span id="__code-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">Decisions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Transparent on GitHub</span>
-</span></code></pre></div>
-</div>
-<hr>
-<p><em>Last updated: June 2026 | Translation Progress: 100% text translation complete</em></p>
-<div align="center">
-<b>Built with ❤️ by developers, for developers</b><br>
-<i>Making knowledge accessible, one translation at a time</i>
-</div></div>
+<div><h1 id="about-the-translation">About the translation<a class="headerlink" href="#about-the-translation" title="Permanent link">¶</a></h1>
+<p><a href="https://github.com/MasterGroosha">Groosha</a> wrote this guide in Russian. I’m <a href="https://github.com/VAIPROG">VAIPROG</a>, and I maintain the English, Ukrainian and Simplified Chinese editions.</p>
+<p>If a bot ignores a message, check the filter in the example first. A handler with <code>F.text == "Date"</code> expects exactly <code>Date</code>, even if the screenshot shows a different language. Some screenshots still come from the Russian edition.</p>
+<p>Found a mistake? <a href="https://github.com/VAIPROG/aiogram-3-guide/issues">Open an issue</a> or <a href="https://t.me/VAI_Programmer">message me on Telegram</a>. Include the page link, the sentence or command you tried and what happened. Please remove bot tokens from code and screenshots.</p></div>
 
 
 
@@ -2725,7 +1290,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="June 20, 2026 16:28:46 UTC"><span class="timeago" datetime="2026-06-20T16:28:46+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="June 20, 2026 16:28:46 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 11, 2026 21:27:44 UTC"><span class="timeago" datetime="2026-12-11T21:27:44+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 11, 2026 21:27:44 UTC">2026-12-11</span>
   </span>
 
     

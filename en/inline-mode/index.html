@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/en/inline-mode/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/en/inline-mode/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -117,7 +120,7 @@
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/en/inline-mode/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/en/inline-mode/">
       
       
         <link rel="prev" href="../fsm/">
@@ -479,18 +482,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Writing Telegram Bots with aiogram 3.x - Inline Mode">
   <meta property="og:description" content="Inline Mode">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/inline-mode/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/en/inline-mode/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/en/inline-mode/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/en/inline-mode/">
   <meta name="twitter:title" content="Writing Telegram Bots with aiogram 3.x - Inline Mode">
   <meta name="twitter:description" content="Inline Mode">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -667,13 +670,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -699,15 +702,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="Navigation"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -724,20 +731,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -828,14 +837,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Working with Messages
+    Text messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1344,6 +1407,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Print edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1657,7 +1776,7 @@
 <p>In previous chapters, the bot and user communicated with each other independently, but Telegram has a special mode
 that allows a user to send information on their behalf, but with the help of a bot. This is called <strong>inline mode</strong>
 (Inline mode), and here's what it looks like in practice:</p>
-<p><img alt="Example of @imdb bot working in inline mode" src="../../images/ru/inline_mode/inline_demo.png"></p>
+<p><img alt="Example of @imdb bot working in inline mode" src="../../images/inline_mode/inline_demo.png"></p>
 <p>But how can such a feature be applied in practice? I propose to look at the names of some
 semi-official Telegram bots that have inline mode:</p>
 <ul>
@@ -1698,7 +1817,7 @@ But there are a whole 20 <a href="https://core.telegram.org/bots/api#inlinequery
 in fact there are 11, since the remaining ones are just the same types, but with different input data, for example, <code>file_id</code>
 instead of a link to a media file. It's best not to mix different types with each other, especially Article with the rest.
 Let's consider some of them separately.</p>
-<p><img alt="InlineQueryResultArticle type" src="../../images/ru/inline_mode/inline_articles.jpg"></p>
+<p><img alt="InlineQueryResultArticle type" src="../../images/inline_mode/inline_articles.jpg"></p>
 <p>Perhaps the most commonly used type is <a href="https://core.telegram.org/bots/api#inlinequeryresultarticle">InlineQueryResultArticle</a>
 (shown in the image above). In all major clients, it looks like a stack of rectangular blocks, which always have
 a title, sometimes have a description, and a preview image is displayed on the left, or just a placeholder.
@@ -1712,7 +1831,7 @@ the <code>input_message_content</code> argument is sent (it's mandatory), which 
 <li>contact</li>
 <li>invoice</li>
 </ul>
-<p><img alt="InlineQueryResultPhoto type" src="../../images/ru/inline_mode/inline_pictures.png"></p>
+<p><img alt="InlineQueryResultPhoto type" src="../../images/inline_mode/inline_pictures.png"></p>
 <p>The remaining types relate to so-called "media files", which we will consider using images as an example. When responding with a set
 of images, the data is arranged either as vertical tiles, as in the screenshot above, or as a scrollable horizontal
 bar (for example, in the iOS version).</p>
@@ -1748,7 +1867,7 @@ example.</p>
 button with text from the <code>switch_pm_text</code> argument above them, clicking on which is similar to a deep link, i.e., the user will go to
 private chat with the bot, instead of the input field there will be a "START" button, and when clicked the bot will receive a message with text
 <code>/start TEXT</code>, where instead of TEXT is the value of the <code>switch_pm_parameter</code> argument.</p>
-<p><img alt="switch_pm button" src="../../images/ru/inline_mode/switch_pm_button.png"></p>
+<p><img alt="switch_pm button" src="../../images/inline_mode/switch_pm_button.png"></p>
 <p>This is very convenient to use if there are no results for a specific query or you want to give the user an opportunity
 to quickly add something. There's one more feature, but we'll consider it later during bot development.
 Speaking of which...</p>
@@ -2083,7 +2202,7 @@ on the request <code>@bot images</code> - images. Instead of <code>@bot</code>, 
 <p>To respond with text messages we need to collect a list of objects with the type
 <a href="https://core.telegram.org/bots/api#inlinequeryresultarticle">InlineQueryResultArticle</a>. We already have all the necessary
 (and even additional) data:</p>
-<p><img alt="Contents of InlineQueryResultArticle object" src="../../images/ru/inline_mode/article_content.png" title="Contents of InlineQueryResultArticle object"></p>
+<p><img alt="Contents of InlineQueryResultArticle object" src="../../images/inline_mode/article_content.png" title="Contents of InlineQueryResultArticle object"></p>
 <p>For the <code>input_message_content</code> argument, let's write a simple nested function that will return text taking into account the presence or
 absence of a description:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_message_text</span><span class="p">(</span>
@@ -2127,9 +2246,9 @@ absence of a description:</p>
 </span><span id="__code-12-26"><a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>    <span class="k">await</span> <span class="n">inline_query</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">is_personal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p>As a result we get (the second record skipped the description step):</p>
-<p><img alt="Viewing links" src="../../images/ru/inline_mode/our_links_result.png" title="Viewing links"></p>
+<p><img alt="Viewing links" src="../../images/inline_mode/our_links_result.png" title="Viewing links"></p>
 <p>When clicked, we get a nice message like this:</p>
-<p><img alt="Result in chat" src="../../images/ru/inline_mode/our_links_result_in_chat.png" title="Result in chat"></p>
+<p><img alt="Result in chat" src="../../images/inline_mode/our_links_result_in_chat.png" title="Result in chat"></p>
 <h4 id="show-images">Images<a class="headerlink" href="#show-images" title="Permanent link">¶</a></h4>
 <p>Images are a bit simpler, but there's a catch: we can't use the image's <code>file_id</code> as the ID of a specific variant,
 because it's longer than 64 bytes (Bot API limit). So we will use the ordinal number of the element in the array,
@@ -2147,7 +2266,7 @@ converted to a string. Otherwise, the code is very similar to the previous one:<
 </span><span id="__code-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="k">await</span> <span class="n">inline_query</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">is_personal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p>And here's the result:</p>
-<p><img alt="Displaying pictures in inline mode" src="../../images/ru/inline_mode/our_images_result.png" title="Displaying pictures in inline mode"></p>
+<p><img alt="Displaying pictures in inline mode" src="../../images/inline_mode/our_images_result.png" title="Displaying pictures in inline mode"></p>
 <h3 id="delete-data">Deleting data<a class="headerlink" href="#delete-data" title="Permanent link">¶</a></h3>
 <p>Saved items need to be cleaned up from time to time. We also want to give the user the ability to delete accumulated links
 and/or images. For this we'll create a handler for the <code>/delete</code> command. But we don't want to force the user to enter the bot's username
@@ -2184,7 +2303,7 @@ inline mode to view links, the other - to view images.</p>
 </span></code></pre></div>
 <p>When you click on such a button, the correct value is substituted in inline mode, which will immediately open a list of links or
 images (for demonstration, I removed the popup menu for now to show the buttons):</p>
-<p><img alt="switch_inline_query_current_chat button" src="../../images/ru/inline_mode/cmd_delete.png" title="switch_inline_query_current_chat button"></p>
+<p><img alt="switch_inline_query_current_chat button" src="../../images/inline_mode/cmd_delete.png" title="switch_inline_query_current_chat button"></p>
 <p>If we used <code>switch_inline_query</code> instead of <code>switch_inline_query_current_chat</code>, Telegram would offer
 to select a chat where the user can write, and then substitute the specified text there.</p>
 <p>It remains to write a router that will catch delete requests and edit the storage contents:</p>
@@ -2337,7 +2456,7 @@ the 195<sup>th</sup> element, then the requests will stop.</p>
 <h3 id="inline-feedback">Collecting statistics<a class="headerlink" href="#inline-feedback" title="Permanent link">¶</a></h3>
 <p>Few people know, but Telegram allows you to collect simple statistics on bot usage in inline mode. To start,
 you need to enable the corresponding setting with @BotFather: <code>/mybots</code> - (select bot) - Bot Settings - Inline Feedback:</p>
-<p><img alt="Example of @imdb bot working in inline mode" src="../../images/ru/inline_mode/botfather_inline_feedback.png" title="Example of @imdb bot working in inline mode"></p>
+<p><img alt="Example of @imdb bot working in inline mode" src="../../images/inline_mode/botfather_inline_feedback.png" title="Example of @imdb bot working in inline mode"></p>
 <p>The numbers on the buttons indicate the <em>probability</em> of receiving a <a href="https://core.telegram.org/bots/api#choseninlineresult">ChosenInlineResult</a> event
 when the user selects an object in inline mode. So, for example, if set to <strong>10%</strong>, then each time an object is selected there is a
 ten percent chance of receiving a ChosenInlineResult event in the bot. Telegram doesn't recommend setting the value to 100% due to
@@ -2387,7 +2506,7 @@ loads the full version of the audio, and using this <code>inline_message_id</cod
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="June 20, 2026 16:11:16 UTC"><span class="timeago" datetime="2026-06-20T16:11:16+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="June 20, 2026 16:11:16 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 11, 2026 21:40:06 UTC"><span class="timeago" datetime="2026-12-11T21:40:06+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 11, 2026 21:40:06 UTC">2026-12-11</span>
   </span>
 
     

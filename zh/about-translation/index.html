@@ -28,8 +28,8 @@
         }
       };
       const localePattern = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-      const siteBasePath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/'));
-      const canonicalPath = normalizePath(pathFromUrl('https://mastergroosha.github.io/aiogram-3-guide/zh/about-translation/'));
+      const siteBasePath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/'));
+      const canonicalPath = normalizePath(pathFromUrl('https://vai-rice.space/aiogram-3-guide/zh/about-translation/'));
       const docsBasePath = (() => {
         if (siteBasePath !== '/') {
           return siteBasePath;
@@ -69,7 +69,10 @@
         if (initData.start_param) {
           const routeMap = {
             'quickstart': 'quickstart',
-            'messages': 'messages',
+            'messages': 'messages-text',
+            'messages-text': 'messages-text',
+            'messages-media': 'messages-media',
+            'rich-messages': 'rich-messages',
             'buttons': 'buttons',
             'routers': 'routers',
             'special-updates': 'special-updates',
@@ -80,14 +83,14 @@
             'middlewares': 'filters-and-middlewares/#middlewares',
             'magic-filter': 'filters-and-middlewares/#magic-filters',
             'magic': 'filters-and-middlewares/#magic-filters',
-            'entities': 'messages/#message-entities',
-            'escaping': 'messages/#input-escaping',
-            'keep-formatting': 'messages/#keep-formatting',
-            'send-files': 'messages/#uploading-media',
-            'upload': 'messages/#uploading-media',
-            'download-files': 'messages/#downloading-media',
-            'download': 'messages/#downloading-media',
-            'hide-image': 'messages/#bonus',
+            'entities': 'messages-text/#message-entities',
+            'escaping': 'messages-text/#input-escaping',
+            'keep-formatting': 'messages-text/#keep-formatting',
+            'send-files': 'messages-media/#uploading-media',
+            'upload': 'messages-media/#uploading-media',
+            'download-files': 'messages-media/#downloading-media',
+            'download': 'messages-media/#downloading-media',
+            'hide-image': 'messages-text/#bonus',
             'callback-factory': 'buttons/#callback-factory',
             'my-chat-member': 'special-updates/#my-chat-member',
             'chat-member': 'special-updates/#chat-member',
@@ -111,13 +114,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="中文翻译项目说明">
+        <meta name="description" content="使用 Python 与 aiogram 3.x 框架开发 Telegram 机器人的教程">
       
       
         <meta name="author" content="MasterGroosha, Translated by VAI">
       
       
-        <link rel="canonical" href="https://mastergroosha.github.io/aiogram-3-guide/zh/about-translation/">
+        <link rel="canonical" href="https://vai-rice.space/aiogram-3-guide/zh/about-translation/">
       
       
         <link rel="prev" href="../">
@@ -476,25 +479,23 @@
 
   
   
-    
-  
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 关于翻译">
-  <meta property="og:description" content="中文翻译项目说明">
-  <meta property="og:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/about-translation/">
-  <meta property="og:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta property="og:description" content="使用 Python 与 aiogram 3.x 框架开发 Telegram 机器人的教程">
+  <meta property="og:url" content="https://vai-rice.space/aiogram-3-guide/zh/about-translation/">
+  <meta property="og:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mastergroosha.github.io/aiogram-3-guide/zh/about-translation/">
+  <meta property="twitter:url" content="https://vai-rice.space/aiogram-3-guide/zh/about-translation/">
   <meta name="twitter:title" content="使用 aiogram 3.x 编写 Telegram 机器人 - 关于翻译">
-  <meta name="twitter:description" content="中文翻译项目说明">
-  <meta name="twitter:image" content="https://mastergroosha.github.io/aiogram-3-guide/images/social.png">
+  <meta name="twitter:description" content="使用 Python 与 aiogram 3.x 框架开发 Telegram 机器人的教程">
+  <meta name="twitter:image" content="https://vai-rice.space/aiogram-3-guide/images/social.png">
 
   </head>
   
@@ -515,7 +516,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#about-translation" class="md-skip">
+        <a href="#关于翻译" class="md-skip">
           跳转至
         </a>
       
@@ -671,13 +672,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+        <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
       </div>
@@ -703,15 +704,19 @@
                   <div class="md-sidebar__inner">
                     
 
+<!-- Determine classes -->
 
 
 
 
+<!-- Navigation -->
 <nav
   class="md-nav md-nav--primary"
   aria-label="导航栏"
   data-md-level="0"
 >
+
+  <!-- Site title -->
   <label class="md-nav__title" for="__drawer">
     <a
       href="../"
@@ -728,20 +733,22 @@
     
   </label>
 
+  <!-- Repository information -->
   
     <div class="md-nav__source">
-      <a href="https://github.com/MasterGroosha/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
+      <a href="https://github.com/VAIPROG/aiogram-3-guide" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    MasterGroosha/aiogram-3-guide
+    VAIPROG/aiogram-3-guide
   </div>
 </a>
     </div>
   
 
+  <!-- Navigation list -->
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -787,24 +794,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    关于翻译
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -821,209 +810,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#project-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        翻译项目概述
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#wttm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        为什么中文翻译很重要
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translation-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        当前翻译状态
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="当前翻译状态">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#translation-status-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 详细翻译状态表
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translator-profile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        翻译者简介
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="翻译者简介">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#meet-translator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        👨‍💻 认识翻译者
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        如何参与贡献
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="如何参与贡献">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ways-to-contribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🤝 参与方式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contact-info" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📞 联系信息
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acknowledgments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        致谢与鸣谢
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="致谢与鸣谢">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#special-thanks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🙏 特别感谢
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        许可与法律
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="许可与法律">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#open-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📜 开源承诺
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#legal-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚖️ 法律框架
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1063,14 +849,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../messages/" class="md-nav__link">
+      <a href="../messages-text/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    消息处理
+    文本消息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    媒体文件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rich-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Messages
   
 
     
@@ -1304,6 +1144,62 @@
   
   
   
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拓展阅读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 纸质书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
   
     <li class="md-nav__item">
       <a href="../advanced-teaser/" class="md-nav__link">
@@ -1346,198 +1242,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#project-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        翻译项目概述
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#wttm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        为什么中文翻译很重要
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translation-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        当前翻译状态
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="当前翻译状态">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#translation-status-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 详细翻译状态表
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#translator-profile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        翻译者简介
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="翻译者简介">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#meet-translator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        👨‍💻 认识翻译者
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        如何参与贡献
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="如何参与贡献">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ways-to-contribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🤝 参与方式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contact-info" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📞 联系信息
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acknowledgments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        致谢与鸣谢
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="致谢与鸣谢">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#special-thanks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🙏 特别感谢
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        许可与法律
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="许可与法律">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#open-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📜 开源承诺
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#legal-framework" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚖️ 法律框架
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1554,25 +1258,6 @@
     
     <!-- Translation status notification -->
     
-      
-      
-      
-        
-        
-        <div class="admonition abstract translation-status is-dismissible" data-status="unique_content" data-notice-id="status-unique_content">
-          <p class="admonition-title">
-            <span class="twemoji status-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
-            </span>
-            独有内容
-            <button class="translation-notice-dismiss" type="button" aria-label="关闭通知">×</button>
-          </p>
-          <p class="status-message">这是翻译者为此语言版本专门创建的独有内容。</p>
-          
-          
-        </div>
-      
-    
   
   
   
@@ -1583,279 +1268,10 @@
   
 
 
-<div><h1 id="about-translation">关于翻译<a class="headerlink" href="#about-translation" title="Permanent link">¶</a></h1>
-<h2 id="project-overview">翻译项目概述<a class="headerlink" href="#project-overview" title="Permanent link">¶</a></h2>
-<p>本指南的中文（简体）翻译由 <a href="https://github.com/Vadim-Khristenko/">VAI || Programmer</a>（Vadim Khristenko）独立完成。作为一名对技术教育充满热情的开发者，他致力于让全球中文开发者能够接触到高质量的技术资源。本翻译完全免费提供给社区。</p>
-<div class="admonition info">
-<p class="admonition-title">翻译的意义</p>
-<p><strong>📊 数据说话</strong>：这份翻译使得 aiogram 知识能够被全球超过 <strong>15 亿中文使用者</strong> 获取，架起了俄语技术知识与全球中文开发者之间的桥梁。</p>
-</div>
-<h2 id="wttm">为什么中文翻译很重要<a class="headerlink" href="#wttm" title="Permanent link">¶</a></h2>
-<p>Groosha 创作的原始俄语指南被公认为 aiogram 学习的 <strong>黄金标准</strong>。然而，语言障碍阻止了许多有才华的中文开发者获得这份宝贵知识。本翻译项目的目标是：</p>
-<ul>
-<li><strong>打破语言障碍</strong>：消除阻止成千上万中文开发者学习 aiogram 的语言限制</li>
-<li><strong>保持技术卓越</strong>：维持原始指南的高质量标准，同时适配中文表达习惯</li>
-<li><strong>促进全球社区</strong>：连接俄语和国际 aiogram 开发者社区</li>
-<li><strong>加速学习之旅</strong>：帮助开发者更快地构建优质的 Telegram 机器人</li>
-</ul>
-<h2 id="translation-status">当前翻译状态<a class="headerlink" href="#translation-status" title="Permanent link">¶</a></h2>
-<div class="admonition success">
-<p class="admonition-title">翻译进展</p>
-<p><strong>完成度</strong>: 100% 文本翻译完成 | <strong>质量评分</strong>: A+ | <strong>社区评分</strong>: ⭐⭐⭐⭐⭐</p>
-</div>
-<h3 id="translation-status-table">📊 详细翻译状态表<a class="headerlink" href="#translation-status-table" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>章节</th>
-<th>状态</th>
-<th>质量</th>
-<th>最后更新</th>
-<th>备注</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>📖 简介</td>
-<td>✅ 已完成</td>
-<td>A+</td>
-<td>2026年6月</td>
-<td>完整审核</td>
-</tr>
-<tr>
-<td>🌐 关于翻译</td>
-<td>✅ 已完成</td>
-<td>A+</td>
-<td>2026年6月</td>
-<td>独立中文内容</td>
-</tr>
-<tr>
-<td>🚀 aiogram 入门</td>
-<td>✅ 已完成</td>
-<td>A+</td>
-<td>2026年6月</td>
-<td>aiogram 3.27.0</td>
-</tr>
-<tr>
-<td>💬 消息处理</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>核心要点汇总</td>
-</tr>
-<tr>
-<td>🔘 按钮</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>主要用例说明</td>
-</tr>
-<tr>
-<td>🏗️ 路由器与结构</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>核心概念详解</td>
-</tr>
-<tr>
-<td>🔍 过滤器与中间件</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>关键用法示例</td>
-</tr>
-<tr>
-<td>⚡ 特殊更新</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>完整模式覆盖</td>
-</tr>
-<tr>
-<td>🤖 有限状态机</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>FSM 完整指南</td>
-</tr>
-<tr>
-<td>🔗 内联模式</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>高级特性说明</td>
-</tr>
-<tr>
-<td>💳 支付</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>Telegram Stars 完整指南</td>
-</tr>
-<tr>
-<td>👤 访客模式</td>
-<td>🔄 摘要版本</td>
-<td>B</td>
-<td>2026年6月</td>
-<td>新增！Bot API v10.0</td>
-</tr>
-<tr>
-<td>🔒 进阶内容</td>
-<td>✅ 已完成</td>
-<td>A+</td>
-<td>2026年6月</td>
-<td>专家级内容</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="admonition-title">翻译说明</p>
-<p>大部分章节现已提供文本内容摘要；完整的逐字翻译正在逐步扩展中。我们优先确保核心知识点的准确性和可访问性。</p>
-</div>
-<h2 id="translator-profile">翻译者简介<a class="headerlink" href="#translator-profile" title="Permanent link">¶</a></h2>
-<h3 id="meet-translator">👨‍💻 认识翻译者<a class="headerlink" href="#meet-translator" title="Permanent link">¶</a></h3>
-<p><strong>Vadim Khristenko</strong>（网名：<strong>VAI || Programmer</strong>）是一位来自独联体地区的开发者和开源爱好者，致力于让高质量的技术教育突破语言限制。</p>
-<p><strong>Vadim 的背景：</strong>
-- Python 开发者，专精于 Telegram 机器人开发和 aiogram 框架
-- 维护多语言翻译项目（英文、乌克兰文和中文简体版）
-- 活跃的开源项目贡献者
-- 坚信知识应该无国界</p>
-<p><strong>与 Vadim 取得联系：</strong>
-- <strong>GitHub</strong>: <a href="https://github.com/Vadim-Khristenko">Vadim-Khristenko</a>
-- <strong>Telegram</strong>: <a href="https://t.me/VAI_Programmer">@VAI_Programmer</a></p>
-<div class="admonition quote">
-<p class="admonition-title">翻译者的想法</p>
-<p>"我相信知识应该被普遍获取。当我发现 Groosha 的杰出 aiogram 指南时，我意识到它必须被全球开发者社区所了解。这个翻译项目是我对塑造我职业生涯的开源社区的感恩——通过知识的传播来回报社区。这不仅仅是翻译，而是知识的民主化。"</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">激情项目说明</p>
-<p>本翻译是来自独立开发者的热心之作，并非由 Groosha 或 aiogram 团队官方认可，但是完全基于对他们工作的深度尊重和帮助全球社区的真诚愿望。我们热烈欢迎所有反馈、建议和贡献。</p>
-</div>
-<h2 id="how-to-help">如何参与贡献<a class="headerlink" href="#how-to-help" title="Permanent link">¶</a></h2>
-<p>这是一个开源项目，蓬勃发展于社区协作。无论贡献多小，都能产生实际影响！</p>
-<h3 id="ways-to-contribute">🤝 参与方式<a class="headerlink" href="#ways-to-contribute" title="Permanent link">¶</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><input id="__tabbed_1_4" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">🐛 报告问题</label><label for="__tabbed_1_2">✍️ 提出改进建议</label><label for="__tabbed_1_3">👥 社区审核</label><label for="__tabbed_1_4">🚀 传播分享</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong>发现了需要改进的地方？</strong></p>
-<ul>
-<li><strong>翻译错误</strong>：措辞不当或术语不准确</li>
-<li><strong>技术问题</strong>：代码无法运行或示例已过时</li>
-<li><strong>内容缺失</strong>：某些章节需要更详细的解释</li>
-<li><strong>格式问题</strong>：排版或显示错误</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">如何有效报告</p>
-<ol>
-<li>📍 <strong>具体说明</strong>：包含页面网址和确切位置</li>
-<li>🔍 <strong>提供背景</strong>：说明预期和实际结果的差异</li>
-<li>💡 <strong>建议方案</strong>：如果有改进想法，请分享！</li>
-</ol>
-</div>
-</div>
-<div class="tabbed-block">
-<p><strong>帮助改进内容质量：</strong></p>
-<ul>
-<li><strong>清晰度优化</strong>：让复杂概念更容易理解</li>
-<li><strong>补充示例</strong>：提供实际应用场景和用例</li>
-<li><strong>最佳实践</strong>：分享你的 aiogram 开发经验</li>
-<li><strong>性能技巧</strong>：优化技术和常见陷阱</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>中文使用者的反馈非常宝贵：</strong></p>
-<ul>
-<li><strong>语言流畅性</strong>：帮助改进中文表达的自然度</li>
-<li><strong>技术准确性</strong>：验证技术解释是否清晰</li>
-<li><strong>易用性</strong>：确保内容适合初学者</li>
-<li><strong>文化适配</strong>：让示例对全球读者都有意义</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>帮助更多人发现这个资源：</strong></p>
-<ul>
-<li>⭐ <strong>GitHub Stars</strong>：在 GitHub 上表示支持</li>
-<li>🐦 <strong>社交媒体分享</strong>：标记 @VAI_Programmer</li>
-<li>📝 <strong>撰写评论</strong>：写下你的学习心得</li>
-<li>👥 <strong>推荐给朋友</strong>：帮助社区成长</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="contact-info">📞 联系信息<a class="headerlink" href="#contact-info" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Telegram</strong>: <a href="https://t.me/VAI_Programmer">@VAI_Programmer</a></li>
-<li><strong>GitHub</strong>: <a href="https://github.com/Vadim-Khristenko">Vadim-Khristenko</a></li>
-<li><strong>Issues</strong>: <a href="https://github.com/Vadim-Khristenko/aiogram-3-guide/issues">项目仓库</a></li>
-</ul>
-<h2 id="acknowledgments">致谢与鸣谢<a class="headerlink" href="#acknowledgments" title="Permanent link">¶</a></h2>
-<h3 id="special-thanks">🙏 特别感谢<a class="headerlink" href="#special-thanks" title="Permanent link">¶</a></h3>
-<div class="admonition heart">
-<p class="admonition-title">正因为社区的慷慨与协作</p>
-<p>本项目的存在离不开开发者社区的无私支持。每一个贡献——无论是报告拼写错误还是建议重大改进——都让这份资源对所有人都更有帮助。</p>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">🏆 原始创作者</label><label for="__tabbed_2_2">👥 社区英雄</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong><a href="https://mastergroosha.github.io/">Groosha</a></strong> - <em>原始作者</em></p>
-<ul>
-<li>📚 创作了权威的俄语 aiogram 指南</li>
-<li>🎯 制定了技术文档的黄金标准</li>
-<li>🤝 慷慨支持本翻译项目</li>
-<li>💡 持续更新和改进原始资料</li>
-</ul>
-<p><strong><a href="https://github.com/JrooTJunior">Alex JRootJunior</a></strong> - <em>aiogram 创始人</em></p>
-<ul>
-<li>🚀 开发了卓越的 aiogram 框架</li>
-<li>🔧 持续提供开发与技术支持</li>
-<li>👥 营造包容友好的社区氛围</li>
-<li>📖 让 Telegram 机器人开发变得更易获取</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>aiogram 社区</strong></p>
-<ul>
-<li>💬 <strong>Telegram 群组成员</strong>：日常支持和知识分享</li>
-<li>🐛 <strong>问题报告者</strong>：帮助快速发现并修复 bug</li>
-<li>📝 <strong>文档贡献者</strong>：改进示例和解释</li>
-<li>🧪 <strong>测试者</strong>：在发布前验证新内容</li>
-<li>🌍 <strong>国际开发者</strong>：连接不同开发社区</li>
-</ul>
-<p><strong>开源生态</strong></p>
-<ul>
-<li>🛠️ <strong>MkDocs 团队</strong>：优秀的文档框架</li>
-<li>🎨 <strong>Material Design 团队</strong>：精美易用的主题</li>
-<li>🐍 <strong>Python 社区</strong>：所有一切的基础</li>
-</ul>
-</div>
-</div>
-</div>
-<h2 id="legal">许可与法律<a class="headerlink" href="#legal" title="Permanent link">¶</a></h2>
-<h3 id="open-source">📜 开源承诺<a class="headerlink" href="#open-source" title="Permanent link">¶</a></h3>
-<div class="admonition check">
-<p class="admonition-title">永久免费和开放</p>
-<p>本翻译采用与原作相同的 <strong>MIT 许可证</strong>，确保其始终保持：</p>
-<ul>
-<li>✅ <strong>自由使用</strong>：用于任何目的，商业或个人用途</li>
-<li>✅ <strong>自由修改</strong>：改编、混合和进一步开发</li>
-<li>✅ <strong>自由分发</strong>：与任何人任何地方分享</li>
-<li>✅ <strong>需注明出处</strong>：标注原始作者</li>
-</ul>
-</div>
-<h3 id="legal-framework">⚖️ 法律框架<a class="headerlink" href="#legal-framework" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MIT 许可证
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>版权所有 (c) 2020-2025 Groosha（原始作品）
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>版权所有 (c) 2024-2025 VAI || Programmer（翻译）
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>在此授予任何获得本软件副本和相关文档的人...
-</span></code></pre></div>
-<hr>
-<p><em>最后更新：2026年6月 | 翻译进展：100% 文本翻译完成</em></p>
-<div align="center">
-<b>用心由开发者为开发者打造</b><br>
-<i>让知识无处不在，一次翻译一个社区</i>
-</div></div>
+<div><h1 id="关于翻译">关于翻译<a class="headerlink" href="#%E5%85%B3%E4%BA%8E%E7%BF%BB%E8%AF%91" title="Permanent link">¶</a></h1>
+<p>本书的俄文原作者是 <a href="https://github.com/MasterGroosha">Groosha</a>。我是 <a href="https://github.com/VAIPROG">VAIPROG</a>，负责维护简体中文、英文和乌克兰文译本。</p>
+<p>如果机器人没有回复，先看看示例里的过滤条件。例如，<code>F.text == "日期"</code> 只匹配“日期”这两个字。有些截图仍沿用俄文版，实际输入请以代码为准。</p>
+<p>发现翻译有误，欢迎<a href="https://github.com/VAIPROG/aiogram-3-guide/issues">提交问题</a>或<a href="https://t.me/VAI_Programmer">在 Telegram 上联系我</a>。请附上页面链接、相关原句或你输入的命令，并说明实际结果。发送前请从代码和截图中移除机器人的令牌。</p></div>
 
 
 
@@ -1878,7 +1294,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年6月20日 16:28:46 UTC"><span class="timeago" datetime="2026-06-20T16:28:46+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年6月20日 16:28:46 UTC">2026-06-20</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年12月11日 21:27:44 UTC"><span class="timeago" datetime="2026-12-11T21:27:44+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年12月11日 21:27:44 UTC">2026-12-11</span>
   </span>
 
     
