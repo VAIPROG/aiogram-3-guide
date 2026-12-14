@@ -404,8 +404,8 @@ async def on_release_button(
     await callback.answer(answers[callback.data], show_alert=True)
 ```
 
-![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
-![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+![Кнопки в розширеному повідомленні](../images/uk/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![Кнопки в розширеному повідомленні](../images/uk/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
 
 ## Редагування Rich Messages {: id="editing" }
 
@@ -486,8 +486,8 @@ async def on_complete_checklist(
 3. Замість аргумента `text` передаємо `rich_message` з новим вмістом — звичайний `InputRichMessage`, 
    точно такий самий, як при відправленні.
 
-![Розширене повідомлення](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![Розширене повідомлення](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![Розширене повідомлення](../images/uk/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![Розширене повідомлення](../images/uk/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### Список завдань із блоків {: id="editing-blocks" }
 
