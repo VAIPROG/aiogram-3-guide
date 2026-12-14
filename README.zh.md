@@ -1,13 +1,15 @@
 # 使用 aiogram 3.x 编写 Telegram 机器人
 
-[在线预览与翻译进度](VAIPROG.README.zh.md)
+> [!NOTE]
+> 这是 VAIPROG 维护的 [MasterGroosha 教程](https://github.com/MasterGroosha/aiogram-3-guide)分支。 [了解此分支及翻译进度](VAIPROG.README.zh.md)
 
 **README 语言：** [RU](README.md) · [EN](README.en.md) · [UK](README.uk.md) · [ZH](README.zh.md)
 
 这是一本使用 **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** 与 Python 开发 Telegram 机器人的教程（当前示例基线版本：**3.27.0+**）。
 
-在线阅读地址：https://mastergroosha.github.io/aiogram-3-guide/  
-所有章节源文件位于 [code 目录](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code)。
+
+**[阅读简体中文版](https://vai-rice.space/aiogram-3-guide/zh/)**
+所有章节源文件位于 [code 目录](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code)。
 
 历史版本：
 * aiogram 2.x (2019-2021): https://mastergroosha.github.io/aiogram-2-guide/

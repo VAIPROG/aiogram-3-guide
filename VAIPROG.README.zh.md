@@ -2,11 +2,13 @@
 
 [Русский](VAIPROG.README.ru.md) · [English](VAIPROG.README.en.md) · [Українська](VAIPROG.README.uk.md) · [简体中文](VAIPROG.README.zh.md)
 
-## 在线预览
+## 在线阅读
 
-[Русский](https://vai-rice.space/aiogram-3-guide/gh-branch/main/) · [English](https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/) · [Українська](https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/) · [简体中文](https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/)
+**[阅读简体中文版](https://vai-rice.space/aiogram-3-guide/zh/)**
 
-[main · 29685d7](https://github.com/VAIPROG/aiogram-3-guide/tree/29685d731493dc23427c2f01af8ca1a32a4471b9) · [Rich Messages](https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/#buttons)
+[Русский](https://vai-rice.space/aiogram-3-guide/) · [English](https://vai-rice.space/aiogram-3-guide/en/) · [Українська](https://vai-rice.space/aiogram-3-guide/uk/) · [简体中文](https://vai-rice.space/aiogram-3-guide/zh/)
+
+[master](https://github.com/VAIPROG/aiogram-3-guide/tree/master) · [Rich Messages](https://vai-rice.space/aiogram-3-guide/zh/rich-messages/#buttons)
 
 三个译本均包含全部 15 个主要页面、博客目录和文章，没有缺页。全站 71 个页面已通过构建和链接检查。译文仍在逐段对照俄文原文校对。
 

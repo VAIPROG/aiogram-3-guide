@@ -4,16 +4,16 @@
 site_name: Пишем Telegram-ботов с aiogram 3.x
 site_description: Учебник по разработке ботов для Telegram на языке Python при помощи фреймворка aiogram 3.x
 site_author: MasterGroosha, Translated by VAI
-site_url: https://mastergroosha.github.io/aiogram-3-guide
+site_url: https://vai-rice.space/aiogram-3-guide/
 docs_dir: book_src
 site_dir: docs
 
 # ==============================================================================
 # REPOSITORY SETTINGS
 # ==============================================================================
-repo_name: MasterGroosha/aiogram-3-guide
-repo_url: https://github.com/MasterGroosha/aiogram-3-guide
-edit_uri: blob/main/book_src/
+repo_name: VAIPROG/aiogram-3-guide
+repo_url: https://github.com/VAIPROG/aiogram-3-guide
+edit_uri: blob/master/book_src/
 
 # ==============================================================================
 # COPYRIGHT

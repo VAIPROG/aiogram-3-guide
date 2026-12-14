@@ -1,13 +1,15 @@
 # Написання Telegram-ботів з aiogram 3.x
 
-[Попередній перегляд і стан перекладу](VAIPROG.README.uk.md)
+> [!NOTE]
+> Це форк [підручника MasterGroosha](https://github.com/MasterGroosha/aiogram-3-guide) від VAIPROG. [Про форк і стан перекладу](VAIPROG.README.uk.md)
 
 **Мови README:** [RU](README.md) · [EN](README.en.md) · [UK](README.uk.md) · [ZH](README.zh.md)
 
 Це книга з розробки Telegram-ботів на Python з використанням **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** (поточна базова версія прикладів: **3.27.0+**).
 
-Книгу можна читати тут: https://mastergroosha.github.io/aiogram-3-guide/  
-Вихідні тексти для всіх глав розміщені [у папці code](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code).
+
+**[Читати українською](https://vai-rice.space/aiogram-3-guide/uk/)**
+Вихідні тексти для всіх глав розміщені [у папці code](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code).
 
 Попередні версії:
 * aiogram 2.x (2019-2021): https://mastergroosha.github.io/aiogram-2-guide/
