@@ -1,0 +1,40 @@
+name: Translation correction
+description: Report a missing passage, mistranslation or inconsistent term.
+title: '[translation] '
+labels:
+- translation
+body:
+- type: markdown
+  attributes:
+    value: Write in English, Russian, Ukrainian or Simplified Chinese. Remove tokens, phone numbers, login codes
+      and private conversations from all examples and screenshots.
+- type: dropdown
+  id: language
+  attributes:
+    label: Language
+    options:
+    - English
+    - Українська
+    - 简体中文
+    - Русский
+    - Multiple languages
+  validations:
+    required: true
+- type: input
+  id: page
+  attributes:
+    label: Page URL or file path and section
+  validations:
+    required: true
+- type: textarea
+  id: current
+  attributes:
+    label: Current passage and link to the Russian original
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Suggested wording and why it fits
+  validations:
+    required: true
