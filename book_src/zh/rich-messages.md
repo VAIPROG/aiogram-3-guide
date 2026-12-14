@@ -396,8 +396,8 @@ async def on_release_button(
     await callback.answer(answers[callback.data], show_alert=True)
 ```
 
-![Rich Message](../images/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
-![Rich Message](../images/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
+![富消息中的按钮](../images/zh/rich-messages/rich_buttons_dark.png#only-dark){ loading=lazy }
+![富消息中的按钮](../images/zh/rich-messages/rich_buttons_light.png#only-light){ loading=lazy }
 
 ## 编辑 Rich Messages {: id="editing" }
 
@@ -474,8 +474,8 @@ async def on_complete_checklist(
 2. 编辑 — 通过与普通消息相同的 `edit_text()`。由于我们没有传递 `reply_markup`，编辑后按钮会消失 — 所有事项已完成，已无可按。
 3. 我们不是传递参数 `text`，而是传入包含新内容的 `rich_message` —— 普通的 `InputRichMessage`，与发送时完全相同。
 
-![富消息](../images/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
-![富消息](../images/rich-messages/sendrichedit_light.png#only-light){ width="500" }
+![富消息](../images/zh/rich-messages/sendrichedit_dark.png#only-dark){ width="500" }
+![富消息](../images/zh/rich-messages/sendrichedit_light.png#only-light){ width="500" }
 
 ### 用内容块更新清单 {: id="editing-blocks" }
 
