@@ -5,7 +5,7 @@ draft: false
 slug: topics-and-llm
 ---
 
-Bot API 9.3 和 9.4 为机器人私聊引入了话题。本项目用 aiogram 3.25.0 为每个话题维护独立的本地语言模型对话，并在 Telegram 中逐步显示回答。
+[Bot API 9.3](https://core.telegram.org/bots/api-changelog#december-31-2025) 和 [9.4](https://core.telegram.org/bots/api-changelog#february-9-2026) 为机器人私聊引入了话题。本项目用 aiogram 3.25.0 为每个话题维护独立的本地语言模型对话，并在 Telegram 中逐步显示回答。
 
 <!-- more -->
 
@@ -13,26 +13,216 @@ Bot API 9.3 和 9.4 为机器人私聊引入了话题。本项目用 aiogram 3.2
 
 ## 功能与限制 {: id="limits" }
 
-示例在本地运行 Qwen2.5-7B-Instruct，约占 7–8 GB 内存。历史记录保存在内存中，重启后会丢失，也可以改用 Redis 或 PostgreSQL。Telegram 可以自动为新对话创建话题。本例由机器人按需建话题，将常规聊天留给命令和设置。用户需要点一下才能进入新话题。
+我们在本地运行 [Qwen2.5-7B-Instruct](https://huggingface.co/lmstudio-community/Qwen2.5-7B-Instruct-GGUF)。模型约占 7–8 GB 内存，家用电脑或价格较低的 VPS 就能用于这次实验。作者使用的服务器配置如下。
+
+```plain
+OS: Debian GNU/Linux 12 (bookworm) x86_64
+Kernel: 6.1.0-17-amd64
+CPU: Intel Xeon E3-1231 v3 (8) @ 3.800GHz
+GPU: 02:00.0 Matrox Electronics Systems Ltd. MGA G200e [Pilot] ServerEngines
+Memory: 9976MiB / 31825MiB
+```
+
+为了集中精力处理 Telegram 消息，我们把聊天记录保存在内存中。机器人重启后，记录就会消失。如果希望重启后还能继续之前的对话，可以改用 PostgreSQL 或 Redis。
+
+从 Bot API 9.4 起，机器人私聊支持两种话题管理方式。
+
+1. 用户在话题之外发送消息时，Telegram 会自动新建话题并把消息移进去。
+2. 由机器人管理话题。用户无法自行创建或删除话题。
 
 ![功能与限制](../images/project_threads_llm/schema1.png)
 
+第一种方式类似 ChatGPT，每段对话都有自己的话题。但修改设置的命令也会落在某个话题里。可以考虑把设置移到网页应用中。
+
+这里采用第二种方式。机器人收到命令后创建一个与模型聊天的话题，General（ID 为 `0`）则留给设置和系统通知。这样做会多一步操作。机器人建好话题后，用户还得点一下才能进入。
+
+从 `initial_version` 目录开始。里面已经配置好了路由、设置和日志。将 `settings.example.toml` 复制为 `settings.toml`，填入机器人的令牌。请勿公开这个文件。
+
 ## 启用话题 {: id="enable" }
 
-打开 @BotFather 小程序，选择机器人，进入 **Bot Settings → Threads Settings**。打开两个开关，第一个启用话题，第二个让机器人负责管理话题。
+打开 **@BotFather 小程序**，选中机器人，进入 **Bot Settings → Threads Settings**。第一个开关用于启用话题。第二个开关关闭时，Telegram 自动创建话题，打开时则由机器人管理。本例需要打开两个开关。
 
 ![启用话题](../images/project_threads_llm/botfather_enable_threads.png)
 
+!!! warning "Threaded Mode 下的购买手续费"
+    本文写作时，BotFather 提示在该模式下购买商品需额外支付 15% 的手续费。如果机器人没有涉及 Telegram Stars 的购买交易，就不会产生这笔费用。接入支付前，请通过开关下方的链接核对最新条款。
+
 ## 调用模型 {: id="llm" }
 
-从 `initial_version` 开始，把 GGUF 文件挂载到 llama.cpp 服务，并在 `settings.toml` 中填写以下地址。`llm` 是 Compose 服务名。通过分发器共享一个 `httpx.AsyncClient`，关闭机器人时释放客户端。先用 `/start` 测试一次普通请求，再启用流式输出。
+从 [Hugging Face](https://huggingface.co/lmstudio-community/Qwen2.5-7B-Instruct-GGUF/tree/main) 下载 Q4_K_M 版本的 GGUF 文件，保存为 `models/qwen2.5-7b-instruct-q4_k_m.gguf`。添加 llama.cpp 服务，并将它设为 `bot` 的依赖项。本例关闭了自动重启。若需长期运行，可考虑使用 `unless-stopped`。
+
+```yaml title="docker-compose.yml"
+name: "llm-in-telegram"
+
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      --model /models/qwen2.5-7b-instruct-q4_k_m.gguf --ctx-size 4096 --threads 4 --n-gpu-layers 0 --port 8080 --host 0.0.0.0
+    volumes:
+      - ./models:/models
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: "no"
+
+  bot:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - ./settings.toml:/app/settings.toml:ro
+    depends_on:
+      - llm
+    restart: "no"
+```
+
+创建访问模型的客户端。第一次请求先等完整回答返回，再读取第一个候选答案的文本。
+
+```python title="src/bot/llm.py"
+import httpx
+
+
+class LLMClient:
+    def __init__(
+            self,
+            http_client: httpx.AsyncClient,
+            llm_url: str,
+    ):
+        self.http_client = http_client
+        self.llm_url = llm_url
+
+    async def generate_response(
+            self,
+            model: str,
+            messages: list[dict],
+            temperature: float = 0.7,
+    ) -> str:
+        payload = {
+            "model": model,
+            "stream": False,
+            "messages": messages,
+            "temperature": temperature,
+        }
+
+        response = await self.http_client.post(self.llm_url, json=payload, timeout=60)
+        response.raise_for_status()
+        data = response.json()
+        return data["choices"][0]["message"]["content"]
+```
+
+在配置文件中添加 `LLMConfig` 类和 `llm` 字段。保留 `Settings` 类的其余部分，包括读取 TOML 文件的代码。
+
+```python title="src/bot/config_reader.py"
+
+class LLMConfig(BaseModel):
+    url: str
+
+class Settings(BaseSettings):
+    bot: BotConfig
+    logs: LogConfig
+    llm: LLMConfig
+```
+
+机器人运行期间共用一个 HTTP 客户端。调度器会根据参数名将两个客户端传给处理器，并在机器人退出时关闭 HTTP 客户端。
+
+```python title="src/bot/__main__.py"
+import asyncio
+
+import httpx
+import structlog
+from aiogram import Bot, Dispatcher
+from aiogram.fsm.storage.memory import MemoryStorage
+from structlog.typing import FilteringBoundLogger
+
+from .config_reader import Settings
+from .handlers import get_routers
+from .logs import get_structlog_config
+from .llm import LLMClient
+
+
+logger: FilteringBoundLogger = structlog.get_logger()
+
+
+async def shutdown(dispatcher: Dispatcher) -> None:
+    await dispatcher["http_client"].aclose()
+
+
+async def main():
+    settings = Settings()
+    structlog.configure(**get_structlog_config(settings.logs))
+
+    bot = Bot(token=settings.bot.token.get_secret_value())
+    dp = Dispatcher(storage=MemoryStorage())
+    dp.include_routers(*get_routers())
+    dp.shutdown.register(shutdown)
+
+    http_client = httpx.AsyncClient(timeout=None)
+    llm_client = LLMClient(http_client, settings.llm.url)
+    dp.workflow_data.update(
+        http_client=http_client,
+        llm_client=llm_client,
+    )
+
+    await logger.ainfo("Starting bot...")
+    await dp.start_polling(bot)
+
+
+asyncio.run(main())
+```
+
+将以下配置追加到 `settings.toml`。在 Compose 网络中，可以通过服务名 `llm` 访问模型服务。
 
 ```toml
 [llm]
 url = "http://llm:8080/v1/chat/completions"
 ```
 
-![调用模型](../images/project_threads_llm/llm_response_simple.png)
+用下面的代码替换原来的 `/start` 处理器。先问一个固定的问题，就能在添加聊天记录之前验证从接收命令到发回答案的整个过程。
+
+```python title="src/bot/handlers/start.py"
+from aiogram import Router
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+
+from ..llm import LLMClient
+
+router = Router()
+
+
+@router.message(CommandStart())
+async def cmd_start(
+        message: Message,
+        llm_client: LLMClient,
+):
+    messages = [
+        {
+            "role": "system",
+            "content": "你是一名助手，帮助用户完成各种任务。"
+        },
+        {
+            "role": "user",
+            "content": "你是谁？"
+        }
+    ]
+    response_text: str = await llm_client.generate_response(
+        model="local",
+        messages=messages,
+        temperature=0.7,
+    )
+    await message.answer(response_text)
+```
+
+下一轮对话需要发送哪些内容？
+
+* **聊天记录。** 这个接口不保存对话状态。我们发送了两条消息，模型返回了第三条。要继续提问，就把这三条消息和新问题一起发过去。每次请求前都可以编辑历史消息。
+* **角色。** `user` 代表提问的用户，`assistant` 代表回答的模型，`system` 用于说明任务和背景。例如，在系统提示词中放入 `{{%DATE%}}`，每次请求前都将它替换成当天的日期。
+* **温度。** 较低的温度能让回答更可预测。规则严格的任务适合较低的温度，角色扮演则可以调高。设为零可以减少变化，但不能保证在所有系统上都得到完全相同的结果。这里先用 `0.7`，再根据模型开发者的建议调整。
+
+想了解语言模型的工作原理，可以观看[这段入门视频](https://youtu.be/LPZh9BOjkQs)。
+
+运行 `docker compose up --build`。等机器人开始轮询、llama.cpp 加载完模型后，发送 `/start`。实际收到的回答可能与截图不同。
+
+![模型回复 /start](../images/project_threads_llm/llm_response_simple.png)
 
 ## 流式输出文本 {: id="streaming" }
 
@@ -78,13 +268,14 @@ class LLMClient:
             payload: dict,
     ) -> AsyncIterator[str]:
         async with self.http_client.stream("POST", self.llm_url, json=payload) as response:
+            response.raise_for_status()
             async for line in response.aiter_lines():
                 if not line or not line.startswith("data:"):
                     continue
                 if line.endswith("[DONE]"):
                     break
 
-                data = line.removeprefix("data: ").strip()
+                data = line.removeprefix("data:").strip()
                 try:
                     chunk = json.loads(data)
                     delta = chunk["choices"][0]["delta"].get("content")
@@ -101,6 +292,72 @@ class LLMClient:
         response.raise_for_status()
         data = response.json()
         return data["choices"][0]["message"]["content"]
+```
+
+用上面的类替换第一版 `src/bot/llm.py`。服务器分段返回文本，有时一段只有一个词的一部分。每收到一段就更新草稿很容易触发 Telegram 的频率限制。在两次更新之间继续累积文本即可。
+
+```python title="src/bot/text_utils.py"
+def trim_text_smart(
+        text: str,
+        max_len: int = 4000,
+        trim_marker: str = "…",
+) -> str:
+    if len(text) <= max_len:
+        return text
+
+    cut_len = max_len - len(trim_marker)
+    candidate = text[:cut_len]
+
+    newline_pos = candidate.rfind("\n")
+    if newline_pos != -1:
+        return candidate[:newline_pos] + trim_marker
+
+    space_pos = candidate.rfind(" ")
+    if space_pos != -1:
+        return candidate[:space_pos] + trim_marker
+
+    return candidate + trim_marker
+```
+
+为省略号留出空间，尽量在换行符或空格处截断。如果找不到分隔符，就按字符数截断。本例将上限设为 4,000 个字符。在之前的 `/start` 处理器中保留 `messages` 列表，将后面的代码替换为 `await stream_reply(message, llm_client, messages)`。以下导入和函数放在模块顶层。
+
+```python title="src/bot/handlers/start.py"
+import asyncio
+from random import randint
+
+from aiogram.exceptions import TelegramRetryAfter
+
+from ..text_utils import trim_text_smart
+
+
+async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict]):
+    draft_id = randint(1, 100_000_000)
+    loop = asyncio.get_running_loop()
+    next_update = 0.0
+    interval = 0.7
+    text = ""
+    stream = await llm_client.generate_response(messages=messages, stream=True)
+    async for delta in stream:
+        text += delta
+        if len(text) > 4000:
+            text = trim_text_smart(text)
+            break
+        if loop.time() < next_update or not text.strip():
+            continue
+        try:
+            await message.bot.send_message_draft(
+                chat_id=message.chat.id,
+                message_thread_id=message.message_thread_id,
+                draft_id=draft_id,
+                text=text,
+            )
+        except TelegramRetryAfter as exc:
+            interval += 0.1
+            await asyncio.sleep(exc.retry_after)
+        next_update = loop.time() + interval
+
+    if text.strip():
+        await message.answer(text)
 ```
 
 ![type:video](../images/project_threads_llm/streaming_demo.mp4)

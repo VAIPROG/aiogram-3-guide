@@ -5,7 +5,7 @@ draft: false
 slug: topics-and-llm
 ---
 
-З Bot API 9.3 і 9.4 у приватних чатах із ботами з’явилися теми. За допомогою aiogram 3.25.0 збережемо в кожній темі окрему розмову з локальною мовною моделлю й виводитимемо відповідь поступово.
+З [Bot API 9.3](https://core.telegram.org/bots/api-changelog#december-31-2025) і [9.4](https://core.telegram.org/bots/api-changelog#february-9-2026) у приватних чатах із ботами з’явилися теми. За допомогою aiogram 3.25.0 збережемо в кожній темі окрему розмову з локальною мовною моделлю й виводитимемо відповідь поступово.
 
 <!-- more -->
 
@@ -13,26 +13,216 @@ slug: topics-and-llm
 
 ## Можливості й обмеження {: id="limits" }
 
-Для локального запуску Qwen2.5-7B-Instruct у прикладі знадобилося 7–8 ГБ оперативної пам’яті. Історія зникає після перезапуску. Її можна перенести в Redis чи PostgreSQL. Telegram може сам створювати теми для нових розмов. У нас теми створює бот за командою, тож загальна тема залишається для налаштувань і команд. Нову тему треба відкрити вручну.
+Запустимо [Qwen2.5-7B-Instruct](https://huggingface.co/lmstudio-community/Qwen2.5-7B-Instruct-GGUF) локально. Моделі потрібно близько 7–8 ГБ оперативної пам’яті. Для експерименту підійде домашній комп’ютер або недорогий VPS. Ось характеристики сервера автора.
+
+```plain
+OS: Debian GNU/Linux 12 (bookworm) x86_64
+Kernel: 6.1.0-17-amd64
+CPU: Intel Xeon E3-1231 v3 (8) @ 3.800GHz
+GPU: 02:00.0 Matrox Electronics Systems Ltd. MGA G200e [Pilot] ServerEngines
+Memory: 9976MiB / 31825MiB
+```
+
+Історію розмов зберігатимемо в оперативній пам’яті, щоб зосередитися на роботі з Telegram. Після перезапуску бота повідомлення зникнуть. Якщо історію потрібно зберегти, скористайтеся PostgreSQL або Redis.
+
+Починаючи з Bot API 9.4, у приватному чаті з ботом є два способи керувати темами.
+
+1. Для кожного повідомлення поза темою Telegram автоматично створює тему й переносить туди повідомлення.
+2. Темами керує бот. Користувач не може самостійно створювати або видаляти їх.
 
 ![Можливості й обмеження](../images/project_threads_llm/schema1.png)
 
+Перший варіант нагадує ChatGPT. Кожна розмова має власну тему, але команди для зміни налаштувань теж потрапляють у теми. Налаштування можна винести у вебзастосунок.
+
+Виберемо другий варіант. За командою бот створить окрему тему для розмови з моделлю, а в General (ідентифікатор `0`) залишаться налаштування й службові повідомлення. Є одна незручність. Щоб перейти в нову тему, користувачеві доведеться натиснути на неї.
+
+Почніть із каталогу `initial_version`. Там уже є роутер, налаштування та журналювання. Скопіюйте `settings.example.toml` у `settings.toml` і вкажіть токен бота. Не публікуйте цей файл.
+
 ## Як увімкнути теми {: id="enable" }
 
-У мінізастосунку @BotFather виберіть бота й відкрийте **Bot Settings → Threads Settings**. Увімкніть обидва перемикачі. Перший вмикає теми, другий передає керування ними боту.
+Відкрийте **мінізастосунок @BotFather**, виберіть бота й перейдіть до **Bot Settings → Threads Settings**. Перший перемикач вмикає теми. Якщо другий вимкнено, теми створює Telegram, а якщо ввімкнено, ними керує бот. Для нашого прикладу ввімкніть обидва.
 
 ![Як увімкнути теми](../images/project_threads_llm/botfather_enable_threads.png)
 
+!!! warning "Покупки в режимі Threaded Mode"
+    На час написання статті BotFather попереджав про додаткову комісію 15% за покупки в цьому режимі. Якщо в боті немає покупок за Telegram Stars, додаткової плати немає. Перед підключенням платежів звірте умови за посиланням під перемикачами.
+
 ## Запит до моделі {: id="llm" }
 
-Почніть з `initial_version`. Підключіть файл GGUF до сервісу llama.cpp і вкажіть адресу в `settings.toml`. У Compose назва сервісу — `llm`. Передайте через диспетчер один `httpx.AsyncClient` і закрийте його під час зупинки. Перш ніж вмикати потік, перевірте один запит через `/start`.
+Завантажте GGUF-файл Q4_K_M з [Hugging Face](https://huggingface.co/lmstudio-community/Qwen2.5-7B-Instruct-GGUF/tree/main) і збережіть його як `models/qwen2.5-7b-instruct-q4_k_m.gguf`. Додайте сервіс llama.cpp і вкажіть, що `bot` залежить від нього. У прикладі автоматичний перезапуск вимкнено. Для постійної роботи можна вибрати `unless-stopped`.
+
+```yaml title="docker-compose.yml"
+name: "llm-in-telegram"
+
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      --model /models/qwen2.5-7b-instruct-q4_k_m.gguf --ctx-size 4096 --threads 4 --n-gpu-layers 0 --port 8080 --host 0.0.0.0
+    volumes:
+      - ./models:/models
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: "no"
+
+  bot:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - ./settings.toml:/app/settings.toml:ro
+    depends_on:
+      - llm
+    restart: "no"
+```
+
+Створіть клієнт для запитів до моделі. Спершу дочекаємося повної відповіді й візьмемо текст першого варіанта.
+
+```python title="src/bot/llm.py"
+import httpx
+
+
+class LLMClient:
+    def __init__(
+            self,
+            http_client: httpx.AsyncClient,
+            llm_url: str,
+    ):
+        self.http_client = http_client
+        self.llm_url = llm_url
+
+    async def generate_response(
+            self,
+            model: str,
+            messages: list[dict],
+            temperature: float = 0.7,
+    ) -> str:
+        payload = {
+            "model": model,
+            "stream": False,
+            "messages": messages,
+            "temperature": temperature,
+        }
+
+        response = await self.http_client.post(self.llm_url, json=payload, timeout=60)
+        response.raise_for_status()
+        data = response.json()
+        return data["choices"][0]["message"]["content"]
+```
+
+Додайте клас `LLMConfig` і поле `llm`. Решту класу `Settings`, зокрема завантаження налаштувань із TOML, залиште без змін.
+
+```python title="src/bot/config_reader.py"
+
+class LLMConfig(BaseModel):
+    url: str
+
+class Settings(BaseSettings):
+    bot: BotConfig
+    logs: LogConfig
+    llm: LLMConfig
+```
+
+Створимо один HTTP-клієнт на весь час роботи бота. Диспетчер передасть обидва клієнти обробникам за іменами параметрів і закриє HTTP-клієнт під час завершення роботи.
+
+```python title="src/bot/__main__.py"
+import asyncio
+
+import httpx
+import structlog
+from aiogram import Bot, Dispatcher
+from aiogram.fsm.storage.memory import MemoryStorage
+from structlog.typing import FilteringBoundLogger
+
+from .config_reader import Settings
+from .handlers import get_routers
+from .logs import get_structlog_config
+from .llm import LLMClient
+
+
+logger: FilteringBoundLogger = structlog.get_logger()
+
+
+async def shutdown(dispatcher: Dispatcher) -> None:
+    await dispatcher["http_client"].aclose()
+
+
+async def main():
+    settings = Settings()
+    structlog.configure(**get_structlog_config(settings.logs))
+
+    bot = Bot(token=settings.bot.token.get_secret_value())
+    dp = Dispatcher(storage=MemoryStorage())
+    dp.include_routers(*get_routers())
+    dp.shutdown.register(shutdown)
+
+    http_client = httpx.AsyncClient(timeout=None)
+    llm_client = LLMClient(http_client, settings.llm.url)
+    dp.workflow_data.update(
+        http_client=http_client,
+        llm_client=llm_client,
+    )
+
+    await logger.ainfo("Starting bot...")
+    await dp.start_polling(bot)
+
+
+asyncio.run(main())
+```
+
+Додайте цей розділ до `settings.toml`. У мережі Compose сервіс моделі доступний за іменем `llm`.
 
 ```toml
 [llm]
 url = "http://llm:8080/v1/chat/completions"
 ```
 
-![Запит до моделі](../images/project_threads_llm/llm_response_simple.png)
+Замініть заглушку для `/start` обробником із наперед заданим запитанням. Так можна перевірити весь шлях повідомлення ще до того, як ми додамо історію.
+
+```python title="src/bot/handlers/start.py"
+from aiogram import Router
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+
+from ..llm import LLMClient
+
+router = Router()
+
+
+@router.message(CommandStart())
+async def cmd_start(
+        message: Message,
+        llm_client: LLMClient,
+):
+    messages = [
+        {
+            "role": "system",
+            "content": "Ти помічник. Допомагай користувачам розв’язувати різні завдання."
+        },
+        {
+            "role": "user",
+            "content": "Хто ти?"
+        }
+    ]
+    response_text: str = await llm_client.generate_response(
+        model="local",
+        messages=messages,
+        temperature=0.7,
+    )
+    await message.answer(response_text)
+```
+
+Що відбувається під час наступного запиту?
+
+* **Історія.** Цей API не зберігає стану розмови. Ми надіслали два повідомлення й отримали третє. Щоб продовжити розмову, передайте всі три разом із новим запитанням. Перед кожним запитом історію можна редагувати.
+* **Ролі.** `user` ставить запитання, а `assistant` відповідає. Повідомлення `system` задає контекст і завдання. Наприклад, додайте до нього `{{%DATE%}}` і перед кожним запитом підставляйте поточну дату.
+* **Температура.** Нижчі значення роблять відповіді передбачуванішими. Для завдань із чіткими правилами спробуйте нижчу температуру, для рольових ігор вищу. Нуль зменшує розкид, але не гарантує однакових відповідей на всіх системах. Почнімо з `0.7` і звірмося з рекомендаціями розробників моделі.
+
+Більше про мовні моделі можна дізнатися з [відеолекції](https://youtu.be/LPZh9BOjkQs).
+
+Виконайте `docker compose up --build`. Дочекайтеся запуску опитування Telegram і завантаження моделі в llama.cpp. Надішліть `/start`. Відповідь може відрізнятися від тієї, що на знімку.
+
+![Відповідь моделі на /start](../images/project_threads_llm/llm_response_simple.png)
 
 ## Потокове виведення тексту {: id="streaming" }
 
@@ -78,13 +268,14 @@ class LLMClient:
             payload: dict,
     ) -> AsyncIterator[str]:
         async with self.http_client.stream("POST", self.llm_url, json=payload) as response:
+            response.raise_for_status()
             async for line in response.aiter_lines():
                 if not line or not line.startswith("data:"):
                     continue
                 if line.endswith("[DONE]"):
                     break
 
-                data = line.removeprefix("data: ").strip()
+                data = line.removeprefix("data:").strip()
                 try:
                     chunk = json.loads(data)
                     delta = chunk["choices"][0]["delta"].get("content")
@@ -101,6 +292,72 @@ class LLMClient:
         response.raise_for_status()
         data = response.json()
         return data["choices"][0]["message"]["content"]
+```
+
+Замініть першу версію `src/bot/llm.py` класом вище. Сервер надсилає фрагменти, іноді навіть частини слова. Якщо оновлювати чернетку після кожного фрагмента, можна перевищити ліміт Telegram. Між оновленнями продовжуйте накопичувати текст.
+
+```python title="src/bot/text_utils.py"
+def trim_text_smart(
+        text: str,
+        max_len: int = 4000,
+        trim_marker: str = "…",
+) -> str:
+    if len(text) <= max_len:
+        return text
+
+    cut_len = max_len - len(trim_marker)
+    candidate = text[:cut_len]
+
+    newline_pos = candidate.rfind("\n")
+    if newline_pos != -1:
+        return candidate[:newline_pos] + trim_marker
+
+    space_pos = candidate.rfind(" ")
+    if space_pos != -1:
+        return candidate[:space_pos] + trim_marker
+
+    return candidate + trim_marker
+```
+
+Залиште місце для трьох крапок. За можливості обріжте текст на межі рядка або слова. У прикладі зупиняємося на 4 000 символах. У попередньому обробнику `/start` збережіть список `messages`, а код після нього замініть на `await stream_reply(message, llm_client, messages)`. Імпорти й функцію нижче додайте на рівні модуля.
+
+```python title="src/bot/handlers/start.py"
+import asyncio
+from random import randint
+
+from aiogram.exceptions import TelegramRetryAfter
+
+from ..text_utils import trim_text_smart
+
+
+async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict]):
+    draft_id = randint(1, 100_000_000)
+    loop = asyncio.get_running_loop()
+    next_update = 0.0
+    interval = 0.7
+    text = ""
+    stream = await llm_client.generate_response(messages=messages, stream=True)
+    async for delta in stream:
+        text += delta
+        if len(text) > 4000:
+            text = trim_text_smart(text)
+            break
+        if loop.time() < next_update or not text.strip():
+            continue
+        try:
+            await message.bot.send_message_draft(
+                chat_id=message.chat.id,
+                message_thread_id=message.message_thread_id,
+                draft_id=draft_id,
+                text=text,
+            )
+        except TelegramRetryAfter as exc:
+            interval += 0.1
+            await asyncio.sleep(exc.retry_after)
+        next_update = loop.time() + interval
+
+    if text.strip():
+        await message.answer(text)
 ```
 
 ![type:video](../images/project_threads_llm/streaming_demo.mp4)
