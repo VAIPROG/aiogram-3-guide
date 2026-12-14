@@ -112,13 +112,14 @@ async def cmd_custom1(message: Message):
     await message.answer("I see the command!")
 
 
-# You can specify multiple prefixes....vv...
+# Both /custom2 and !custom2 match this filter.
 @router.message(Command("custom2", prefix="/!"))
 async def cmd_custom2(message: Message):
     await message.answer("I see this one too!")
 ```
 
-![Custom Prefixes](../images/en/messages/command_custom_prefix.png)
+![Replies to %custom1 and !custom2](../images/en/messages/custom_prefixes_dark.png#only-dark){ loading=lazy }
+![Replies to %custom1 and !custom2](../images/en/messages/custom_prefixes_light.png#only-light){ loading=lazy }
 
 The issue with custom prefixes in groups is that non-admin bots with Privacy Mode enabled 
 (by default) may not see such commands due to [server logic](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get). 

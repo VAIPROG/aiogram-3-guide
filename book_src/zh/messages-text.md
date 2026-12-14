@@ -102,16 +102,17 @@ async def cmd_set_timer(
 ```python
 @router.message(Command("custom1", prefix="%"))
 async def cmd_custom1(message: Message):
-    await message.answer("I see the command!")
+    await message.answer("看到命令了！")
 
 
-# 您可以指定多个前缀....vv...
+# 同一条命令可以使用 / 或 ! 作为前缀。
 @router.message(Command("custom2", prefix="/!"))
 async def cmd_custom2(message: Message):
-    await message.answer("And I see this one too!")
+    await message.answer("也看到这个了！")
 ```
 
-![自定义前缀](../images/ru/messages/command_custom_prefix.png)
+![机器人回复 %custom1 和 !custom2](../images/zh/messages/custom_prefixes_dark.png#only-dark){ loading=lazy }
+![机器人回复 %custom1 和 !custom2](../images/zh/messages/custom_prefixes_light.png#only-light){ loading=lazy }
 
 在组中使用自定义前缀的问题只在于，启用了隐私模式的非管理员机器人（默认情况下）
 可能由于 [特性](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get)

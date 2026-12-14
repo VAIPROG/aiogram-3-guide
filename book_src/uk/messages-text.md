@@ -103,16 +103,17 @@ async def cmd_set_timer(
 ```python
 @router.message(Command("custom1", prefix="%"))
 async def cmd_custom1(message: Message):
-    await message.answer("Бачу команду!")
+    await message.answer("Я бачу команду!")
 
 
-# Можна вказати кілька префіксів....vv...
+# Команда custom2 приймає обидва префікси, / та !.
 @router.message(Command("custom2", prefix="/!"))
 async def cmd_custom2(message: Message):
-    await message.answer("І цю також бачу!")
+    await message.answer("Я бачу і цю команду!")
 ```
 
-![Кастомні префікси](../images/ru/messages/command_custom_prefix.png)
+![Відповіді на %custom1 та !custom2](../images/uk/messages/custom_prefixes_dark.png#only-dark){ loading=lazy }
+![Відповіді на %custom1 та !custom2](../images/uk/messages/custom_prefixes_light.png#only-light){ loading=lazy }
 
 Проблема кастомних префіксів у групах тільки в тому, що боти-неадміни з увімкненим Privacy Mode (за замовчуванням) можуть 
 не побачити такі команди через [особливості](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get) 

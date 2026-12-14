@@ -14,9 +14,11 @@ Each translation includes all 15 core pages, the blog index and the article. No 
 
 | Language | Media files | Language-specific folder | Shared files to review |
 |---|---:|---:|---:|
-| [English](book_src/en/) | 94 | 34 | 60 |
-| [Українська](book_src/uk/) | 93 | 6 | 87 |
-| [简体中文](book_src/zh/) | 93 | 6 | 87 |
+| [English](book_src/en/) | 95 | 35 | 60 |
+| [Українська](book_src/uk/) | 94 | 8 | 86 |
+| [简体中文](book_src/zh/) | 94 | 8 | 86 |
+
+Six more captures show [custom command prefixes](https://vai-rice.space/aiogram-3-guide/en/messages-text/#prefixes) in both themes across the three translations.
 
 The table counts distinct local images and videos referenced by the built pages. Files outside the language folder need review. Some can stay shared. The Rich Messages buttons and checklist already have 12 new Telegram Desktop captures from the test server, covering two examples in both themes across three languages.
 
