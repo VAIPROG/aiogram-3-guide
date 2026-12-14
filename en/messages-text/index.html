@@ -1736,12 +1736,13 @@ so evaluate the usefulness of this approach yourself.</p>
 </span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"I see the command!"</span><span class="p">)</span>
 </span><span id="__code-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 </span><span id="__code-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># You can specify multiple prefixes....vv...</span>
+</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Both /custom2 and !custom2 match this filter.</span>
 </span><span id="__code-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"custom2"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"/!"</span><span class="p">))</span>
 </span><span id="__code-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_custom2</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
 </span><span id="__code-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"I see this one too!"</span><span class="p">)</span>
 </span></code></pre></div>
-<p><img alt="Custom Prefixes" src="../../images/en/messages/command_custom_prefix.png"></p>
+<p><img alt="Replies to %custom1 and !custom2" loading="lazy" src="../../images/en/messages/custom_prefixes_dark.png#only-dark">
+<img alt="Replies to %custom1 and !custom2" loading="lazy" src="../../images/en/messages/custom_prefixes_light.png#only-light"></p>
 <p>The issue with custom prefixes in groups is that non-admin bots with Privacy Mode enabled 
 (by default) may not see such commands due to <a href="https://core.telegram.org/bots/faq#what-messages-will-my-bot-get">server logic</a>. 
 The most common use case is group moderation bots that are already administrators.</p>

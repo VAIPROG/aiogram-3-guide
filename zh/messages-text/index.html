@@ -1732,15 +1732,16 @@ aiogram 包含一个 <code>Command()</code> 过滤器，可以简化开发人员
 并且需要完全手动输入，所以自己评估这种方法的好处。</p>
 <div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"custom1"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"%"</span><span class="p">))</span>
 </span><span id="__code-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_custom1</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
-</span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"I see the command!"</span><span class="p">)</span>
+</span><span id="__code-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"看到命令了！"</span><span class="p">)</span>
 </span><span id="__code-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 </span><span id="__code-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># 您可以指定多个前缀....vv...</span>
+</span><span id="__code-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># 同一条命令可以使用 / 或 ! 作为前缀。</span>
 </span><span id="__code-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"custom2"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"/!"</span><span class="p">))</span>
 </span><span id="__code-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cmd_custom2</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
-</span><span id="__code-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"And I see this one too!"</span><span class="p">)</span>
+</span><span id="__code-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"也看到这个了！"</span><span class="p">)</span>
 </span></code></pre></div>
-<p><img alt="自定义前缀" src="../../images/ru/messages/command_custom_prefix.png"></p>
+<p><img alt="机器人回复 %custom1 和 !custom2" loading="lazy" src="../../images/zh/messages/custom_prefixes_dark.png#only-dark">
+<img alt="机器人回复 %custom1 和 !custom2" loading="lazy" src="../../images/zh/messages/custom_prefixes_light.png#only-light"></p>
 <p>在组中使用自定义前缀的问题只在于，启用了隐私模式的非管理员机器人（默认情况下）
 可能由于 <a href="https://core.telegram.org/bots/faq#what-messages-will-my-bot-get">特性</a>
 看不到这样的命令。最常见的用例是已经是管理员的群组审核机器人。</p>
