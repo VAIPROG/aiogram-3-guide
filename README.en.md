@@ -1,5 +1,7 @@
 # Writing Telegram Bots with aiogram 3.x
 
+[Preview and translation status](VAIPROG.README.en.md)
+
 **README languages:** [RU](README.md) · [EN](README.en.md) · [UK](README.uk.md) · [ZH](README.zh.md)
 
 This is a book on developing Telegram bots in Python using the **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** framework (current example baseline: **3.27.0+**).

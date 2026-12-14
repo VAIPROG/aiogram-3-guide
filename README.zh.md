@@ -1,5 +1,7 @@
 # 使用 aiogram 3.x 编写 Telegram 机器人
 
+[在线预览与翻译进度](VAIPROG.README.zh.md)
+
 **README 语言：** [RU](README.md) · [EN](README.en.md) · [UK](README.uk.md) · [ZH](README.zh.md)
 
 这是一本使用 **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** 与 Python 开发 Telegram 机器人的教程（当前示例基线版本：**3.27.0+**）。

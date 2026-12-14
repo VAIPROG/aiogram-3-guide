@@ -1,5 +1,7 @@
 # Пишем Telegram-ботов c aiogram 3.x 
 
+[Превью и ход перевода](VAIPROG.README.ru.md)
+
 **Языки README:** [RU](README.md) · [EN](README.en.md) · [UK](README.uk.md) · [ZH](README.zh.md)
 
 Перед вами книга по разработке Telegram-ботов на языке Python с использованием фреймворка **[aiogram 3.x](https://github.com/aiogram/aiogram/tree/dev-3.x)** (актуальная база примеров: **3.27.0+**).
