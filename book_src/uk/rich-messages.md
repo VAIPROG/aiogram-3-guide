@@ -311,7 +311,9 @@ async def cmd_send_rich_blocks(
 
 ## Кнопки всередині повідомлення {: id="buttons" }
 
-З Bot API 10.3 можна вставити `RichTextButton` в абзац або згрупувати від 1 до 8 кнопок у `InputRichBlockButtons`. В HTML це `<tg-button>` і `<tg-button-row>`. Для кожної кнопки задайте одну дію. Лише callback-кнопки підтримують `style="link"`. Напис може містити звичайний текст, власні емодзі й дати. `DisabledButton()` залишає недоступну дію видимою. Натискання надсилає звичайний `CallbackQuery`.
+З Bot API 10.3 можна вставити `RichTextButton` в абзац або згрупувати від 1 до 8 кнопок у `InputRichBlockButtons`. В HTML це `<tg-button>` і `<tg-button-row>`. Для кожної кнопки задайте одну дію. Лише callback-кнопки підтримують `style="link"`. Напис може містити звичайний текст, власні емодзі й дати. `DisabledButton()` залишає недоступну дію видимою.
+
+Натискання callback-кнопки надсилає звичайний `CallbackQuery`. Неактивна кнопка не реагує на натискання. Поле `disabled` є і у звичайної кнопки `InlineKeyboardButton`.
 
 ```python
 from aiogram import F, Router

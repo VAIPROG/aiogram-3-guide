@@ -294,7 +294,9 @@ async def cmd_send_rich_blocks(
 
 ## Buttons inside a message {: id="buttons" }
 
-Bot API 10.3 lets you place a `RichTextButton` inside a paragraph or group 1–8 buttons in `InputRichBlockButtons`. In HTML these are `<tg-button>` and `<tg-button-row>`. Set exactly one action per button. Only callbacks support `style="link"`. Labels accept plain text, custom emoji and dates. Use `DisabledButton()` to keep an unavailable action visible. A click still sends a normal `CallbackQuery`.
+Bot API 10.3 lets you place a `RichTextButton` inside a paragraph or group 1–8 buttons in `InputRichBlockButtons`. In HTML these are `<tg-button>` and `<tg-button-row>`. Set exactly one action per button. Only callbacks support `style="link"`. Labels accept plain text, custom emoji and dates. Use `DisabledButton()` to keep an unavailable action visible.
+
+A callback button sends a regular `CallbackQuery`. A disabled button does nothing. You can also use the `disabled` field on an ordinary `InlineKeyboardButton`.
 
 ```python
 from aiogram import F, Router

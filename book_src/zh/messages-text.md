@@ -45,6 +45,9 @@ async def start(message: Message):
     await message.answer("你好！")
 ```
 
+??? warning "第一条消息可能是其他命令"
+    在机器人的简介里添加 `/help`，先点击这条命令，再点击“开始”。机器人最先收到的是 `/help`。如果只在处理 `/start` 时创建用户记录，处理 `/help` 时就查不到这条记录。请在需要用户记录的地方检查它是否存在。
+
 ## 命令及其参数 {: id="commands-args" }
 
 Telegram [为用户提供](https://core.telegram.org/bots/features#inputs) 许多输入信息的方式。

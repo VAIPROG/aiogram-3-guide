@@ -45,6 +45,9 @@ async def start(message: Message):
     await message.answer("Hello!")
 ```
 
+??? warning "The first message might be another command"
+    Add `/help` to the bot’s description and tap it before pressing Start. The bot receives `/help` first. If you create a user record only in the `/start` handler, the help handler won’t find it. Check for a record wherever you need one.
+
 ## Commands and Their Arguments {: id="commands-args" }
 
 Telegram [provides](https://core.telegram.org/bots/features#inputs) 

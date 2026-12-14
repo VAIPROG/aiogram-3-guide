@@ -303,7 +303,9 @@ async def cmd_send_rich_blocks(
 
 ## 消息内的按钮 {: id="buttons" }
 
-从 Bot API 10.3 起，可以在段落中插入 `RichTextButton`，或用 `InputRichBlockButtons` 排列一行 1 至 8 个按钮。对应的 HTML 标签是 `<tg-button>` 和 `<tg-button-row>`。每个按钮只能指定一种操作。只有回调按钮能用 `style="link"`。标签只允许纯文本、自定义表情和日期时间。用 `DisabledButton()` 可以保留暂不可用的按钮。点击回调按钮仍会收到普通的 `CallbackQuery`。
+从 Bot API 10.3 起，可以在段落中插入 `RichTextButton`，或用 `InputRichBlockButtons` 排列一行 1 至 8 个按钮。对应的 HTML 标签是 `<tg-button>` 和 `<tg-button-row>`。每个按钮只能指定一种操作。只有回调按钮能用 `style="link"`。标签只允许纯文本、自定义表情和日期时间。用 `DisabledButton()` 可以保留暂不可用的按钮。
+
+点击回调按钮时，机器人会收到普通的 `CallbackQuery`。点击已禁用的按钮不会触发任何操作。普通的 `InlineKeyboardButton` 也支持 `disabled` 字段。
 
 ```python
 from aiogram import F, Router
