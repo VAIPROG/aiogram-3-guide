@@ -152,7 +152,7 @@ async def cmd_donate(
     )
 ```
 
-![введення суми донату](../images/ru/payments/cmd_donate.png)
+![введення суми донату](../images/payments/cmd_donate.png)
 
 Кнопка "Оплатити" разом із сумою генерується телеграмом автоматично, її не потрібно генерувати вручну. 
 Але за бажанням можна створити власну інлайн-клавіатуру і прикріпити її до інвойса. Головна вимога: першою повинна бути 
@@ -187,7 +187,7 @@ async def cmd_donate(
     )
 ```
 
-![інвойс з додатковими кнопками](../images/ru/payments/extra_buttons_invoice.jpg)
+![інвойс з додатковими кнопками](../images/payments/extra_buttons_invoice.jpg)
 
 Крім того, інвойс можна відправити і як кліцабельне посилання в тексті повідомлення:
 
@@ -247,10 +247,12 @@ invoice-link-text =
 і той же унікальний елемент двічі. Або він забанений у боті і не повинен мати можливість нічого купувати. Щось угодно. 
 Якщо варто скасувати покупку, то бот повинен відповісти на PreCheckoutQuery з `ok=False` і зрозумілим текстом помилки. Наприклад: 
 
-```python
+```text
 # Текст помилки в FTL-файлі:
-pre-checkout-failed-reason = Нет больше места для денег 😭
+pre-checkout-failed-reason = Для грошей більше немає місця 😭
+```
 
+```python
 # Обробник на Python:
 @router.pre_checkout_query()
 async def on_pre_checkout_query(
@@ -265,7 +267,7 @@ async def on_pre_checkout_query(
 
 У цьому випадку бот побачить щось таке:
 
-![Помилка на pre checkout](../images/ru/payments/pre_checkout_failed.png)
+![Помилка на pre checkout](../images/payments/pre_checkout_failed.png)
 
 Але частіше за все все буде добре і можна дозволити оплату:
 
@@ -312,7 +314,7 @@ payment-successful =
     Збережіть його, якщо раптом зробити рефанд у майбутньому 😢
 ```
 
-![type:video](../images/ru/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
+![type:video](../images/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
 
 ### Повернення покупок {: id="refunds" }
 
@@ -408,7 +410,7 @@ cmd-paysupport =
 
 Результат:
 
-![успішне повернення коштів](../images/ru/payments/refunds.png)
+![успішне повернення коштів](../images/payments/refunds.png)
 
 !!! info "Спробувати бота в дії"
     Ви можете спробувати оплату за допомогою Telegram Stars у боті [@GrooshaDonateBot](https://t.me/GrooshaDonateBot). 

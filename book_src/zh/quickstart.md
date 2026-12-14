@@ -133,8 +133,8 @@ if __name__ == '__main__':
 $ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run single_file_bot.py
 ```
 
-![机器人工作中](../images/ru/quickstart/l01_1_new_dark.png#only-dark)
-![机器人工作中](../images/ru/quickstart/l01_1_new_light.png#only-light)
+![机器人工作中](../images/quickstart/l01_1_new_dark.png#only-dark)
+![机器人工作中](../images/quickstart/l01_1_new_light.png#only-light)
 
 恭喜：您的第一个机器人已准备好！但是，如前所述，将所有代码保存在一个文件中不是一个好主意。
 因此，让我们为 hello world 鼓掌，然后正确地做事。
@@ -336,7 +336,7 @@ router = Router(name="start")                    # [2]
 async def any_message(
         message: Message,
 ) -> None:
-    await message.answer("Я тебя не понимаю")
+    await message.answer("我听不懂")
 ```
 
 在您面前是一个非常简单的路由器，只有一个处理程序。上面的数字表示：
@@ -367,14 +367,14 @@ router = Router(name="start")
 async def cmd_start(
         message: Message,
 ) -> None:
-    await message.answer("Привет!")
+    await message.answer("你好！")
 
 
 @router.message()                           # [3]
 async def any_message(
         message: Message,
 ) -> None:
-    await message.answer("Я тебя не понимаю")
+    await message.answer("我听不懂")
 ```
 
 注意以下几点：
@@ -400,13 +400,13 @@ router = Router(name="start")
 async def cmd_start(
         message: Message,
 ) -> None:
-    await message.answer("Привет!")
+    await message.answer("你好！")
 
 
 async def any_message(
         message: Message,
 ) -> None:
-    await message.answer("Я тебя не понимаю")
+    await message.answer("我听不懂")
 
 
 # 在这个文件的某个地方下面，可能在某个函数内部:
@@ -507,7 +507,7 @@ $ uv run -m bot
 
 给机器人写点东西来确保它工作正常：
 
-![机器人工作中](../images/ru/quickstart/l01_2_new_dark.png#only-dark)
-![机器人工作中](../images/ru/quickstart/l01_2_new_light.png#only-light)
+![机器人工作中](../images/quickstart/l01_2_new_dark.png#only-dark)
+![机器人工作中](../images/quickstart/l01_2_new_light.png#only-light)
 
 再次祝贺！您已经用 aiogram 编写了第二个机器人，并奠定了在后续章节中考虑框架的其他功能和 Telegram Bot API 的基础。

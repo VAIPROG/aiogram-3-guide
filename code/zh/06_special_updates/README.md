@@ -1,3 +1,3 @@
 # 特殊更新
 
-在此目录中，您可以找到本章节的源代码：https://vai-rice.space/aiogram-3-guide/zh/special-updates/
+[special-updates](../../../book_src/zh/special-updates.md)

@@ -1,3 +1,3 @@
 # Routers. Structure
 
-In this directory, you'll find the source files for the chapter https://vai-rice.space/aiogram-3-guide/en/routers/
+[routers](../../../book_src/en/routers.md)

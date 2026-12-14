@@ -12,7 +12,7 @@ description: 高级级别
 
 您已经熟悉 BotAPI 了？您从阅读文档开始每一天？简单的机器人已经厌倦，而复杂的机器人令人害怕？
 
-我向您介绍一个新课程"[Python Telegram 机器人：高级级别](https://stepik.org/a/153850?utm_source=aiogram3guide&utm_medium=web&utm_campaign=promo_page)"，我是作者之一。目前，该课程处于**早期访问**阶段，已写入约 80% 的材料，但很快将添加新模块。现在您已经可以获得对不仅编写机器人有用的知识，而且对 Python 中的其他项目也有用。
+我向您介绍一个新课程"[Python Telegram 机器人：高级级别](https://stepik.org/a/153850?utm_source=aiogram3guide&utm_medium=web&utm_campaign=promo_page)"，我是作者之一。课程中的知识也适用于其他 Python 项目。
 
 以下是一些示例：
 

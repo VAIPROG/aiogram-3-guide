@@ -138,8 +138,8 @@ if __name__ == '__main__':
 $ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run single_file_bot.py
 ```
 
-![Бот працює](../images/ru/quickstart/l01_1_new_dark.png#only-dark)
-![Бот працює](../images/ru/quickstart/l01_1_new_light.png#only-light)
+![Бот працює](../images/quickstart/l01_1_new_dark.png#only-dark)
+![Бот працює](../images/quickstart/l01_1_new_light.png#only-light)
 
 Вітаю: ваш перший бот готовий! Але, як вже було сказано раніше, тримати весь код в одному файлі – не найкраща ідея. Тому швидко поплескаймо себе по плечу за hello world і будемо робити правильно.
 
@@ -496,7 +496,7 @@ $ uv run -m bot
 
 Напишіть щось боту, щоб переконатися, що він працює коректно:
 
-![Бот працює](../images/ru/quickstart/l01_2_new_dark.png#only-dark)
-![Бот працює](../images/ru/quickstart/l01_2_new_light.png#only-light)
+![Бот працює](../images/quickstart/l01_2_new_dark.png#only-dark)
+![Бот працює](../images/quickstart/l01_2_new_light.png#only-light)
 
 І знову вітаю! Ви написали другого бота на aiogram й заклали фундамент, на основі якого в наступних розділах будемо розглядати інші можливості фреймворку й Telegram Bot API.

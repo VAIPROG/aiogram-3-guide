@@ -97,7 +97,7 @@ Bot API 会返回一个错误。
 
 所以，当某人屏蔽机器人时会发生什么：
 
-![用户屏蔽了机器人](../images/ru/special-updates/my_chat_member-blocked.png)
+![用户屏蔽了机器人](../images/special-updates/my_chat_member-blocked.png)
 
 需要注意的几点：
 
@@ -109,7 +109,7 @@ Bot API 会返回一个错误。
 
 也就是说，机器人在与 Groosha 的私人对话中的状态从"member"转变为"kicked"。现在让我们看看取消屏蔽后 Telegram 发来的内容：
 
-![用户取消屏蔽了机器人](../images/ru/special-updates/my_chat_member-unblocked.png)
+![用户取消屏蔽了机器人](../images/special-updates/my_chat_member-unblocked.png)
 
 这个截图与前一个类似，但如果仔细看，可以看到区别：另一个 `update_id`（增加了1），
 而且前后状态互换。机器人在与 Groosha 的私人对话中从"kicked"转变为"member"。
@@ -173,7 +173,7 @@ async def cmd_users(message: Message):
 
 这是实际效果：
 
-![type:video](../images/ru/special-updates/my_chat_member_video.mp4)
+![type:video](../images/special-updates/my_chat_member_video.mp4)
 
 ### 添加到群组 {: id="bot-added-to-group" }
 
@@ -312,7 +312,7 @@ async def bot_added_as_member(event: ChatMemberUpdated, bot: Bot):
 然后将其转换为超级群组。为了清晰起见，我创建了一个包含 [@my_id_bot](https://t.me/my_id_bot) 的群组，
 然后添加了带有上述代码的测试机器人。注意图片：
 
-![群组转换为超级群组](../images/ru/special-updates/group_supergroup.png)
+![群组转换为超级群组](../images/special-updates/group_supergroup.png)
 
 哦，为什么机器人看起来像刚被添加，尽管似乎没有任何变化。事实上，对机器人来说，
 群组到超级群组的转换看起来像添加到新聊天。幸运的是，在这种情况下，机器人也会收到一条带有
@@ -509,15 +509,15 @@ if __name__ == '__main__':
 
 现在让我们看看最终的结果。尝试以非管理员身份调用 `/ban` 命令：
 
-![用户权限不足](../images/ru/special-updates/ban_insufficient_rights.png)
+![用户权限不足](../images/special-updates/ban_insufficient_rights.png)
 
 进入群组设置并将 Arthur 指定为管理员（机器人将看到更改并在聊天中报告）：
 
-![现在权限足够了](../images/ru/special-updates/ban_ok.png)
+![现在权限足够了](../images/special-updates/ban_ok.png)
 
 撤销测试对象的管理员权限，并要求其再次调用 `/ban` 命令：
 
-![权限再次不足](../images/ru/special-updates/ban_insufficient_again.png)
+![权限再次不足](../images/special-updates/ban_insufficient_again.png)
 
 现在你知道如何处理这些"无形"的更新，万岁！最后，我建议查看
 [另一个演示机器人](https://github.com/MasterGroosha/telegram-report-bot)，

@@ -184,7 +184,9 @@ markdown_extensions:
 nav:
   - 'Введение': index.md
   - 'Знакомство с aiogram': quickstart.md
-  - 'Работа с сообщениями': messages.md
+  - 'Текстовые сообщения': messages-text.md
+  - 'Медиафайлы': messages-media.md
+  - 'Rich Messages': rich-messages.md
   - 'Кнопки': buttons.md
   - 'Роутеры. Структура': routers.md
   - 'Фильтры и мидлвари': filters-and-middlewares.md
@@ -194,6 +196,7 @@ nav:
   - 'Платежи': payments.md
   - 'Гостевой режим': guest-bots.md
   - blog/index.md
+  - '📚 Бумажная книга': book.md
   - '🔒 Продвинутый уровень': advanced-teaser.md
 
 # ==============================================================================
@@ -218,13 +221,6 @@ plugins:
         - ru
         - uk
 
-  # Blog plugin
-  - blog:
-      post_date_format: long
-      post_url_date_format: yyyy/MM
-      post_readtime: false
-      archive: false
-   
   # Internationalization plugin
   - i18n:
       reconfigure_material: true
@@ -272,7 +268,9 @@ plugins:
             - 'Introduction': index.md
             - 'About Translation': about-translation.md
             - 'Getting Started with aiogram': quickstart.md
-            - 'Working with Messages': messages.md
+            - 'Text messages': messages-text.md
+            - 'Media files': messages-media.md
+            - 'Rich Messages': rich-messages.md
             - 'Buttons': buttons.md
             - 'Routers. Structure': routers.md
             - 'Filters and Middlewares': filters-and-middlewares.md
@@ -281,6 +279,8 @@ plugins:
             - 'Inline Mode': inline-mode.md
             - 'Payments': payments.md
             - 'Guest Mode': guest-bots.md
+            - 'Further reading': blog/index.md
+            - '📚 Print edition': book.md
             - '🔒 Advanced Level': advanced-teaser.md
           
           # English extra configuration
@@ -368,7 +368,9 @@ plugins:
             - 'Вступ': index.md
             - 'Про переклад': about-translation.md
             - 'Знайомство з aiogram': quickstart.md
-            - 'Робота з повідомленнями': messages.md
+            - 'Текстові повідомлення': messages-text.md
+            - 'Медіафайли': messages-media.md
+            - 'Rich Messages': rich-messages.md
             - 'Кнопки': buttons.md
             - 'Роутери. Структура': routers.md
             - 'Фільтри та мідлвари': filters-and-middlewares.md
@@ -377,6 +379,8 @@ plugins:
             - 'Інлайн-режим': inline-mode.md
             - 'Платежі': payments.md
             - 'Гостьовий режим': guest-bots.md
+            - 'Додаткові матеріали': blog/index.md
+            - '📚 Друкована книга': book.md
             - '🔒 Просунутий рівень': advanced-teaser.md
           
           # Ukrainian extra configuration
@@ -462,7 +466,9 @@ plugins:
             - '简介': index.md
             - '关于翻译': about-translation.md
             - 'aiogram 入门': quickstart.md
-            - '消息处理': messages.md
+            - '文本消息': messages-text.md
+            - '媒体文件': messages-media.md
+            - 'Rich Messages': rich-messages.md
             - '按钮': buttons.md
             - '路由器与结构': routers.md
             - '过滤器与中间件': filters-and-middlewares.md
@@ -471,6 +477,8 @@ plugins:
             - '内联模式': inline-mode.md
             - '支付': payments.md
             - '访客模式': guest-bots.md
+            - '拓展阅读': blog/index.md
+            - '📚 纸质书': book.md
             - '🔒 进阶内容': advanced-teaser.md
 
           extra:
@@ -519,6 +527,13 @@ plugins:
               accent: deep-purple-700
               gradient: linear-gradient(45deg, #673AB7, #4527A0)
   
+  # Blog plugin
+  - blog:
+      post_date_format: long
+      post_url_date_format: yyyy/MM
+      post_readtime: false
+      archive: false
+   
   # Git revision date plugin
   - git-revision-date-localized:
       enable_creation_date: true
@@ -527,3 +542,6 @@ plugins:
 # ==============================================================================
 # CUSTOM SETTINGS
 # ==============================================================================
+
+hooks:
+  - hooks/localize_blog.py

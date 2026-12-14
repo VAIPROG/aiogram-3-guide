@@ -10,7 +10,7 @@ from aiogram.client.default import DefaultBotProperties                         
 from aiogram.enums import ParseMode                                                                  # Режими форматування тексту (HTML, Markdown)
 from aiogram.filters import Command, CommandObject, CommandStart                                     # Фільтри команд
 from aiogram.types import Message, FSInputFile, URLInputFile, BufferedInputFile, LinkPreviewOptions  # Типи повідомлень та файлів
-from aiogram.utils.formatting import as_list, as_marked_section, Bold, as_key_value, HashTag         # Утиліти форматування тексту
+from aiogram.utils.formatting import Text, as_list, as_marked_section, Bold, as_key_value, HashTag         # Утиліти форматування тексту
 from aiogram.utils.markdown import hide_link                                                         # Утиліта прихованих посилань
 from aiogram.utils.media_group import MediaGroupBuilder                                              # Для створення альбомів
 
@@ -33,17 +33,46 @@ dp = Dispatcher()
 logging.basicConfig(level=logging.INFO)
 
 
-@dp.message(Command("test"))
+@dp.message(F.text == "Дата")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+
+@dp.message(F.text == "Час")
+async def current_time(message: Message):
+    await message.answer(datetime.now().strftime("%H:%M"))
+
+
+@dp.message(CommandStart(deep_link=False))
+async def start(message: Message):
+    await message.answer("Вітаю!")
+
+
+@dp.message(CommandStart(
+    deep_link=True,
+    magic=F.args.regexp(re.compile(r"^secretfile_(?P<file_id>[0-9]{1,6})$"))
+))
+async def file_request(message: Message, command: CommandObject):
+    await message.answer(command.magic_result["file_id"])
+
+
+@dp.message(Command("answer_and_reply"))
+async def send(message: Message):
+    await message.answer("1")
+    await message.reply("2")
+    await message.bot.send_message(chat_id=message.chat.id, text="3")
+
+
+@dp.message(Command("formatting"))
 async def any_message(message: Message):
     """
-    Обробник команди /test - демонструє різні режими парсингу
+    Обробник команди /formatting - демонструє різні режими парсингу
     Показує, як один і той же текст відображається з різним форматуванням
     """
     # HTML форматування (жирний текст)
     await message.answer("Привіт, <b>світе</b>!", parse_mode=ParseMode.HTML)
     
     # Markdown V2 форматування (жирний текст з екранованим знаком оклику)
-    await message.answer("Привіт, *світе*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer(r"Привіт, *світе*\!", parse_mode=ParseMode.MARKDOWN_V2)
     
     # HTML форматування з використанням режиму парсингу бота за замовчуванням (HTML)
     await message.answer("Повідомлення з <u>HTML розміткою</u>")
@@ -64,10 +93,25 @@ async def cmd_hello(message: Message):
     )
 
 
-@dp.message(Command("advanced_example"))
-async def cmd_advanced_example(message: Message):
+@dp.message(Command("hello2"))
+async def cmd_hello2(message: Message):
+    content = Text("Вітаю, ", Bold(message.from_user.full_name))
+    await message.answer(**content.as_kwargs())
+
+
+@dp.message(Command("hidden_link2"))
+async def cmd_hidden_link2(message: Message):
+    preview = LinkPreviewOptions(
+        url="https://images.meme-arsenal.com/486c03d2bb9d2ef7588f8f16c282579a.jpg",
+        prefer_large_media=True,
+    )
+    await message.answer("Знову оновлення Bot API!", link_preview_options=preview)
+
+
+@dp.message(Command("advanced_formatting"))
+async def cmd_advanced_formatting(message: Message):
     """
-    Обробник команди /advanced_example - демонструє розширене форматування тексту
+    Обробник команди /advanced_formatting - демонструє розширене форматування тексту
     Використовує утиліти форматування aiogram для створення структурованих повідомлень
     """
     # Створення структурованого контенту з використанням утиліт форматування
@@ -101,14 +145,14 @@ async def cmd_advanced_example(message: Message):
     await message.answer(**content.as_kwargs())
 
 
-@dp.message(Command("settimer"))
-async def cmd_settimer(
+@dp.message(Command("set_timer"))
+async def cmd_set_timer(
         message: Message,
         command: CommandObject  # CommandObject містить аргументи команди
 ):
     """
-    Обробник команди /settimer - демонструє парсинг аргументів команди
-    Очікуваний формат: /settimer <час> <повідомлення>
+    Обробник команди /set_timer - демонструє парсинг аргументів команди
+    Очікуваний формат: /set_timer <час> <повідомлення>
     """
     # Перевірка, чи були надані якісь аргументи
     # Якщо аргументи не передані, то command.args буде None
@@ -125,7 +169,7 @@ async def cmd_settimer(
     except ValueError:
         await message.answer(
             "Помилка: неправильний формат команди. Приклад:\n"
-            "/settimer <час> <повідомлення>"
+            "/set_timer <час> <повідомлення>"
         )
         return
     
@@ -366,7 +410,9 @@ async def cmd_album(message: Message):
     )
 
 
-@dp.message(F.text)
+@dp.message(F.text, F.entities.func(lambda entities: any(
+    item.type in {"url", "email", "code"} for item in (entities or [])
+)))
 async def extract_data(message: Message):
     """
     Обробник будь-якого текстового повідомлення - демонструє витягування сутностей
@@ -406,8 +452,6 @@ async def extract_data(message: Message):
 async def echo_with_time(message: Message):
     """
     Альтернативний обробник тексту - демонструє відлуння повідомлень з міткою часу
-    ПРИМІТКА: Цей обробник зараз перевизначений обробником extract_data вище
-    Щоб використовувати цей обробник, закоментуйте попередній @dp.message(F.text) обробник
     """
     # Отримання поточного часу в часовому поясі ПК
     time_now = datetime.now().strftime('%H:%M')

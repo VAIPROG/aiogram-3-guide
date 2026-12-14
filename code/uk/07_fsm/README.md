@@ -1,3 +1,3 @@
 # Кінцеві автомати (FSM)
 
-У цьому каталозі знаходяться вихідні файли для розділу https://vai-rice.space/aiogram-3-guide/uk/fsm/
+[fsm](../../../book_src/uk/fsm.md)

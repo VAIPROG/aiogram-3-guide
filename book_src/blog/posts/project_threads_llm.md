@@ -106,10 +106,10 @@ services:
 
   bot:
     build:
-      context: src
+      context: .
       dockerfile: ./Dockerfile
     volumes:
-      - ./src/settings.toml:/app/src/settings.toml:ro
+      - ./settings.toml:/app/settings.toml:ro
     depends_on:
       - llm
     restart: "no"  # "no" для примера, обычно "unless-stopped"
@@ -279,7 +279,7 @@ async def cmd_start(
 
 Если сообщение пришло, то всё работает успешно!
 
-## Стриминг текста
+## Стриминг текста {: id="streaming" }
 
 Если вы пользовались ChatGPT, Gemini, DeepSeek или им подобным, то наверняка замечали, что нейросети довольно 
 словоохотливые и часто выдают длинные подробные сообщения. Даже если LLM запущена на очень быстром компьютере, 

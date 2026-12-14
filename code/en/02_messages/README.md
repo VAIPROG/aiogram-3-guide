@@ -1,3 +1,3 @@
 # Working with messages
 
-In this directory are the sources for the chapter https://vai-rice.space/aiogram-3-guide/en/messages/
+[messages-text](../../../book_src/en/messages-text.md) · [messages-media](../../../book_src/en/messages-media.md)

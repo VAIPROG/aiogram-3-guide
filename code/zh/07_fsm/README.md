@@ -1,3 +1,3 @@
 # 有限状态机（FSM）
 
-在此目录中，您可以找到本章节的源代码：https://vai-rice.space/aiogram-3-guide/zh/fsm/
+[fsm](../../../book_src/zh/fsm.md)

@@ -1,3 +1,3 @@
 # Інлайн-режим
 
-У цьому каталозі знаходяться вихідні файли для розділу https://vai-rice.space/aiogram-3-guide/uk/inline-mode/
+[inline-mode](../../../book_src/uk/inline-mode.md)

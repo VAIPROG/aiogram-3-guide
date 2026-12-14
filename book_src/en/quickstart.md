@@ -22,7 +22,7 @@ description: Getting Started with aiogram
     aiogram, not to teach all of Computer Science in its entirety.**
 
 !!! info "About this Translation"
-    This guide was translated from Russian by **[VAI_PROG (Vadim) (VAI || Programmer)](https://github.com/VAIPROG/)**. The translation covers all chapters and is kept in sync with the original.
+    This guide was translated from Russian by **[Vadim Khristenko (VAI || Programmer)](https://github.com/VAIPROG/)**. The translation covers all chapters and is kept in sync with the original.
     
     Found a mistake or awkward phrasing? [Open an issue](https://github.com/VAIPROG/aiogram-3-guide/issues) or reach the translator on [Telegram](https://t.me/VAI_Programmer) — feedback is very welcome.
     
@@ -136,8 +136,8 @@ Run the bot by passing the real token obtained from `@BotFather` as an environme
 $ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run single_file_bot.py
 ```
 
-![Bot is working](../images/ru/quickstart/l01_1_new_dark.png#only-dark)
-![Bot is working](../images/ru/quickstart/l01_1_new_light.png#only-light)
+![Bot is working](../images/quickstart/l01_1_new_dark.png#only-dark)
+![Bot is working](../images/quickstart/l01_1_new_light.png#only-light)
 
 Congratulations: your first bot is ready! But as mentioned earlier, keeping all code in one file is not the best idea. So let's give ourselves a quick pat on the back for hello world and do it properly.
 
@@ -491,7 +491,7 @@ $ uv run -m bot
 
 Write something to the bot to make sure it works correctly:
 
-![Bot is working](../images/ru/quickstart/l01_2_new_dark.png#only-dark)
-![Bot is working](../images/ru/quickstart/l01_2_new_light.png#only-light)
+![Bot is working](../images/quickstart/l01_2_new_dark.png#only-dark)
+![Bot is working](../images/quickstart/l01_2_new_light.png#only-light)
 
 And congratulations again! You've written a second bot on aiogram and laid the foundation on which in the following chapters we will explore other capabilities of the framework and Telegram Bot API.

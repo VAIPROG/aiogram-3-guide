@@ -653,7 +653,7 @@ async def callbacks_num_finish_fab(callback: types.CallbackQuery):
     await callback.answer()
 ```
 
-![Callback Factory](../images/ru/buttons/callback_factory.png)
+![Callback Factory](../images/buttons/callback_factory.png)
 
 At first glance, what we did may seem complicated, but in reality, the callback factory allows 
 you to create advanced callback buttons and conveniently break the code into logical entities. You can see the application of the factory 

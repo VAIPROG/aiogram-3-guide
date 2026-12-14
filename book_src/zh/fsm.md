@@ -18,7 +18,7 @@ description: 有限状态机（FSM）
 然后在每个步骤检查输入的数据，而通过 `/cancel` 命令停止等待下一步并
 返回主模式。看一下下面的图表：
 
-![由三个步骤组成的过程](../images/ru/fsm/l04_1.svg)
+![由三个步骤组成的过程](../images/fsm/l04_1.svg)
 
 **绿色**箭头表示无错误地进行步骤的过程，**蓝色**箭头表示保持当前状态并
 等待重新输入（例如，如果用户说他们 250 岁，应该重新请求年龄），**红色**
@@ -73,8 +73,8 @@ def make_row_keyboard(items: list[str]) -> ReplyKeyboardMarkup:
 ```python
 # 这些值稍后将被替换到最终文本中，因此
 # 形容词这看起来形式有点奇怪
-available_food_names = ["Суши", "Спагетти", "Хачапури"]
-available_food_sizes = ["Маленькую", "Среднюю", "Большую"]
+available_food_names = ["寿司", "意大利面", "格鲁吉亚奶酪饼"]
+available_food_sizes = ["小份", "中份", "大份"]
 ```
 
 现在让我们描述特定过程的所有可能"状态"（食物选择）。用语言可以这样描述：用户调用
@@ -104,7 +104,7 @@ from aiogram.fsm.context import FSMContext
 @router.message(StateFilter(None), Command("food"))
 async def cmd_food(message: Message, state: FSMContext):
     await message.answer(
-        text="Выберите блюдо:",
+        text="请选择菜品：",
         reply_markup=make_row_keyboard(available_food_names)
     )
     # 为用户设置"选择名称"状态
@@ -129,7 +129,7 @@ async def cmd_food(message: Message, state: FSMContext):
 async def food_chosen(message: Message, state: FSMContext):
     await state.update_data(chosen_food=message.text.lower())
     await message.answer(
-        text="Спасибо. Теперь, пожалуйста, выберите размер порции:",
+        text="谢谢，请选择份量：",
         reply_markup=make_row_keyboard(available_food_sizes)
     )
     await state.set_state(OrderFood.choosing_food_size)
@@ -155,8 +155,8 @@ async def food_chosen(message: Message, state: FSMContext):
 @router.message(OrderFood.choosing_food_name)
 async def food_chosen_incorrectly(message: Message):
     await message.answer(
-        text="Я не знаю такого блюда.\n\n"
-             "Пожалуйста, выберите одно из названий из списка ниже:",
+        text="没有这道菜。\n\n"
+             "请从下方列表中选择一道菜：",
         reply_markup=make_row_keyboard(available_food_names)
     )
 ```
@@ -171,8 +171,8 @@ async def food_chosen_incorrectly(message: Message):
 async def food_size_chosen(message: Message, state: FSMContext):
     user_data = await state.get_data()
     await message.answer(
-        text=f"Вы выбрали {message.text.lower()} порцию {user_data['chosen_food']}.\n"
-             f"Попробуйте теперь заказать напитки: /drinks",
+        text=f"你选择了{message.text.lower()}的{user_data['chosen_food']}.\n"
+             f"现在试试点饮料：/drinks",
         reply_markup=ReplyKeyboardRemove()
     )
     await state.clear()
@@ -181,8 +181,8 @@ async def food_size_chosen(message: Message, state: FSMContext):
 @router.message(OrderFood.choosing_food_size)
 async def food_size_chosen_incorrectly(message: Message):
     await message.answer(
-        text="Я не знаю такого размера порции.\n\n"
-             "Пожалуйста, выберите один из вариантов из списка ниже:",
+        text="没有这种份量。\n\n"
+             "请从下方列表中选择一项：",
         reply_markup=make_row_keyboard(available_food_sizes)
     )
 ```
@@ -220,8 +220,8 @@ router = Router()
 
 # 这些值稍后将被替换到最终文本中，因此
 # 形容词这看起来形式有点奇怪
-available_food_names = ["Суши", "Спагетти", "Хачапури"]
-available_food_sizes = ["Маленькую", "Среднюю", "Большую"]
+available_food_names = ["寿司", "意大利面", "格鲁吉亚奶酪饼"]
+available_food_sizes = ["小份", "中份", "大份"]
 
 
 class OrderFood(StatesGroup):
@@ -232,7 +232,7 @@ class OrderFood(StatesGroup):
 @router.message(Command("food"))
 async def cmd_food(message: Message, state: FSMContext):
     await message.answer(
-        text="Выберите блюдо:",
+        text="请选择菜品：",
         reply_markup=make_row_keyboard(available_food_names)
     )
     # 为用户设置"选择名称"状态
@@ -245,7 +245,7 @@ async def cmd_food(message: Message, state: FSMContext):
 async def food_chosen(message: Message, state: FSMContext):
     await state.update_data(chosen_food=message.text.lower())
     await message.answer(
-        text="Спасибо. Теперь, пожалуйста, выберите размер порции:",
+        text="谢谢，请选择份量：",
         reply_markup=make_row_keyboard(available_food_sizes)
     )
     await state.set_state(OrderFood.choosing_food_size)
@@ -256,8 +256,8 @@ async def food_chosen(message: Message, state: FSMContext):
 @router.message(StateFilter("OrderFood:choosing_food_name"))
 async def food_chosen_incorrectly(message: Message):
     await message.answer(
-        text="Я не знаю такого блюда.\n\n"
-             "Пожалуйста, выберите одно из названий из списка ниже:",
+        text="没有这道菜。\n\n"
+             "请从下方列表中选择一道菜：",
         reply_markup=make_row_keyboard(available_food_names)
     )
 
@@ -268,8 +268,8 @@ async def food_chosen_incorrectly(message: Message):
 async def food_size_chosen(message: Message, state: FSMContext):
     user_data = await state.get_data()
     await message.answer(
-        text=f"Вы выбрали {message.text.lower()} порцию {user_data['chosen_food']}.\n"
-             f"Попробуйте теперь заказать напитки: /drinks",
+        text=f"你选择了{message.text.lower()}的{user_data['chosen_food']}.\n"
+             f"现在试试点饮料：/drinks",
         reply_markup=ReplyKeyboardRemove()
     )
     # 重置用户的状态和保存的数据
@@ -279,8 +279,8 @@ async def food_size_chosen(message: Message, state: FSMContext):
 @router.message(OrderFood.choosing_food_size)
 async def food_size_chosen_incorrectly(message: Message):
     await message.answer(
-        text="Я не знаю такого размера порции.\n\n"
-             "Пожалуйста, выберите один из вариантов из списка ниже:",
+        text="没有这种份量。\n\n"
+             "请从下方列表中选择一项：",
         reply_markup=make_row_keyboard(available_food_sizes)
     )
 ```
@@ -308,8 +308,8 @@ router = Router()
 async def cmd_start(message: Message, state: FSMContext):
     await state.clear()
     await message.answer(
-        text="Выберите, что хотите заказать: "
-             "блюда (/food) или напитки (/drinks).",
+        text="请选择想点的内容："
+             "菜品 (/food) 或饮料 (/drinks)。",
         reply_markup=ReplyKeyboardRemove()
     )
 
@@ -318,22 +318,22 @@ async def cmd_start(message: Message, state: FSMContext):
 
 # default_state 与 StateFilter(None) 相同
 @router.message(StateFilter(None), Command(commands=["cancel"]))
-@router.message(default_state, F.text.lower() == "отмена")
+@router.message(default_state, F.text.lower() == "取消")
 async def cmd_cancel_no_state(message: Message, state: FSMContext):
     # 不需要重置状态，只删除数据
     await state.set_data({})
     await message.answer(
-        text="Нечего отменять",
+        text="没有可以取消的操作",
         reply_markup=ReplyKeyboardRemove()
     )
 
 
 @router.message(Command(commands=["cancel"]))
-@router.message(F.text.lower() == "отмена")
+@router.message(F.text.lower() == "取消")
 async def cmd_cancel(message: Message, state: FSMContext):
     await state.clear()
     await message.answer(
-        text="Действие отменено",
+        text="操作已取消",
         reply_markup=ReplyKeyboardRemove()
     )
 
@@ -411,7 +411,7 @@ async def main():
 
 启动机器人后，让我们要求群组中的人与其互动：
 
-![对于机器人来说，所有用户都是一样的](../images/ru/fsm/fsm_chat_strategy.png)
+![对于机器人来说，所有用户都是一样的](../images/fsm/fsm_chat_strategy.png)
 
 看起来很奇怪，不是吗？
 

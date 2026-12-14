@@ -17,8 +17,8 @@ description: 客人模式（Guest mode）
 * 机器人接收它被调用的直接消息，如果用户的消息是对其他消息的回复（reply），那么它也接收那条其他消息（即在 `message` 中还会有 `.reply_to_message`）。
 * 机器人只能在短时间内恰好回复一次。
 
-![客人模式和内联模式的比较](../images/ru/guest_bots/intro_dark.png#only-dark)
-![客人模式和内联模式的比较](../images/ru/guest_bots/intro_light.png#only-light)
+![客人模式和内联模式的比较](../images/guest_bots/intro_dark.png#only-dark)
+![客人模式和内联模式的比较](../images/guest_bots/intro_light.png#only-light)
 
 在视觉上和架构上，客人模式和内联模式是亲戚。架构上，Guest Mode 看起来像一个单一选项的内联模式，消息由机器人本身代表发送。
 
@@ -30,7 +30,7 @@ description: 客人模式（Guest mode）
 
 让我们继续进行示例，今天将有两个示例：一个非常简单，便于理解该过程，另一个更复杂，具有一些 AI 功能。但首先，我们需要为机器人启用客人模式支持：在 `@BotFather` 中打开网络应用（正是网络应用！），然后从列表中选择您的机器人，打开 `Bot Settings` 并启用 `Guest Chat Mode`：
 
-![比较客人模式和内联模式](../images/ru/guest_bots/guest_chat_enable.png)
+![比较客人模式和内联模式](../images/guest_bots/guest_chat_enable.png)
 
 
 ## 简单示例 {: id="simple-example" }
@@ -68,7 +68,7 @@ _在下面的块中，您可以在"仅处理程序"和"完整示例"模式之间
 
 === "完整示例"
     ```python title="simple_example.py"
-    --8<-- "code/10_guest_mode/simple_example.py"
+    --8<-- "code/zh/10_guest_mode/simple_example.py"
     ```
 
 块中的数字"仅处理程序"表示：
@@ -87,8 +87,8 @@ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run simple_example.p
 
 结果 - 在下面的截图中：
 
-![简单示例](../images/ru/guest_bots/simple_example_result_dark.png#only-dark)
-![简单示例](../images/ru/guest_bots/simple_example_result_light.png#only-light)
+![简单示例](../images/guest_bots/simple_example_result_dark.png#only-dark)
+![简单示例](../images/guest_bots/simple_example_result_light.png#only-light)
 
 
 ## 高级示例 {: id="advanced-example" }
@@ -101,7 +101,7 @@ BOT_TOKEN=1234567890:AaBbCcDdEeFfGrOoShAHhIiJjKkLlMmNnOo uv run simple_example.p
 
 ??? "提示文本（单击以展开）"
 
-    --8<-- "code/10_guest_mode/bot/system_prompt.txt"
+    --8<-- "code/zh/10_guest_mode/bot/system_prompt.txt"
 
 接下来是从提供商获取响应的函数：
 
@@ -219,12 +219,12 @@ uv run -m bot
 
 现在您可以测试几个场景。例如，机器人不能读取图片，但根据描述，它能猜测出大概是什么吗？
 
-![机器人根据描述猜测了图片内容](../images/ru/guest_bots/advanced_cloudflare_dark.png#only-dark)
-![机器人根据描述猜测了图片内容](../images/ru/guest_bots/advanced_cloudflare_light.png#only-light)
+![机器人根据描述猜测了图片内容](../images/guest_bots/advanced_cloudflare_dark.png#only-dark)
+![机器人根据描述猜测了图片内容](../images/guest_bots/advanced_cloudflare_light.png#only-light)
 
 相当不错。消息链和"时间感觉"呢？
 
-![机器人知道当前日期和 Durov 的年龄](../images/ru/guest_bots/advanced_durov_dark.png#only-dark)
-![机器人知道当前日期和 Durov 的年龄](../images/ru/guest_bots/advanced_durov_light.png#only-light)
+![机器人知道当前日期和 Durov 的年龄](../images/guest_bots/advanced_durov_dark.png#only-dark)
+![机器人知道当前日期和 Durov 的年龄](../images/guest_bots/advanced_durov_light.png#only-light)
 
 也是正确的（本文是在 2026 年 5 月 10 日准备的）。如您所见，即使没有高级功能，例如网络搜索和工具调用，您也可以获得一个相当有用的日常工具。这样，对客人模式机器人的熟悉就快结束了。

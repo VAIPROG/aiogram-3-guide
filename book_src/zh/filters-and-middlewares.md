@@ -27,14 +27,14 @@ from random import choice
 @router.message(F.text)
 async def my_text_handler(message: Message):
     phrases = [
-        "Привет! Отлично выглядишь :)",
-        "Хэллоу, сегодня будет отличный день!",
-        "Здравствуй)) улыбнись :)"
+        "你好！今天气色真好 :)",
+        "你好，今天会是美好的一天！",
+        "你好，笑一笑 :)"
     ]
     if message.from_user.id in (111, 777):
         await message.answer(choice(phrases))
     else:
-        await message.answer("Я с тобой не разговариваю!")
+        await message.answer("我不跟你说话！")
 ```
 
 然后在某个时刻，我们决定为这两个人中的每一个都提供更个性化的问候，
@@ -43,31 +43,31 @@ async def my_text_handler(message: Message):
 ```python
 @router.message(F.text)
 async def greet_alice(message: Message):
-    # print("Хэндлер для Алисы")
+    # print("处理爱丽丝的消息")
     phrases = [
-        "Привет, {name}. Ты сегодня красотка!",
-        "Ты самая умная, {name}",
+        "你好，{name}。你今天真漂亮！",
+        "你最聪明，{name}",
     ]
     if message.from_user.id == 111:
         await message.answer(
-            choice(phrases).format(name="Алиса")
+            choice(phrases).format(name="爱丽丝")
         )
 
 @router.message(F.text)
 async def greet_bob(message: Message):
     phrases = [
-        "Привет, {name}. Ты самый сильный!",
-        "Ты крут, {name}!",
+        "你好，{name}。你最强！",
+        "你真棒，{name}！",
     ]
     if message.from_user.id == 777:
         await message.answer(
-            choice(phrases).format(name="Боб")
+            choice(phrases).format(name="鲍勃")
         )
 
 @router.message(F.text)
 async def stranger_go_away(message: Message):
     if message.from_user.id not in (111, 777):
-        await message.answer("Я с тобой не разговариваю!")
+        await message.answer("我不跟你说话！")
 ```
 
 在这种情况下，Alice 会收到消息并开心。但其他人都不会收到任何消息，因为
@@ -210,7 +210,7 @@ if __name__ == "__main__":
 
 让我们检查一下：
 
-![过滤器在群组中的工作](../images/ru/filters-and-middlewares/group_filter.png)
+![过滤器在群组中的工作](../images/filters-and-middlewares/group_filter.png)
 
 一切似乎都很好，但如果我们有不是 2 个处理器而是 10 个呢？我们必须为每一个指定我们的
 过滤器，并且不要忘记任何一个。幸运的是，过滤器可以直接连接到路由器上！在这种情况下，检查
@@ -311,7 +311,7 @@ async def message_with_usernames(
         usernames: List[str]
 ):
     await message.reply(
-        f'Спасибо! Обязательно подпишусь на '
+        f'谢谢！我一定会订阅'
         f'{", ".join(usernames)}'
     )
 ```
@@ -321,7 +321,7 @@ async def message_with_usernames(
 过滤器被应用的处理器中，你可以在函数处理器中添加一个同名的参数。瞧！
 现在不需要再次解析整个消息并再次提取用户名列表：
 
-![列出提取的用户名](../images/ru/filters-and-middlewares/data_propagation_in_filter.png)
+![列出提取的用户名](../images/filters-and-middlewares/data_propagation_in_filter.png)
 
 ### 魔法过滤器 {: id="magic-filters" }
 
@@ -365,7 +365,7 @@ from aiogram import F
 # 这里 F 代表 message
 @router.message(F.photo)
 async def photo_msg(message: Message):
-    await message.answer("Это точно какое-то изображение!")
+    await message.answer("这肯定是一张图片！")
 ```
 
 与旧的 `ContentTypesFilter(content_types="photo")` 相比，新的 `F.photo` 很方便！现在，
@@ -424,7 +424,7 @@ async def any_emails(message: Message):
 
 最后，让我们简要介绍一下 [MagicData](https://docs.aiogram.dev/en/latest/dispatcher/filters/magic_data.html)。这个过滤器
 允许你在过滤方面上升到更高的水平，并操纵通过中间件或
-[分派器/轮询/网络钩子](quickstart.md#pass-extras)传入的值。假设你有一个受欢迎的机器人。现在
+[分派器/轮询/网络钩子](quickstart.md#second-bot)传入的值。假设你有一个受欢迎的机器人。现在
 是时候进行技术维护了：备份数据库、清理日志等。但同时
 你不想关闭机器人，以免失去新的用户：让它告诉用户稍等片刻。
 
@@ -453,13 +453,13 @@ regular_router = Router()
 # 如果 maintenance_mode 等于 True
 @maintenance_router.message()
 async def any_message(message: Message):
-    await message.answer("Бот в режиме обслуживания. Пожалуйста, подождите.")
+    await message.answer("机器人正在维护，请稍候.")
 
 
 @maintenance_router.callback_query()
 async def any_callback(callback: CallbackQuery):
     await callback.answer(
-        text="Бот в режиме обслуживания. Пожалуйста, подождите",
+        text="机器人正在维护，请稍候",
         show_alert=True
     )
 
@@ -468,9 +468,9 @@ async def any_callback(callback: CallbackQuery):
 @regular_router.message(CommandStart())
 async def cmd_start(message: Message):
     builder = InlineKeyboardBuilder()
-    builder.button(text="Нажми меня", callback_data="anything")
+    builder.button(text="点我", callback_data="anything")
     await message.answer(
-        text="Какой-то текст с кнопкой",
+        text="一条带按钮的消息",
         reply_markup=builder.as_markup()
     )
 
@@ -478,7 +478,7 @@ async def cmd_start(message: Message):
 @regular_router.callback_query(F.data == "anything")
 async def callback_anything(callback: CallbackQuery):
     await callback.answer(
-        text="Это какое-то обычное действие",
+        text="这是普通操作",
         show_alert=True
     )
 
@@ -531,7 +531,7 @@ if __name__ == "__main__":
 [另一个部分](https://docs.aiogram.dev/en/dev-3.x/dispatcher/middlewares.html#basics)并查看
 以下图像：
 
-![中间件的"洋葱"](../images/ru/filters-and-middlewares/middlewares_structure.png)
+![中间件的"洋葱"](../images/filters-and-middlewares/middlewares_structure.png)
 
 事实证明，中间件有两种：外部（outer）和内部（inner 或只是"中间件"）。区别是什么？
 外部在过滤器检查之前执行，内部在之后执行。在实践中，这意味着通过外部中间件的消息/回调/内联查询
@@ -732,11 +732,11 @@ async def cmd_happymonth(
         internal_id: int, 
         is_happy_month: bool
 ):
-    phrases = [f"Ваш ID в нашем сервисе: {internal_id}"]
+    phrases = [f"你的用户 ID 是{internal_id}"]
     if is_happy_month:
-        phrases.append("Сейчас ваш счастливый месяц!")
+        phrases.append("这个月是你的幸运月！")
     else:
-        phrases.append("В этом месяце будьте осторожнее...")
+        phrases.append("这个月要小心……")
     await message.answer(". ".join(phrases))
 
 # 在其他地方：
@@ -749,7 +749,7 @@ async def main():
 
 这是我们在十一月（第 11 个月）得到的结果：
 
-![有人月份幸运，有人月份不幸](../images/ru/filters-and-middlewares/happymonth.png)
+![有人月份幸运，有人月份不幸](../images/filters-and-middlewares/happymonth.png)
 
 #### 周末不允许回调！ {: id="no-callbacks-on-weekend" }
 
@@ -797,7 +797,7 @@ class WeekendCallbackMiddleware(BaseMiddleware):
         # 否则，我们自己回答回调
         # 并停止进一步的处理
         await event.answer(
-            "Какая работа? Завод остановлен до понедельника!",
+            "上什么班？工厂周一才复工！",
             show_alert=True
         )
         return
@@ -806,9 +806,9 @@ class WeekendCallbackMiddleware(BaseMiddleware):
 @router.message(Command("checkin"))
 async def cmd_checkin(message: Message):
     builder = InlineKeyboardBuilder()
-    builder.button(text="Я на работе!", callback_data="checkin")
+    builder.button(text="我上班了！", callback_data="checkin")
     await message.answer(
-        text="Нажимайте эту кнопку только по будним дням!",
+        text="请只在工作日点击这个按钮！",
         reply_markup=builder.as_markup()
     )
 
@@ -817,7 +817,7 @@ async def cmd_checkin(message: Message):
 async def callback_checkin(callback: CallbackQuery):
     # 这里是大量复杂的代码
     await callback.answer(
-        text="Спасибо, что подтвердили своё присутствие!",
+        text="感谢确认出席！",
         show_alert=True
     )
 

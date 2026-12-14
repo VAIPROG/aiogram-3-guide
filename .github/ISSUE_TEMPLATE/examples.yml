@@ -1,0 +1,40 @@
+name: Code example
+description: Report an example that fails or differs from the text.
+title: '[examples] '
+labels:
+- examples
+body:
+- type: markdown
+  attributes:
+    value: Write in English, Russian, Ukrainian or Simplified Chinese. Remove tokens, phone numbers, login codes
+      and private conversations from all examples and screenshots.
+- type: dropdown
+  id: language
+  attributes:
+    label: Language
+    options:
+    - English
+    - Українська
+    - 简体中文
+    - Русский
+    - Multiple languages
+  validations:
+    required: true
+- type: input
+  id: page
+  attributes:
+    label: Page URL or file path and section
+  validations:
+    required: true
+- type: textarea
+  id: current
+  attributes:
+    label: Python and aiogram versions, steps and minimal code
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected result and actual output or redacted traceback
+  validations:
+    required: true

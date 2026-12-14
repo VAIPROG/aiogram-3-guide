@@ -123,7 +123,7 @@ async def cmd_donate(
     )
 ```
 
-![输入捐赠金额](../images/ru/payments/cmd_donate.png)
+![输入捐赠金额](../images/payments/cmd_donate.png)
 
 "支付"按钮及其金额由 Telegram 自动生成，您无需手动生成。但如果需要，您可以创建自己的内联键盘并将其附加到发票。主要要求是：第一个按钮必须具有 `pay=True` 参数。如果在按钮文本中使用星形表情符号 ⭐ 或子字符串 XTR，此文本将自动替换为 Telegram Star 图标：
 
@@ -155,7 +155,7 @@ async def cmd_donate(
     )
 ```
 
-![带有额外按钮的发票](../images/ru/payments/extra_buttons_invoice.jpg)
+![带有额外按钮的发票](../images/payments/extra_buttons_invoice.jpg)
 
 顺便说一下，发票也可以作为消息文本中的可点击链接发送：
 
@@ -211,10 +211,12 @@ invoice-link-text =
 
 如果用户的账户上有足够的 Stars，Bot API 会向机器人发送类型为 [PreCheckoutQuery](https://core.telegram.org/bots/api#precheckoutquery) 的更新。机器人有恰好 10 秒钟的时间再次检查一切，要么确认购买，要么取消它。为什么要取消？例如，用户尝试购买同一个唯一元素两次。或者他在机器人中被禁止，不应该能够购买任何东西。任何东西。如果需要取消购买，机器人应该用 `ok=False` 和清晰的错误文本响应 PreCheckoutQuery。例如：
 
-```python
+```text
 # FTL 文件中的错误文本：
 pre-checkout-failed-reason = 没有更多空间放钱了 😭
+```
 
+```python
 # Python 处理程序：
 @router.pre_checkout_query()
 async def on_pre_checkout_query(
@@ -229,7 +231,7 @@ async def on_pre_checkout_query(
 
 在这种情况下，机器人会看到类似的内容：
 
-![预检出错误](../images/ru/payments/pre_checkout_failed.png)
+![预检出错误](../images/payments/pre_checkout_failed.png)
 
 但大多数时候一切都会很好，您可以允许付款：
 
@@ -273,7 +275,7 @@ payment-successful =
     如果您将来想退款，请保存它 😢
 ```
 
-![type:video](../images/ru/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
+![type:video](../images/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
 
 ### 购买退款 {: id="refunds" }
 
@@ -353,7 +355,7 @@ cmd-paysupport =
 
 结果：
 
-![成功的退款](../images/ru/payments/refunds.png)
+![成功的退款](../images/payments/refunds.png)
 
 !!! info "在行动中尝试机器人"
     您可以在 [@GrooshaDonateBot](https://t.me/GrooshaDonateBot) 机器人中尝试使用 Telegram Stars 进行支付。您需要 Stars 来进行任何交易，但如果您使用 <code>/&#8288;demo</code> 命令，固定金额为 1 个星星的付款将在购买后立即返回到您的账户。
