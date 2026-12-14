@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/advanced-teaser/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/advanced-teaser/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/book/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/book/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/book/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/book/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/book/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/buttons/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/buttons/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/filters-and-middlewares/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/filters-and-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/fsm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/fsm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/guest-bots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/guest-bots/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/inline-mode/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/inline-mode/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-media/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-media/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-text/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-text/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/payments/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/payments/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/payments/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/payments/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/payments/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/rich-messages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/routers/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/routers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/routers/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/routers/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/routers/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/special-updates/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/special-updates/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/2026/02/topics-and-llm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/advanced-teaser/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/advanced-teaser/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/book/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/book/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/book/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/book/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/book/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/buttons/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/buttons/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/filters-and-middlewares/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/filters-and-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/fsm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/fsm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/guest-bots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/guest-bots/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/inline-mode/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/inline-mode/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-media/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-media/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-text/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-text/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/payments/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/payments/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/payments/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/payments/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/payments/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/rich-messages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/routers/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/routers/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/routers/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/routers/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/routers/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/special-updates/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/special-updates/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/2026/02/topics-and-llm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/about-translation/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/about-translation/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/advanced-teaser/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/advanced-teaser/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/book/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/book/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/book/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/book/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/book/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/buttons/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/buttons/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/filters-and-middlewares/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/filters-and-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/fsm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/fsm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/guest-bots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/guest-bots/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/inline-mode/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/inline-mode/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-media/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-media/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-text/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-text/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/payments/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/payments/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/payments/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/payments/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/payments/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/rich-messages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/routers/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/routers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/routers/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/routers/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/routers/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/special-updates/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/special-updates/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/blog/2026/02/topics-and-llm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/about-translation/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/about-translation/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/advanced-teaser/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/advanced-teaser/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/advanced-teaser/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/book/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/book/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/book/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/book/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/book/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/buttons/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/buttons/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/filters-and-middlewares/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/filters-and-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/filters-and-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/fsm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/fsm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/fsm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/guest-bots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/guest-bots/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/guest-bots/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/inline-mode/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/inline-mode/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/inline-mode/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-media/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-media/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-media/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-text/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/messages-text/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/messages-text/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/payments/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/payments/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/payments/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/payments/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/payments/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/rich-messages/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/rich-messages/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/routers/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/routers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/routers/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/routers/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/routers/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/special-updates/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/special-updates/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/special-updates/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/blog/2026/02/topics-and-llm/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/blog/2026/02/topics-and-llm/"/>
+    </url>
+    <url>
+        <loc>https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/about-translation/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/zh/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/en/about-translation/"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://vai-rice.space/aiogram-3-guide/gh-branch/main/uk/about-translation/"/>
+    </url>
+</urlset>
