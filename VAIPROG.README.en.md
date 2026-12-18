@@ -14,9 +14,11 @@ Each translation includes all 15 core pages, the blog index and the article. No 
 
 | Language | Media files | Language-specific folder | Shared files to review |
 |---|---:|---:|---:|
-| [English](book_src/en/) | 95 | 35 | 60 |
-| [Українська](book_src/uk/) | 94 | 8 | 86 |
-| [简体中文](book_src/zh/) | 94 | 8 | 86 |
+| [English](book_src/en/) | 97 | 37 | 60 |
+| [Українська](book_src/uk/) | 96 | 10 | 86 |
+| [简体中文](book_src/zh/) | 96 | 10 | 86 |
+
+Six Telegram Desktop captures show the [choice of persona](https://vai-rice.space/aiogram-3-guide/en/blog/2026/02/topics-and-llm/#personas) after `/new` in both themes.
 
 Six more captures show [custom command prefixes](https://vai-rice.space/aiogram-3-guide/en/messages-text/#prefixes) in both themes across the three translations.
 

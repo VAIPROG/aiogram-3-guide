@@ -40,9 +40,9 @@ Start in `initial_version`, which already has a router, configuration and loggin
 
 ## Enabling topics {: id="enable" }
 
-Open the **@BotFather Mini App**, select your bot and go to **Bot Settings → Threads Settings**. The first switch enables topics. Leave the second off for automatic topics or turn it on for bot-managed topics. Turn both on for this example.
+Open the **@BotFather Mini App**, select the bot and go to **Bot Settings → Threads Settings**. Enable **Threaded Mode**. Turn on **Disallow users to create new threads** to let the bot manage topics. Leave **Sidebar Mode** off to match the screenshots.
 
-![Enabling topics](../images/project_threads_llm/botfather_enable_threads.png)
+![BotFather · Threads Settings](../images/project_threads_llm/threads_settings.png)
 
 !!! warning "Purchases in Threaded Mode"
     When the article was written, BotFather listed an additional 15% fee on purchases in Threaded Mode. A bot without Telegram Stars purchases incurred no extra charge. Check the terms linked below the switches before enabling payments.
@@ -330,13 +330,13 @@ from aiogram.exceptions import TelegramRetryAfter
 from ..text_utils import trim_text_smart
 
 
-async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict]):
+async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict], temperature: float = 0.7):
     draft_id = randint(1, 100_000_000)
     loop = asyncio.get_running_loop()
     next_update = 0.0
     interval = 0.7
     text = ""
-    stream = await llm_client.generate_response(messages=messages, stream=True)
+    stream = await llm_client.generate_response(messages=messages, stream=True, temperature=temperature)
     async for delta in stream:
         text += delta
         if len(text) > 4000:
@@ -577,18 +577,175 @@ def get_routers() -> list[Router]:
 
 ## Personas {: id="personas" }
 
-Give each persona a system prompt. Show the choices as inline buttons and encode the choice with `ChoosePromptFactory`. Keep the selection in the topic’s state. Handle the callback before the general text handler, then prepend the selected system message to the history sent to the model.
+Try asking why grass is green. The assistant should explain the role of chlorophyll. The storyteller might tell you that gnomes paint each blade at night. Store the choice separately for each topic. The second preset deliberately invents answers.
+
+![Choose a style for this conversation.](../images/en/project_threads_llm/persona_dark.png#only-dark)
+![Choose a style for this conversation.](../images/en/project_threads_llm/persona_light.png#only-light)
+
+Set `fsm_strategy=FSMStrategy.USER_IN_TOPIC` on the dispatcher in `__main__.py`. Import `FSMStrategy` from `aiogram.fsm.strategy`. The state passed to `/new` belongs to General. Build a separate context using the new thread ID so a choice in one topic cannot change another. Replace the previous `new_chat` handler with this code, placing it before the text handlers.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters.callback_data import CallbackData
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.base import StorageKey
+from aiogram.types import CallbackQuery
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+
+class NewChatFlow(StatesGroup):
+    choosing_persona = State()
+
+
+class ChoosePromptFactory(CallbackData, prefix="prompt_style"):
+    style: str
+
+
+prompts = {
+    "default": {"name": "Assistant", "temperature": 0.1,
+                "prompt": "Answer accurately and briefly. Admit uncertainty."},
+    "liar": {"name": "Storyteller", "temperature": 1.4,
+             "prompt": "Make up a playful explanation set in an imaginary world."},
+}
+
+
+def make_prompt_keyboard():
+    builder = InlineKeyboardBuilder()
+    for key, preset in prompts.items():
+        builder.button(text=preset["name"], callback_data=ChoosePromptFactory(style=key))
+    return builder.adjust(1).as_markup()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message, state: FSMContext):
+    bot = message.bot
+    user = message.from_user.id
+    topic = await bot.create_forum_topic(chat_id=message.chat.id, name="New chat")
+    thread = topic.message_thread_id
+    await store.create(user, thread)
+    key = StorageKey(bot_id=bot.id, chat_id=message.chat.id, user_id=user, thread_id=thread)
+    topic_state = FSMContext(storage=state.storage, key=key)
+    await topic_state.set_state(NewChatFlow.choosing_persona)
+    await bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread,
+        text="Choose a style for this conversation.", reply_markup=make_prompt_keyboard(),
+    )
+
+
+@router.callback_query(NewChatFlow.choosing_persona, ChoosePromptFactory.filter())
+async def select_style(callback: CallbackQuery, callback_data: ChoosePromptFactory,
+                       state: FSMContext):
+    user = callback.from_user.id
+    thread = callback.message.message_thread_id
+    chat = await store.get(user, thread)
+    preset = prompts.get(callback_data.style)
+    if chat is None or preset is None:
+        await callback.answer("Please create a new topic with /new.", show_alert=True)
+        return
+    chat.meta.prompt_key = callback_data.style
+    chat.meta.temperature = preset["temperature"]
+    await store.update(user, thread, chat)
+    await state.clear()
+    await callback.answer()
+    await callback.message.edit_text(f"Selected style. {preset['name']}")
+
+
+@router.message(NewChatFlow.choosing_persona, F.text)
+async def wait_for_style(message: Message):
+    await message.answer("Choose a style for this conversation.")
+```
+
+In `in_topic`, replace the lines from `prompt` through the call to `stream_reply`. The button carries a short key. The server looks up the prompt and temperature, then removes the keyboard after selection. Keep the existing code that stores the reply.
+
+```python
+prompt = {"role": "system", "content": prompts[chat.meta.prompt_key]["prompt"]}
+history = [m.to_call_dict() for m in chat.messages]
+reply = await stream_reply(
+    message, llm_client, [prompt, *history, question.to_call_dict()],
+    temperature=chat.meta.temperature,
+)
+```
 
 ![type:video](../images/project_threads_llm/personas_demo.mp4)
 
 ## Naming a conversation {: id="title" }
 
-Start `update_topic_title` as a background task on the first message. Ask for a plain title of at most 128 characters. Strip whitespace, check for an empty result and call `edit_forum_topic` with the same chat and thread IDs.
+A row of topics all called “New chat” is hard to navigate. After the first reply, use the initial question to generate a title. A separate request keeps the title out of the conversation. If it fails, the original name stays in place.
+
+```python title="src/bot/handlers/conversations.py"
+import asyncio
+import logging
+
+from aiogram.exceptions import TelegramAPIError
+
+title_tasks = set()
+
+
+async def update_topic_title(message: Message, llm_client: LLMClient):
+    try:
+        result = await llm_client.generate_response(
+            model="local", stream=False, temperature=0.2,
+            messages=[
+                {"role": "system", "content": "Write a short English title for the request. Return only one line of plain text without quotes, at most 128 characters."},
+                {"role": "user", "content": message.text},
+            ],
+        )
+        title = " ".join(result.split())[:128].strip()
+        if title:
+            await message.bot.edit_forum_topic(
+                chat_id=message.chat.id,
+                message_thread_id=message.message_thread_id,
+                name=title,
+            )
+    except Exception:
+        logging.exception("Could not generate topic title")
+```
+
+Put this inside `if reply:` immediately after `await store.update(...)` in `in_topic`. The first exchange has two messages. Keep a reference to each background task until it finishes.
+
+```python
+if chat.is_chat_start:
+    task = asyncio.create_task(update_topic_title(message, llm_client))
+    title_tasks.add(task)
+    task.add_done_callback(title_tasks.discard)
+```
 
 ![Naming a conversation](../images/project_threads_llm/topic_auto_rename.png)
 
 ## Renaming and favorites {: id="favorite" }
 
-Use `/rename_topic New title` to override the generated name. Check `command.args` before editing. The `/favorite` command changes the icon via `icon_custom_emoji_id`. Register both commands before the handler that sends text to the model.
+Register these handlers before `in_topic` so the model never receives the commands as questions. Wait for automatic naming to finish before using `/rename_topic`, or the background task could overwrite your edit.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters import CommandObject
+
+
+@router.message(F.message_thread_id, Command("rename_topic"))
+async def rename_topic(message: Message, command: CommandObject):
+    name = (command.args or "").strip()
+    if not 1 <= len(name) <= 128:
+        await message.answer("/rename_topic Trip to Kyoto")
+        return
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            name=name,
+        )
+    except TelegramAPIError:
+        await message.answer("Could not update the topic.")
+
+
+@router.message(F.message_thread_id, Command("favorite"))
+async def favorite(message: Message):
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            icon_custom_emoji_id="5235579393115438657",
+        )
+    except TelegramAPIError:
+        await message.answer("Could not update the topic.")
+```
+
+Try `/favorite` in a topic. It replaces the icon without pinning the chat or changing the stored history. To pick another icon, inspect the stickers returned by `await bot.get_forum_topic_icon_stickers()` and use a sticker’s `custom_emoji_id`.
 
 ![Renaming and favorites](../images/project_threads_llm/rename_and_favorite.png)

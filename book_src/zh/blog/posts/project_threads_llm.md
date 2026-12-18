@@ -40,9 +40,9 @@ Memory: 9976MiB / 31825MiB
 
 ## 启用话题 {: id="enable" }
 
-打开 **@BotFather 小程序**，选中机器人，进入 **Bot Settings → Threads Settings**。第一个开关用于启用话题。第二个开关关闭时，Telegram 自动创建话题，打开时则由机器人管理。本例需要打开两个开关。
+打开 **@BotFather 小程序**，选择机器人，进入 **Bot Settings → Threads Settings**。打开 **Threaded Mode**。如果希望由机器人管理话题，再打开 **Disallow users to create new threads**。截图中的 **Sidebar Mode** 保持关闭。
 
-![启用话题](../images/project_threads_llm/botfather_enable_threads.png)
+![BotFather · Threads Settings](../images/project_threads_llm/threads_settings.png)
 
 !!! warning "Threaded Mode 下的购买手续费"
     本文写作时，BotFather 提示在该模式下购买商品需额外支付 15% 的手续费。如果机器人没有涉及 Telegram Stars 的购买交易，就不会产生这笔费用。接入支付前，请通过开关下方的链接核对最新条款。
@@ -330,13 +330,13 @@ from aiogram.exceptions import TelegramRetryAfter
 from ..text_utils import trim_text_smart
 
 
-async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict]):
+async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict], temperature: float = 0.7):
     draft_id = randint(1, 100_000_000)
     loop = asyncio.get_running_loop()
     next_update = 0.0
     interval = 0.7
     text = ""
-    stream = await llm_client.generate_response(messages=messages, stream=True)
+    stream = await llm_client.generate_response(messages=messages, stream=True, temperature=temperature)
     async for delta in stream:
         text += delta
         if len(text) > 4000:
@@ -577,18 +577,175 @@ def get_routers() -> list[Router]:
 
 ## 角色选择 {: id="personas" }
 
-为每个角色准备一条系统提示。用内联按钮展示选项，通过 `ChoosePromptFactory` 编码用户选择，并保存到该话题的状态中。先处理回调，再处理普通文本。发送请求时，把选中的系统消息放在历史记录之前。
+试着问问草为什么是绿色的。助手会解释叶绿素的作用，故事家可能会告诉你，小矮人每天夜里都会给草叶刷上绿漆。第二个角色会故意编造答案。每个话题都可以单独选择角色。
+
+![请选择对话风格。](../images/zh/project_threads_llm/persona_dark.png#only-dark)
+![请选择对话风格。](../images/zh/project_threads_llm/persona_light.png#only-light)
+
+在 `__main__.py` 中从 `aiogram.fsm.strategy` 导入 `FSMStrategy`，创建调度器时传入 `fsm_strategy=FSMStrategy.USER_IN_TOPIC`。处理 `/new` 时收到的状态属于 General。需要用新话题的 ID 创建独立的状态上下文，这样在一个话题里选择角色就不会影响其他话题。用下面的代码替换原来的 `new_chat` 处理器，放在普通文本处理器之前。
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters.callback_data import CallbackData
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.base import StorageKey
+from aiogram.types import CallbackQuery
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+
+class NewChatFlow(StatesGroup):
+    choosing_persona = State()
+
+
+class ChoosePromptFactory(CallbackData, prefix="prompt_style"):
+    style: str
+
+
+prompts = {
+    "default": {"name": "助手", "temperature": 0.1,
+                "prompt": "简明准确地回答问题。如果不确定，请说明。"},
+    "liar": {"name": "故事家", "temperature": 1.4,
+             "prompt": "请按照虚构世界的规则编一个有趣的解释。"},
+}
+
+
+def make_prompt_keyboard():
+    builder = InlineKeyboardBuilder()
+    for key, preset in prompts.items():
+        builder.button(text=preset["name"], callback_data=ChoosePromptFactory(style=key))
+    return builder.adjust(1).as_markup()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message, state: FSMContext):
+    bot = message.bot
+    user = message.from_user.id
+    topic = await bot.create_forum_topic(chat_id=message.chat.id, name="新对话")
+    thread = topic.message_thread_id
+    await store.create(user, thread)
+    key = StorageKey(bot_id=bot.id, chat_id=message.chat.id, user_id=user, thread_id=thread)
+    topic_state = FSMContext(storage=state.storage, key=key)
+    await topic_state.set_state(NewChatFlow.choosing_persona)
+    await bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread,
+        text="请选择对话风格。", reply_markup=make_prompt_keyboard(),
+    )
+
+
+@router.callback_query(NewChatFlow.choosing_persona, ChoosePromptFactory.filter())
+async def select_style(callback: CallbackQuery, callback_data: ChoosePromptFactory,
+                       state: FSMContext):
+    user = callback.from_user.id
+    thread = callback.message.message_thread_id
+    chat = await store.get(user, thread)
+    preset = prompts.get(callback_data.style)
+    if chat is None or preset is None:
+        await callback.answer("请用 /new 新建话题。", show_alert=True)
+        return
+    chat.meta.prompt_key = callback_data.style
+    chat.meta.temperature = preset["temperature"]
+    await store.update(user, thread, chat)
+    await state.clear()
+    await callback.answer()
+    await callback.message.edit_text(f"已选择 {preset['name']}")
+
+
+@router.message(NewChatFlow.choosing_persona, F.text)
+async def wait_for_style(message: Message):
+    await message.answer("请选择对话风格。")
+```
+
+在 `in_topic` 中替换从定义 `prompt` 到调用 `stream_reply` 的代码。按钮只传递一个短键名。机器人根据它查找提示词和温度，选择完成后移除键盘。保留下方保存回答的代码。
+
+```python
+prompt = {"role": "system", "content": prompts[chat.meta.prompt_key]["prompt"]}
+history = [m.to_call_dict() for m in chat.messages]
+reply = await stream_reply(
+    message, llm_client, [prompt, *history, question.to_call_dict()],
+    temperature=chat.meta.temperature,
+)
+```
 
 ![type:video](../images/project_threads_llm/personas_demo.mp4)
 
 ## 生成话题标题 {: id="title" }
 
-收到第一条消息时，在后台启动 `update_topic_title`。要求模型生成不带格式且最多 128 个字符的标题。去掉首尾空白，确认结果非空，再用同一聊天和话题的 ID 调用 `edit_forum_topic`。
+如果每个话题都叫“新对话”，以后就很难找到想看的内容。第一次回答结束后，单独发起一次请求，让模型根据最初的问题拟定标题。这样标题不会进入聊天记录。请求失败时保留原名。
+
+```python title="src/bot/handlers/conversations.py"
+import asyncio
+import logging
+
+from aiogram.exceptions import TelegramAPIError
+
+title_tasks = set()
+
+
+async def update_topic_title(message: Message, llm_client: LLMClient):
+    try:
+        result = await llm_client.generate_response(
+            model="local", stream=False, temperature=0.2,
+            messages=[
+                {"role": "system", "content": "根据用户的问题拟一个简短的中文标题。只返回一行纯文本，不带引号，不超过 128 个字符。"},
+                {"role": "user", "content": message.text},
+            ],
+        )
+        title = " ".join(result.split())[:128].strip()
+        if title:
+            await message.bot.edit_forum_topic(
+                chat_id=message.chat.id,
+                message_thread_id=message.message_thread_id,
+                name=title,
+            )
+    except Exception:
+        logging.exception("Could not generate topic title")
+```
+
+把以下代码放在 `in_topic` 的 `if reply:` 块内，紧跟在 `await store.update(...)` 后。第一轮问答结束时，记录中只有两条消息。保留后台任务的引用，直到任务完成。
+
+```python
+if chat.is_chat_start:
+    task = asyncio.create_task(update_topic_title(message, llm_client))
+    title_tasks.add(task)
+    task.add_done_callback(title_tasks.discard)
+```
 
 ![生成话题标题](../images/project_threads_llm/topic_auto_rename.png)
 
 ## 重命名和收藏 {: id="favorite" }
 
-用 `/rename_topic 新标题` 替换自动生成的名称。修改前检查 `command.args`。`/favorite` 通过 `icon_custom_emoji_id` 更改图标。这两个命令都应在向模型转发文本的处理函数之前注册。
+将这些处理器注册在 `in_topic` 之前，以免把命令当成问题发给模型。请等自动命名完成后再用 `/rename_topic`，否则后台任务可能覆盖手动设置的名称。
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters import CommandObject
+
+
+@router.message(F.message_thread_id, Command("rename_topic"))
+async def rename_topic(message: Message, command: CommandObject):
+    name = (command.args or "").strip()
+    if not 1 <= len(name) <= 128:
+        await message.answer("/rename_topic 京都之旅")
+        return
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            name=name,
+        )
+    except TelegramAPIError:
+        await message.answer("无法更新话题。")
+
+
+@router.message(F.message_thread_id, Command("favorite"))
+async def favorite(message: Message):
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            icon_custom_emoji_id="5235579393115438657",
+        )
+    except TelegramAPIError:
+        await message.answer("无法更新话题。")
+```
+
+发送 `/favorite` 会更换话题图标，不会置顶聊天或改动聊天记录。若要选择其他图标，请调用 `await bot.get_forum_topic_icon_stickers()`，使用返回列表中目标贴纸的 `custom_emoji_id`。
 
 ![重命名和收藏](../images/project_threads_llm/rename_and_favorite.png)

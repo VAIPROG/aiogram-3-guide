@@ -40,9 +40,9 @@ Memory: 9976MiB / 31825MiB
 
 ## Як увімкнути теми {: id="enable" }
 
-Відкрийте **мінізастосунок @BotFather**, виберіть бота й перейдіть до **Bot Settings → Threads Settings**. Перший перемикач вмикає теми. Якщо другий вимкнено, теми створює Telegram, а якщо ввімкнено, ними керує бот. Для нашого прикладу ввімкніть обидва.
+Відкрийте **мінізастосунок @BotFather**, виберіть бота й перейдіть до **Bot Settings → Threads Settings**. Увімкніть **Threaded Mode**. Щоб темами керував бот, увімкніть **Disallow users to create new threads**. На знімках **Sidebar Mode** вимкнено.
 
-![Як увімкнути теми](../images/project_threads_llm/botfather_enable_threads.png)
+![BotFather · Threads Settings](../images/project_threads_llm/threads_settings.png)
 
 !!! warning "Покупки в режимі Threaded Mode"
     На час написання статті BotFather попереджав про додаткову комісію 15% за покупки в цьому режимі. Якщо в боті немає покупок за Telegram Stars, додаткової плати немає. Перед підключенням платежів звірте умови за посиланням під перемикачами.
@@ -330,13 +330,13 @@ from aiogram.exceptions import TelegramRetryAfter
 from ..text_utils import trim_text_smart
 
 
-async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict]):
+async def stream_reply(message: Message, llm_client: LLMClient, messages: list[dict], temperature: float = 0.7):
     draft_id = randint(1, 100_000_000)
     loop = asyncio.get_running_loop()
     next_update = 0.0
     interval = 0.7
     text = ""
-    stream = await llm_client.generate_response(messages=messages, stream=True)
+    stream = await llm_client.generate_response(messages=messages, stream=True, temperature=temperature)
     async for delta in stream:
         text += delta
         if len(text) > 4000:
@@ -577,18 +577,175 @@ def get_routers() -> list[Router]:
 
 ## Ролі співрозмовника {: id="personas" }
 
-Задайте кожній ролі системну інструкцію. Покажіть варіанти на інлайн-кнопках і закодуйте вибір через `ChoosePromptFactory`. Збережіть його у стані теми. Обробіть callback перед загальним обробником тексту й поставте системну інструкцію перед історією в запиті до моделі.
+Запитайте, чому трава зелена. Помічник пояснить роль хлорофілу, а оповідач може розповісти, як гноми вночі фарбують кожну травинку. Вибір зберігаємо окремо для кожної теми. Другий персонаж навмисно вигадує відповіді.
+
+![Виберіть стиль розмови.](../images/uk/project_threads_llm/persona_dark.png#only-dark)
+![Виберіть стиль розмови.](../images/uk/project_threads_llm/persona_light.png#only-light)
+
+У `__main__.py` імпортуйте `FSMStrategy` з `aiogram.fsm.strategy` і передайте диспетчеру `fsm_strategy=FSMStrategy.USER_IN_TOPIC`. Стан, який отримує обробник `/new`, належить General. Для створеної теми потрібен окремий контекст із її ідентифікатором. Тоді вибір в одній темі не змінюватиме іншу. Замініть попередній обробник `new_chat` цим кодом перед обробниками тексту.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters.callback_data import CallbackData
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.base import StorageKey
+from aiogram.types import CallbackQuery
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+
+class NewChatFlow(StatesGroup):
+    choosing_persona = State()
+
+
+class ChoosePromptFactory(CallbackData, prefix="prompt_style"):
+    style: str
+
+
+prompts = {
+    "default": {"name": "Помічник", "temperature": 0.1,
+                "prompt": "Відповідай точно й стисло. Якщо не знаєш відповіді, скажи про це."},
+    "liar": {"name": "Оповідач", "temperature": 1.4,
+             "prompt": "Вигадай кумедне пояснення за законами уявного світу."},
+}
+
+
+def make_prompt_keyboard():
+    builder = InlineKeyboardBuilder()
+    for key, preset in prompts.items():
+        builder.button(text=preset["name"], callback_data=ChoosePromptFactory(style=key))
+    return builder.adjust(1).as_markup()
+
+
+@router.message(F.message_thread_id.is_(None), Command("new"))
+async def new_chat(message: Message, state: FSMContext):
+    bot = message.bot
+    user = message.from_user.id
+    topic = await bot.create_forum_topic(chat_id=message.chat.id, name="Нова розмова")
+    thread = topic.message_thread_id
+    await store.create(user, thread)
+    key = StorageKey(bot_id=bot.id, chat_id=message.chat.id, user_id=user, thread_id=thread)
+    topic_state = FSMContext(storage=state.storage, key=key)
+    await topic_state.set_state(NewChatFlow.choosing_persona)
+    await bot.send_message(
+        chat_id=message.chat.id, message_thread_id=thread,
+        text="Виберіть стиль розмови.", reply_markup=make_prompt_keyboard(),
+    )
+
+
+@router.callback_query(NewChatFlow.choosing_persona, ChoosePromptFactory.filter())
+async def select_style(callback: CallbackQuery, callback_data: ChoosePromptFactory,
+                       state: FSMContext):
+    user = callback.from_user.id
+    thread = callback.message.message_thread_id
+    chat = await store.get(user, thread)
+    preset = prompts.get(callback_data.style)
+    if chat is None or preset is None:
+        await callback.answer("Створіть нову тему за допомогою /new.", show_alert=True)
+        return
+    chat.meta.prompt_key = callback_data.style
+    chat.meta.temperature = preset["temperature"]
+    await store.update(user, thread, chat)
+    await state.clear()
+    await callback.answer()
+    await callback.message.edit_text(f"Стиль розмови. {preset['name']}")
+
+
+@router.message(NewChatFlow.choosing_persona, F.text)
+async def wait_for_style(message: Message):
+    await message.answer("Виберіть стиль розмови.")
+```
+
+У функції `in_topic` замініть рядки від `prompt` до виклику `stream_reply` включно. Кнопка передає короткий ключ. За ним бот знаходить інструкцію й температуру, а після вибору прибирає клавіатуру. Залиште код збереження відповіді.
+
+```python
+prompt = {"role": "system", "content": prompts[chat.meta.prompt_key]["prompt"]}
+history = [m.to_call_dict() for m in chat.messages]
+reply = await stream_reply(
+    message, llm_client, [prompt, *history, question.to_call_dict()],
+    temperature=chat.meta.temperature,
+)
+```
 
 ![type:video](../images/project_threads_llm/personas_demo.mp4)
 
 ## Назва розмови {: id="title" }
 
-Після першого повідомлення запустіть `update_topic_title` у фоновому режимі. Попросіть назву без форматування до 128 символів. Приберіть зайві пробіли, перевірте, чи результат непорожній, і викличте `edit_forum_topic` з тими самими ідентифікаторами чату й теми.
+Коли всі теми називаються «Нова розмова», знайти потрібну важко. Після першої відповіді попросимо модель дібрати назву за початковим запитанням. Окремий запит не потрапить до історії. Якщо він не вдасться, залишиться початкова назва.
+
+```python title="src/bot/handlers/conversations.py"
+import asyncio
+import logging
+
+from aiogram.exceptions import TelegramAPIError
+
+title_tasks = set()
+
+
+async def update_topic_title(message: Message, llm_client: LLMClient):
+    try:
+        result = await llm_client.generate_response(
+            model="local", stream=False, temperature=0.2,
+            messages=[
+                {"role": "system", "content": "Добери стислу українську назву за запитом користувача. Поверни один рядок до 128 символів без лапок і форматування."},
+                {"role": "user", "content": message.text},
+            ],
+        )
+        title = " ".join(result.split())[:128].strip()
+        if title:
+            await message.bot.edit_forum_topic(
+                chat_id=message.chat.id,
+                message_thread_id=message.message_thread_id,
+                name=title,
+            )
+    except Exception:
+        logging.exception("Could not generate topic title")
+```
+
+Вставте цей код у блок `if reply:` одразу після `await store.update(...)` у функції `in_topic`. Після першого обміну в історії два повідомлення. Зберігайте посилання на фонове завдання до його завершення.
+
+```python
+if chat.is_chat_start:
+    task = asyncio.create_task(update_topic_title(message, llm_client))
+    title_tasks.add(task)
+    task.add_done_callback(title_tasks.discard)
+```
 
 ![Назва розмови](../images/project_threads_llm/topic_auto_rename.png)
 
 ## Перейменування й обране {: id="favorite" }
 
-Команда `/rename_topic Нова назва` замінює згенеровану назву. Перед зміною перевірте `command.args`. Команда `/favorite` змінює піктограму через `icon_custom_emoji_id`. Зареєструйте обидві команди перед обробником запитів до моделі.
+Зареєструйте обробники перед `in_topic`, щоб команди не потрапили до моделі як запитання. Перш ніж надсилати `/rename_topic`, дочекайтеся завершення автоматичного перейменування, інакше фонове завдання може перезаписати вашу назву.
+
+```python title="src/bot/handlers/conversations.py"
+from aiogram.filters import CommandObject
+
+
+@router.message(F.message_thread_id, Command("rename_topic"))
+async def rename_topic(message: Message, command: CommandObject):
+    name = (command.args or "").strip()
+    if not 1 <= len(name) <= 128:
+        await message.answer("/rename_topic Подорож до Кіото")
+        return
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            name=name,
+        )
+    except TelegramAPIError:
+        await message.answer("Не вдалося оновити тему.")
+
+
+@router.message(F.message_thread_id, Command("favorite"))
+async def favorite(message: Message):
+    try:
+        await message.bot.edit_forum_topic(
+            chat_id=message.chat.id, message_thread_id=message.message_thread_id,
+            icon_custom_emoji_id="5235579393115438657",
+        )
+    except TelegramAPIError:
+        await message.answer("Не вдалося оновити тему.")
+```
+
+Команда `/favorite` змінює піктограму теми. Історія зберігається, а чат залишається на своєму місці. Щоб вибрати іншу піктограму, викличте `await bot.get_forum_topic_icon_stickers()` і візьміть `custom_emoji_id` потрібного стікера.
 
 ![Перейменування й обране](../images/project_threads_llm/rename_and_favorite.png)
