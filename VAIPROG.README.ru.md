@@ -14,9 +14,9 @@
 
 | Язык | Медиафайлы | В папке языка | Проверить общие |
 |---|---:|---:|---:|
-| [English](book_src/en/) | 97 | 37 | 60 |
-| [Українська](book_src/uk/) | 96 | 10 | 86 |
-| [简体中文](book_src/zh/) | 96 | 10 | 86 |
+| [English](book_src/en/) | 97 | 39 | 58 |
+| [Українська](book_src/uk/) | 96 | 12 | 84 |
+| [简体中文](book_src/zh/) | 96 | 12 | 84 |
 
 Ещё 6 снимков Telegram Desktop показывают [выбор роли](https://vai-rice.space/aiogram-3-guide/en/blog/2026/02/topics-and-llm/#personas) после команды `/new` в обеих темах оформления.
 

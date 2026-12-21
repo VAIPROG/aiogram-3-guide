@@ -28,10 +28,33 @@ async def current_time(message: Message):
     await message.answer(datetime.now().strftime("%H:%M"))
 ```
 
-![Date and time](../images/messages_text/date_and_time_dark.png#only-dark){ loading=lazy }
-![Date and time](../images/messages_text/date_and_time_light.png#only-light){ loading=lazy }
+![Date and time](../images/en/messages/date_and_time_dark.png#only-dark){ loading=lazy }
+![Date and time](../images/en/messages/date_and_time_light.png#only-light){ loading=lazy }
 
-Stack two decorators on one function for OR. For case-insensitive matching use `F.text.casefold() == "date"`. Filters separated by commas mean AND, so `@router.message(F.text, F.chat.id == 123456)` accepts text only from that chat.
+The bot uses the clock and time zone of the machine running it. Try sending `date` instead of `Date`. The equality test is case-sensitive. To accept either spelling, replace the date handler above with this one. Stacking decorators gives you an OR condition.
+
+```python
+@router.message(F.text == "Date")
+@router.message(F.text == "date")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+To accept `DATE` and mixed case too, use `F.text.casefold() == "date"` or a regular expression. The flag `(?i)` ignores case. The anchors keep `update` from matching.
+
+```python
+@router.message(F.text.regexp(r"(?i)^date$"))
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+Filters separated by commas must all pass. This handler accepts text only from chat `123456`. Replace the ID with yours and register it after more specific handlers.
+
+```python
+@router.message(F.text, F.chat.id == 123456)
+async def text_from_one_chat(message: Message):
+    await message.answer(message.text, parse_mode=None)
+```
 
 ## Commands {: id="commands" }
 
@@ -363,50 +386,48 @@ async def cmd_advanced_formatting(message: Message):
 Let's imagine that a bot needs to receive formatted text from a user and add something of its own, such as a timestamp. We'll write a simple code snippet:
 
 ```python
-# New import!
 from datetime import datetime
+from aiogram import html
 
 @router.message(F.text)
 async def echo_with_time(message: Message):
-    # Get the current time in the local PC timezone
     time_now = datetime.now().strftime('%H:%M')
-    # Create underlined text
     added_text = html.underline(f"Created at {time_now}")
-    # Send a new message with the added text
     await message.answer(f"{message.text}\n\n{added_text}", parse_mode="HTML")
 ```
 
 ![Added text (unsuccessful attempt)](../images/en/messages/keep_formatting_bad.png)
 
-Hmm, something went wrong. 
-Why did the formatting of the original message get messed up? 
-This happens because `message.text` returns plain text without any formatting. 
-To get the text in the desired format, 
-let's use alternative properties: `message.html_text` or `message.md_text`. 
-For now, we'll use the first option. 
-Let's replace `message.text` with `message.html_text` in the example above, 
-and we'll get the correct result:
+The first reply loses the original formatting because `message.text` contains plain text. If the user types `<b>` or `&`, inserting it directly into HTML can also change the result or cause a parsing error. Replace the handler with the version below. `message.html_text` reconstructs the formatting and escapes literal markup. For MarkdownV2 use `message.md_text` with the matching parse mode and format the timestamp in MarkdownV2 too.
+
+```python
+@router.message(F.text)
+async def echo_with_time(message: Message):
+    time_now = datetime.now().strftime('%H:%M')
+    added_text = html.underline(f"Created at {time_now}")
+    await message.answer(f"{message.html_text}\n\n{added_text}", parse_mode="HTML")
+```
 
 ![Added text (success)](../images/en/messages/keep_formatting_good.png)
 
 ## Working with Entities {: id="message-entities" }
 
-Telegram significantly simplifies the life of developers by preprocessing user messages 
-on its side. For example, some entities, like e-mail, phone number, username, etc., can 
-be extracted directly from the [Message](https://core.telegram.org/bots/api#message) object 
-and the `entities` field, which contains an array of 
-[MessageEntity](https://core.telegram.org/bots/api#messageentity) objects, rather than 
-using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression). 
-As an example, let's write a handler that extracts a link, e-mail, 
-and monospaced text from a message (one of each).
+Telegram marks parts of a [message](https://core.telegram.org/bots/api#message) with [entities](https://core.telegram.org/bots/api#messageentity). For a visible URL, an email address or inline code, the entity tells you where the text starts and how long it is. A named link (`text_link`) stores the destination in `item.url`. Extracting its text gives you the label.
 
-Here lies an important catch. **Telegram returns not the actual values, but their start position in the text and length**. 
-Telegram measures `offset` and `length` in UTF-16 code units. Python indexes strings by Unicode code point. In `😀abc`, the letter `a` has Telegram offset 2 and Python index 1. Pass the full text to `entity.extract_from(message.text)`.
+!!! info "Why does the API documentation mention UTF-8?"
+    The Bot API sends JSON encoded in UTF-8. By the time the handler runs, Python has decoded it into a string. Python indexes code points, while Telegram counts UTF-16 code units for both `offset` and `length`. Each emoji below occupies two UTF-16 units. The space adds one, so the URL begins at offset 5 in Telegram and index 3 in Python.
 
-The example below demonstrates this best. 
-In the screenshot, the first bot response is the result of naive parsing, 
-while the second is the result of using the `extract_from()` method on the entity. 
-The entire original text is passed to this method:
+```python
+from aiogram.types import MessageEntity
+
+text = "😀🚀 https://example.org"
+url = MessageEntity(type="url", offset=5, length=19)
+assert text.index("https") == 3
+assert text[url.offset:url.offset + url.length] == "tps://example.org"
+assert url.extract_from(text) == "https://example.org"
+```
+
+Pass the entire string to `extract_from()`. The handler keeps the last occurrence of each requested type and shows `<N/A>` for missing values. For media captions, pair `message.caption_entities` with `message.caption`.
 
 ```python
 @router.message(F.text)
@@ -427,7 +448,8 @@ async def extract_data(message: Message):
         "Here's what I found:\n"
         f"URL: {html.quote(data['url'])}\n"
         f"E-mail: {html.quote(data['email'])}\n"
-        f"Code: {html.quote(data['code'])}"
+        f"Code: {html.quote(data['code'])}",
+        parse_mode="HTML",
     )
 ```
 

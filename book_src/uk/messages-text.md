@@ -28,10 +28,33 @@ async def current_time(message: Message):
     await message.answer(datetime.now().strftime("%H:%M"))
 ```
 
-![Дата й час](../images/messages_text/date_and_time_dark.png#only-dark){ loading=lazy }
-![Дата й час](../images/messages_text/date_and_time_light.png#only-light){ loading=lazy }
+![Дата й час](../images/uk/messages/date_and_time_dark.png#only-dark){ loading=lazy }
+![Дата й час](../images/uk/messages/date_and_time_light.png#only-light){ loading=lazy }
 
-Два декоратори над однією функцією означають АБО. Щоб ігнорувати регістр, напишіть `F.text.casefold() == "дата"`. Кома між фільтрами означає І, тому `@router.message(F.text, F.chat.id == 123456)` приймає текст лише з указаного чату.
+Бот показує час за годинником і часовим поясом сервера. Надішліть `дата` замість `Дата`. Перевірка на рівність враховує регістр. Щоб приймати обидва варіанти, замініть попередній обробник дати наведеним нижче. Два декоратори над однією функцією означають «або».
+
+```python
+@router.message(F.text == "Дата")
+@router.message(F.text == "дата")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+Для `ДАТА` та змішаного регістру підійде `F.text.casefold() == "дата"` або регулярний вираз. Прапорець `(?i)` вимикає перевірку регістру, а завдяки прив’язці до початку й кінця рядка фраза `яка дата` не пройде.
+
+```python
+@router.message(F.text.regexp(r"(?i)^дата$"))
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+Фільтри через кому мають спрацювати одночасно. Цей обробник приймає текст лише з чату `123456`. Підставте свій ідентифікатор і зареєструйте обробник після тих, у яких умови вужчі.
+
+```python
+@router.message(F.text, F.chat.id == 123456)
+async def text_from_one_chat(message: Message):
+    await message.answer(message.text, parse_mode=None)
+```
 
 ## Команди {: id="commands" }
 
@@ -357,43 +380,48 @@ async def cmd_advanced_formatting(message: Message):
 своє, наприклад, мітку часу. Напишемо простий код:
 
 ```python
-# новий імпорт!
 from datetime import datetime
+from aiogram import html
 
 @router.message(F.text)
 async def echo_with_time(message: Message):
-    # Отримуємо поточний час у часовому поясі ПК
     time_now = datetime.now().strftime('%H:%M')
-    # Створюємо підкреслений текст
-    added_text = html.underline(f"Створено в {time_now}")
-    # Відправляємо нове повідомлення з доданим текстом
+    added_text = html.underline(f"Створено о {time_now}")
     await message.answer(f"{message.text}\n\n{added_text}", parse_mode="HTML")
 ```
 
 ![Доданий текст (невдала спроба)](../images/ru/messages/keep_formatting_bad.png)
 
-Гм, щось пішло не так, чому збилось форматування вихідного повідомлення? 
-Це відбувається тому, що `message.text` повертає просто текст, без будь-яких оформлень. 
-Щоб отримати текст у потрібному форматуванні, скористаємось альтернативними властивостями: 
-`message.html_text` або `message.md_text`. Сейчас нам потрібен перший варіант. Замінюємо у прикладі 
-вище `message.text` на `message.html_text` і отримуємо коректний результат:
+У першій відповіді зникло форматування, бо `message.text` містить звичайний текст. Якщо вставити введені користувачем `<b>` чи `&` безпосередньо в HTML, Telegram може змінити вигляд повідомлення або повернути помилку. Замініть обробник наведеним нижче. Властивість `message.html_text` відновлює форматування й екранує службові символи. Для MarkdownV2 використайте `message.md_text`, виберіть відповідний режим і оформте позначку часу в MarkdownV2.
+
+```python
+@router.message(F.text)
+async def echo_with_time(message: Message):
+    time_now = datetime.now().strftime('%H:%M')
+    added_text = html.underline(f"Створено о {time_now}")
+    await message.answer(f"{message.html_text}\n\n{added_text}", parse_mode="HTML")
+```
 
 ![Доданий текст (успіх)](../images/ru/messages/keep_formatting_good.png)
 
 ## Робота з entities {: id="message-entities" }
 
-Telegram сильно спрощує життя розробникам, виконуючи попередню обробку повідомлень користувачів на своєму боці. 
-Наприклад, деякі сутності, типу e-mail, номера телефону, імені користувача та ін. можна не доставати 
-[регулярними виразами](https://uk.wikipedia.org/wiki/Регулярні_вирази), а витягнути 
-прямо з об'єкту [Message](https://core.telegram.org/bots/api#message) та поля 
-`entities`, що містить масив об'єктів типу 
-[MessageEntity](https://core.telegram.org/bots/api#messageentity). Як приклад напишемо 
-хендлер, який витягує посилання, e-mail та моноширинний текст зі повідомлення (по одній штуці).  
-Тут криється важливий підводний камінь. **Telegram повертає не самі значення, а їх початок у тексті та довжину**. 
-Telegram вимірює `offset` і `length` у кодових одиницях UTF-16, а Python індексує рядки за кодовими точками Unicode. У рядку `😀abc` літера `a` має зміщення 2 у Telegram та індекс 1 у Python. Передайте весь текст у `entity.extract_from(message.text)`.
+Telegram позначає фрагменти [повідомлення](https://core.telegram.org/bots/api#message) об’єктами [MessageEntity](https://core.telegram.org/bots/api#messageentity). Для видимої URL-адреси, електронної адреси чи рядкового коду такий об’єкт містить початкову позицію й довжину фрагмента. Для посилання з підписом (`text_link`) адреса зберігається в `item.url`, а з тексту ви дістанете підпис.
 
-Найкраще це демонструє приклад нижче. На скриншоті перша відповідь бота є результатом парсингу «в лоб», 
-а друга — результат застосування аіограмного методу `extract_from()` над entity. На вхід йому передається весь вихідний текст:
+!!! info "Чому в документації згадано UTF-8?"
+    Bot API передає JSON у кодуванні UTF-8. До обробника потрапляє вже декодований рядок Python. Python рахує кодові точки Unicode, а Telegram вимірює `offset` і `length` у кодових одиницях UTF-16. Кожен із двох емодзі нижче займає дві одиниці UTF-16, пробіл додає ще одну. Тому початок посилання в Telegram має зміщення 5, а в Python індекс 3.
+
+```python
+from aiogram.types import MessageEntity
+
+text = "😀🚀 https://example.org"
+url = MessageEntity(type="url", offset=5, length=19)
+assert text.index("https") == 3
+assert text[url.offset:url.offset + url.length] == "tps://example.org"
+assert url.extract_from(text) == "https://example.org"
+```
+
+Передайте в `extract_from()` увесь рядок. Обробник зберігає останній знайдений фрагмент кожного типу. Якщо фрагмента немає, побачите `<N/A>`. Для підписів до медіа використовуйте `message.caption_entities` разом із `message.caption`.
 
 ```python
 @router.message(F.text)
@@ -414,7 +442,8 @@ async def extract_data(message: Message):
         "Ось що я знайшов:\n"
         f"URL: {html.quote(data['url'])}\n"
         f"E-mail: {html.quote(data['email'])}\n"
-        f"Пароль: {html.quote(data['code'])}"
+        f"Код: {html.quote(data['code'])}",
+        parse_mode="HTML",
     )
 ```
 

@@ -28,10 +28,33 @@ async def current_time(message: Message):
     await message.answer(datetime.now().strftime("%H:%M"))
 ```
 
-![日期与时间](../images/messages_text/date_and_time_dark.png#only-dark){ loading=lazy }
-![日期与时间](../images/messages_text/date_and_time_light.png#only-light){ loading=lazy }
+![日期与时间](../images/zh/messages/date_and_time_dark.png#only-dark){ loading=lazy }
+![日期与时间](../images/zh/messages/date_and_time_light.png#only-light){ loading=lazy }
 
-同一函数上的多个装饰器表示“或”。匹配英文时可用 `F.text.casefold() == "date"` 忽略大小写。同一装饰器内用逗号分隔的过滤条件表示“且”，因此 `@router.message(F.text, F.chat.id == 123456)` 只接收该聊天中的文本。
+机器人使用运行它的服务器的时钟和时区。如果希望用户输入“日期”或英文 `date` 都能收到回复，可以用下面的处理器替换原来的日期处理器。同一个函数上的两个装饰器表示“或”，满足任意一个条件即可。
+
+```python
+@router.message(F.text == "日期")
+@router.message(F.text == "date")
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+如果还想接受 `Date`、`DATE` 等写法，可以把第二个条件换成 `F.text.casefold() == "date"`。下面展示只匹配英文的正则表达式写法。`(?i)` 表示忽略大小写，首尾的锚点可以防止 `update` 这样的单词也被匹配。
+
+```python
+@router.message(F.text.regexp(r"(?i)^date$"))
+async def current_date(message: Message):
+    await message.answer(datetime.now().strftime("%d.%m.%Y"))
+```
+
+同一个装饰器中用逗号分隔的条件必须同时成立。这个处理器只接收来自聊天 `123456` 的文本。请换成自己的聊天 ID，并把它注册在条件更具体的处理器之后。
+
+```python
+@router.message(F.text, F.chat.id == 123456)
+async def text_from_one_chat(message: Message):
+    await message.answer(message.text, parse_mode=None)
+```
 
 ## 命令 {: id="commands" }
 
@@ -354,40 +377,48 @@ async def cmd_advanced_formatting(message: Message):
 让我们编写一些简单的代码：
 
 ```python
-# 新导入！
 from datetime import datetime
+from aiogram import html
 
 @router.message(F.text)
 async def echo_with_time(message: Message):
-    # 获取当前时间（本地时区）
     time_now = datetime.now().strftime('%H:%M')
-    # 创建带下划线的文本
-    added_text = html.underline(f"Created at {time_now}")
-    # 发送带有添加文本的新消息
+    added_text = html.underline(f"创建于 {time_now}")
     await message.answer(f"{message.text}\n\n{added_text}", parse_mode="HTML")
 ```
 
 ![添加的文本（失败的尝试）](../images/ru/messages/keep_formatting_bad.png)
 
-嗯，出了问题，为什么原始消息的格式坏了？
-这是因为 `message.text` 返回纯文本，没有任何格式。要获得所需格式的文本，
-我们将使用替代属性：`message.html_text` 或 `message.md_text`。现在我们需要第一个。
-在上面的示例中将 `message.text` 替换为 `message.html_text`，我们得到正确的结果：
+第一条回复丢失了原有格式，因为 `message.text` 只包含纯文本。直接把用户输入的 `<b>` 或 `&` 插入 HTML 还可能改变显示效果或引发解析错误。请用下面的版本替换原来的处理器。`message.html_text` 会还原格式并转义用户输入的特殊字符。使用 MarkdownV2 时，请改用 `message.md_text`，选择相应的解析模式，并用 MarkdownV2 设置时间戳的格式。
+
+```python
+@router.message(F.text)
+async def echo_with_time(message: Message):
+    time_now = datetime.now().strftime('%H:%M')
+    added_text = html.underline(f"创建于 {time_now}")
+    await message.answer(f"{message.html_text}\n\n{added_text}", parse_mode="HTML")
+```
 
 ![添加的文本（成功）](../images/ru/messages/keep_formatting_good.png)
 
 ## 处理 entities {: id="message-entities" }
 
-Telegram 大大简化了开发人员的生活，在其一方对用户消息进行预处理。例如，
-某些实体，如电子邮件、电话号码、用户名等，可以不用 [正则表达式](https://zh.wikipedia.org/wiki/正则表达式)
-提取，而可以直接从对象 [Message](https://core.telegram.org/bots/api#message) 和
-`entities` 字段中提取，该字段包含 [MessageEntity](https://core.telegram.org/bots/api#messageentity)
-类型对象的数组。作为例子，让我们编写一个处理程序，从消息中提取链接、电子邮件和等宽文本（每个一个）。
-这里隐藏着一个重要的陷阱。**Telegram 返回的不是值本身，而是它们在文本中的开始和长度**。
-Telegram 的 `offset` 和 `length` 以 UTF-16 代码单元为单位，Python 则按 Unicode 码点索引字符串。在 `😀abc` 中，字母 `a` 在 Telegram 中的偏移量为 2，在 Python 中的索引为 1。请把完整文本传给 `entity.extract_from(message.text)`。
+Telegram 用 [MessageEntity](https://core.telegram.org/bots/api#messageentity) 标记[消息](https://core.telegram.org/bots/api#message)中的文本片段。对于直接显示的网址、电子邮件地址和行内代码，实体会标明起始位置和长度。对于带有显示文字的链接（`text_link`），目标地址保存在 `item.url` 中，从正文中提取到的是链接的显示文字。
 
-下面的例子最好地演示了这一点。在屏幕截图中，机器人的第一条回复是"粗暴"解析的结果，
-第二条是应用 aiogram 方法 `extract_from()` 到实体的结果。为其传递整个原始文本：
+!!! info "为什么文档中还提到了 UTF-8？"
+    Bot API 使用 UTF-8 编码传输 JSON。处理器收到的文本已经解码为 Python 字符串。Python 按 Unicode 码点索引字符串，Telegram 则用 UTF-16 代码单元计算 `offset` 和 `length`。下面两个表情符号各占两个 UTF-16 代码单元，空格再占一个。因此网址在 Telegram 中的偏移量是 5，在 Python 中的索引是 3。
+
+```python
+from aiogram.types import MessageEntity
+
+text = "😀🚀 https://example.org"
+url = MessageEntity(type="url", offset=5, length=19)
+assert text.index("https") == 3
+assert text[url.offset:url.offset + url.length] == "tps://example.org"
+assert url.extract_from(text) == "https://example.org"
+```
+
+调用 `extract_from()` 时传入完整字符串。下面的处理器会保留每种类型最后一次出现的内容，缺失的项显示为 `<N/A>`。提取媒体说明中的实体时，请配合使用 `message.caption_entities` 和 `message.caption`。
 
 ```python
 @router.message(F.text)
@@ -408,7 +439,8 @@ async def extract_data(message: Message):
         "我找到了以下内容：\n"
         f"URL: {html.quote(data['url'])}\n"
         f"E-mail: {html.quote(data['email'])}\n"
-        f"密码：{html.quote(data['code'])}"
+        f"代码：{html.quote(data['code'])}",
+        parse_mode="HTML",
     )
 ```
 

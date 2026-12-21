@@ -341,7 +341,7 @@ async def extract_data(message: Message):
         "这是我找到的：\n"
         f"URL：{html.quote(data['url'])}\n"
         f"电子邮件：{html.quote(data['email'])}\n"
-        f"密码：{html.quote(data['code'])}"
+        f"代码：{html.quote(data['code'])}"
     )
 
 
