@@ -768,20 +768,31 @@ async def cmd_send_rich_media(
 
 从 Bot API 10.2 起，`tg://photo`、`tg://video` 或 `tg://audio` 链接中的标识符必须与 `media` 中的条目一致。可用 1 至 64 个英文字母、数字、连字符或下划线。复用文件时，把 `FSInputFile(...)` 换成同一个机器人取得的 `file_id`。
 
-```python
+各语言的示例共用 `code/02_rich_messages/bot/assets` 目录中的文件。在 `rich_media.py` 中按模块所在位置计算路径，这样更换工作目录后也能找到文件。如果把示例复制到其他项目，请将 `ASSETS` 指向自己的目录。保留已有的路由。
+
+```python title="code/zh/02_rich_messages/rich_media.py"
+from pathlib import Path
+from aiogram import Router
+from aiogram.filters import Command
 from aiogram.types import (
-    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+    FSInputFile, InputMediaDocument, InputMediaPhoto, InputRichBlockDocument,
+    InputRichMessage, InputRichMessageMedia, Message, RichBlockCaption,
 )
 
+ASSETS = Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets"
+```
+
+```python
 @router.message(Command("sendrichmediafile"))
 async def send_logo(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://photo?id=logo "Logo")',
+        markdown='![](tg://photo?id=logo "标志")',
         media=[InputRichMessageMedia(
-            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+            id="logo", media=InputMediaPhoto(media=FSInputFile(ASSETS / "logo.png")),
         )],
     ))
 ```
+
 `file_id` 只能由获得它的机器人使用。先给机器人发一张照片，再回复这张照片并发送 `/sendrichmediafileid`。处理函数选取最大尺寸的照片。标记中的链接与[上传示例](#media-attach)相同。
 
 ```python
@@ -798,34 +809,44 @@ async def reuse_photo(message: Message):
     ))
 ```
 
+链接 `tg://photo?id=logo` 指定图片在消息中的位置，`media` 中对应的条目决定从哪里读取文件。同一份模板既能使用本地文件，也能使用公开网址或 Telegram 的 `file_id`。不同机器人可以通过 `file_unique_id` 识别同一个文件，但不能用这个标识符发送文件。详见[上传文件](messages-media.md#uploading-media)。
+
 ### 文档 {: id="media-document" }
 
-本地文档使用 `tg://document`，HTML 则用 `<tg-document>`。使用内容块时，通过 `RichBlockCaption` 在 `InputRichBlockDocument` 上设置说明。
+对于公开文档，直接在 Markdown 中写 `![](https://telegram.org/example/document.zip "版本说明")` 即可。发送本地 PDF 时，在模板中写入 `tg://document?id=notes`，并在附件中设置 `id="notes"`。使用 HTML 时，将 `<tg-document>` 和说明文字一起放在 `<figure>` 中。
 
 ```python
 @router.message(Command("sendrichdoc"))
 async def send_notes(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://document?id=notes "v4.2.0")',
+        markdown='![](tg://document?id=notes "4.2.0 版本说明")',
         media=[InputRichMessageMedia(
             id="notes",
-            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+            media=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
         )],
     ))
 ```
+
 ```html
-<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
-<figcaption>Release notes</figcaption></figure>
+<figure>
+  <tg-document src="https://telegram.org/example/document.zip"></tg-document>
+  <figcaption>4.2.0 版本说明</figcaption>
+</figure>
 ```
+
+使用内容块时，说明文字要放在 `InputRichBlockDocument` 上。Telegram 会忽略内部 `InputMediaDocument` 的说明文字。将文档块直接放进 `blocks` 列表即可，无需匹配标识符。
 
 ```python
-from aiogram.types import InputRichBlockDocument, RichBlockCaption
-
-InputRichBlockDocument(
-    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
-    caption=RichBlockCaption(text="Release notes"),
-)
+@router.message(Command("sendrichdocblocks"))
+async def send_notes_blocks(message: Message):
+    document = InputRichBlockDocument(
+        document=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
+        caption=RichBlockCaption(text="4.2.0 版本说明"),
+    )
+    await message.answer_rich(rich_message=InputRichMessage(blocks=[document]))
 ```
+
+依次发送 `/sendrichdoc` 和 `/sendrichdocblocks`。两条回复应包含同一个 PDF 和相同的说明文字。如果只能看到文件，请检查 `caption` 设置在哪一层。
 
 ## 如何捕获并解析 富消息 {: id="parsing" }
 

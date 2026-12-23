@@ -761,20 +761,31 @@ The top part of the finished message in the screenshot:
 
 Since Bot API 10.2, match the identifier in a `tg://photo`, `tg://video` or `tg://audio` link with an entry in `media`. Use 1–64 letters (A–Z, a–z), digits, hyphens or underscores. To reuse a file, pass a `file_id` from the same bot in place of `FSInputFile(...)`.
 
-```python
+The translated examples share the files in `code/02_rich_messages/bot/assets`. In `rich_media.py`, resolve the path relative to the module so it still works when the working directory changes. If you copy the example elsewhere, point `ASSETS` at your own folder. Keep the existing router.
+
+```python title="code/en/02_rich_messages/rich_media.py"
+from pathlib import Path
+from aiogram import Router
+from aiogram.filters import Command
 from aiogram.types import (
-    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+    FSInputFile, InputMediaDocument, InputMediaPhoto, InputRichBlockDocument,
+    InputRichMessage, InputRichMessageMedia, Message, RichBlockCaption,
 )
 
+ASSETS = Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets"
+```
+
+```python
 @router.message(Command("sendrichmediafile"))
 async def send_logo(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
         markdown='![](tg://photo?id=logo "Logo")',
         media=[InputRichMessageMedia(
-            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+            id="logo", media=InputMediaPhoto(media=FSInputFile(ASSETS / "logo.png")),
         )],
     ))
 ```
+
 A `file_id` belongs to a specific bot. Send a photo to your bot, then reply to that photo with `/sendrichmediafileid`. The handler takes the largest available size from the replied-to message. The link stays the same as in the [upload example](#media-attach).
 
 ```python
@@ -791,34 +802,44 @@ async def reuse_photo(message: Message):
     ))
 ```
 
+The link `tg://photo?id=logo` names a slot in the message. The matching entry in `media` supplies the file. You can use the same template with a local file, a public URL or a Telegram `file_id`. A `file_unique_id` can identify a file across bots, but Telegram won’t accept it for sending. See [Uploading files](messages-media.md#uploading-media).
+
 ### Documents {: id="media-document" }
 
-Use `tg://document` for a local document or `<tg-document>` in HTML. In block mode, set the caption on `InputRichBlockDocument` using `RichBlockCaption`.
+For a public document, use `![](https://telegram.org/example/document.zip "Release notes")` in Markdown. For a local PDF, put `tg://document?id=notes` in the template and use `id="notes"` in the attachment. In HTML, wrap `<tg-document>` and its caption in a `<figure>`.
 
 ```python
 @router.message(Command("sendrichdoc"))
 async def send_notes(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://document?id=notes "v4.2.0")',
+        markdown='![](tg://document?id=notes "Release notes v4.2.0")',
         media=[InputRichMessageMedia(
             id="notes",
-            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+            media=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
         )],
     ))
 ```
+
 ```html
-<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
-<figcaption>Release notes</figcaption></figure>
+<figure>
+  <tg-document src="https://telegram.org/example/document.zip"></tg-document>
+  <figcaption>Release notes v4.2.0</figcaption>
+</figure>
 ```
+
+In block mode, the caption belongs to `InputRichBlockDocument`. Telegram ignores the caption on the nested `InputMediaDocument`. Pass the block directly in `blocks`. There is no placeholder to match.
 
 ```python
-from aiogram.types import InputRichBlockDocument, RichBlockCaption
-
-InputRichBlockDocument(
-    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
-    caption=RichBlockCaption(text="Release notes"),
-)
+@router.message(Command("sendrichdocblocks"))
+async def send_notes_blocks(message: Message):
+    document = InputRichBlockDocument(
+        document=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
+        caption=RichBlockCaption(text="Release notes v4.2.0"),
+    )
+    await message.answer_rich(rich_message=InputRichMessage(blocks=[document]))
 ```
+
+Send `/sendrichdoc` and then `/sendrichdocblocks`. Both replies should show the same PDF and caption. If the PDF appears without its label, check where you set `caption`.
 
 ## How to capture and parse a Rich Message {: id="parsing" }
 

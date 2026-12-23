@@ -782,20 +782,31 @@ async def cmd_send_rich_media(
 
 З Bot API 10.2 ідентифікатор у посиланні `tg://photo`, `tg://video` або `tg://audio` має збігатися із записом у `media`. Дозволено від 1 до 64 латинських літер, цифр, дефісів або підкреслень. Для повторного надсилання замініть `FSInputFile(...)` на `file_id`, отриманий тим самим ботом.
 
-```python
+Усі переклади використовують файли з теки `code/02_rich_messages/bot/assets`. У `rich_media.py` обчислимо шлях відносно самого модуля, щоб приклад працював із будь-якого робочого каталогу. Якщо копіюєте приклад в інший проєкт, укажіть в `ASSETS` власну теку. Залиште наявний роутер.
+
+```python title="code/uk/02_rich_messages/rich_media.py"
+from pathlib import Path
+from aiogram import Router
+from aiogram.filters import Command
 from aiogram.types import (
-    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
+    FSInputFile, InputMediaDocument, InputMediaPhoto, InputRichBlockDocument,
+    InputRichMessage, InputRichMessageMedia, Message, RichBlockCaption,
 )
 
+ASSETS = Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets"
+```
+
+```python
 @router.message(Command("sendrichmediafile"))
 async def send_logo(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://photo?id=logo "Logo")',
+        markdown='![](tg://photo?id=logo "Логотип")',
         media=[InputRichMessageMedia(
-            id="logo", media=InputMediaPhoto(media=FSInputFile("bot/assets/logo.png")),
+            id="logo", media=InputMediaPhoto(media=FSInputFile(ASSETS / "logo.png")),
         )],
     ))
 ```
+
 Кожен `file_id` прив’язаний до конкретного бота. Надішліть боту фото, а у відповідь на нього — `/sendrichmediafileid`. Обробник вибере найбільший доступний розмір фото. Посилання залишиться таким самим, як у [прикладі із завантаженням](#media-attach).
 
 ```python
@@ -812,34 +823,44 @@ async def reuse_photo(message: Message):
     ))
 ```
 
+Посилання `tg://photo?id=logo` позначає місце для фото. Відповідний елемент `media` визначає, звідки взяти файл. В одному шаблоні можна використовувати локальний файл, загальнодоступну URL-адресу або `file_id` Telegram. За `file_unique_id` можна впізнати той самий файл у різних ботів, але надіслати його за цим ідентифікатором не вийде. Докладніше в [розділі про надсилання файлів](messages-media.md#uploading-media).
+
 ### Документи {: id="media-document" }
 
-Для локального документа вкажіть `tg://document` або тег `<tg-document>` в HTML. У режимі блоків задайте підпис у `InputRichBlockDocument` через `RichBlockCaption`.
+Для загальнодоступного документа в Markdown достатньо `![](https://telegram.org/example/document.zip "Опис змін")`. Для локального PDF вставте в шаблон `tg://document?id=notes`, а у вкладенні вкажіть `id="notes"`. В HTML обгорніть `<tg-document>` разом із підписом у `<figure>`.
 
 ```python
 @router.message(Command("sendrichdoc"))
 async def send_notes(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://document?id=notes "v4.2.0")',
+        markdown='![](tg://document?id=notes "Зміни у версії 4.2.0")',
         media=[InputRichMessageMedia(
             id="notes",
-            media=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
+            media=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
         )],
     ))
 ```
+
 ```html
-<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document>
-<figcaption>Release notes</figcaption></figure>
+<figure>
+  <tg-document src="https://telegram.org/example/document.zip"></tg-document>
+  <figcaption>Зміни у версії 4.2.0</figcaption>
+</figure>
 ```
+
+У режимі блоків підпис належить `InputRichBlockDocument`. Telegram ігнорує підпис вкладеного `InputMediaDocument`. Передайте готовий блок у списку `blocks`. Узгоджувати ідентифікатори вже не потрібно.
 
 ```python
-from aiogram.types import InputRichBlockDocument, RichBlockCaption
-
-InputRichBlockDocument(
-    document=InputMediaDocument(media=FSInputFile("bot/assets/release-notes.pdf")),
-    caption=RichBlockCaption(text="Release notes"),
-)
+@router.message(Command("sendrichdocblocks"))
+async def send_notes_blocks(message: Message):
+    document = InputRichBlockDocument(
+        document=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
+        caption=RichBlockCaption(text="Зміни у версії 4.2.0"),
+    )
+    await message.answer_rich(rich_message=InputRichMessage(blocks=[document]))
 ```
+
+Надішліть `/sendrichdoc`, а потім `/sendrichdocblocks`. Обидві відповіді мають містити той самий PDF з однаковим підписом. Якщо видно лише файл, перевірте, де ви вказали `caption`.
 
 ## Як перехопити та розібрати Rich Message {: id="parsing" }
 

@@ -6,4 +6,6 @@
 python main.py
 ```
 
-`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`
+`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`, `/sendrichdocblocks`
+
+依次发送 `/sendrichdoc` 和 `/sendrichdocblocks`。两条回复应包含同一个 PDF 和相同的说明文字。如果只能看到文件，请检查 `caption` 设置在哪一层。

@@ -6,4 +6,6 @@
 python main.py
 ```
 
-`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`
+`/sendrich`, `/sendrichblocks`, `/sendrichbuttons`, `/sendrichedit`, `/sendricheditblocks`, `/sendrichstream`, `/sendrichstreamstop`, `/sendrichmedia`, `/sendrichmediafile`, `/sendrichmediafileid`, `/sendrichdoc`, `/sendrichdocblocks`
+
+Надішліть `/sendrichdoc`, а потім `/sendrichdocblocks`. Обидві відповіді мають містити той самий PDF з однаковим підписом. Якщо видно лише файл, перевірте, де ви вказали `caption`.

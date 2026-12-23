@@ -1,7 +1,12 @@
 from pathlib import Path
 from aiogram import Router
 from aiogram.filters import Command
-from aiogram.types import InputRichMessage, Message
+from aiogram.types import (
+    FSInputFile, InputMediaDocument, InputMediaPhoto, InputRichBlockDocument,
+    InputRichMessage, InputRichMessageMedia, Message, RichBlockCaption,
+)
+
+ASSETS = Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets"
 
 router = Router(name="rich_media")
 
@@ -35,26 +40,23 @@ async def cmd_send_rich_media(
         rich_message=InputRichMessage(markdown=GALLERY_MARKDOWN),
     )
 
-from aiogram.types import (
-    FSInputFile, InputMediaPhoto, InputMediaDocument, InputRichMessageMedia,
-)
-
 @router.message(Command("sendrichmediafile"))
 async def send_logo(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://photo?id=logo "Logo")',
+        markdown='![](tg://photo?id=logo "Логотип")',
         media=[InputRichMessageMedia(
-            id="logo", media=InputMediaPhoto(media=FSInputFile(Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets/logo.png")),
+            id="logo", media=InputMediaPhoto(media=FSInputFile(ASSETS / "logo.png")),
         )],
     ))
+
 
 @router.message(Command("sendrichdoc"))
 async def send_notes(message: Message):
     await message.answer_rich(rich_message=InputRichMessage(
-        markdown='![](tg://document?id=notes "v4.2.0")',
+        markdown='![](tg://document?id=notes "Зміни у версії 4.2.0")',
         media=[InputRichMessageMedia(
             id="notes",
-            media=InputMediaDocument(media=FSInputFile(Path(__file__).resolve().parents[2] / "02_rich_messages/bot/assets/release-notes.pdf")),
+            media=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
         )],
     ))
 
@@ -70,3 +72,12 @@ async def reuse_photo(message: Message):
         markdown="![](tg://photo?id=logo)",
         media=[InputRichMessageMedia(id="logo", media=photo)],
     ))
+
+
+@router.message(Command("sendrichdocblocks"))
+async def send_notes_blocks(message: Message):
+    document = InputRichBlockDocument(
+        document=InputMediaDocument(media=FSInputFile(ASSETS / "release-notes.pdf")),
+        caption=RichBlockCaption(text="Зміни у версії 4.2.0"),
+    )
+    await message.answer_rich(rich_message=InputRichMessage(blocks=[document]))
