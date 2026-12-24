@@ -1524,11 +1524,8 @@ there are no additional explanations for it, we will simply notify the user abou
 <a href="https://core.telegram.org/bots/api#refundstarpayment">refundStarPayment</a> method was added only in Bot API 7.4, 
 which corresponds to version 3.7 in aiogram.</p>
 <p>For log display, we use the <a href="https://www.structlog.org/en/stable/">structlog</a> library. 
-It won't be visible in the code snippets in this text, but it is present in the <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">source code for this chapter</a>.</p>
-<p>The informational texts sent by the bot use <a href="https://projectfluent.org/">Project Fluent</a> from Mozilla. 
-Besides Python code snippets, you will see corresponding localization strings. To simplify our task 
-and help you focus on the new material, let's assume that user language doesn't matter; the bot will always 
-return strings in Russian from a single file.</p>
+It won't be visible in the code snippets in this text, but it is present in the <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/en/09_payments">source code for this chapter</a>.</p>
+<p>The bot reads its messages from <code>bot/l10n/locale.ftl</code> using <a href="https://projectfluent.org/">Project Fluent</a>. This example always uses English, regardless of the user’s Telegram language. Try amounts 1 and 2. Fluent selects <code>one</code> for “1 star” and <code>other</code> for “2 stars”.</p>
 <div class="admonition info">
 <p>If you want to learn more about localizing Telegram bots for multiple languages without the above limitations, 
 we invite you to our <a href="https://stepik.org/a/153850?utm_source=aiogram3guide&amp;utm_medium=web&amp;utm_campaign=payments_chapter">paid course</a> 
@@ -1537,15 +1534,14 @@ on the Stepik platform.</p>
 <h3 id="command-start">Writing Code. <code>/start</code> Command<a class="headerlink" href="#command-start" title="Permanent link">¶</a></h3>
 <p>On the <code>/start</code> command, the bot should display a nice text like this:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cmd-start =
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Hello! Thank you for using the bot. 
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    Available commands:
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_1: donate 1 star.
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_25: donate 25 stars.
-</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate_50: donate 50 stars.
-</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /donate &lt;number&gt;: donate &lt;number&gt; stars.
-</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /paysupport: help with purchases.
-</span><span id="__code-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    • /refund: payment refund.
+</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Hello! Thank you for using this bot. Available commands:
+</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    • /donate_1: donate 1 star.
+</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_25: donate 25 stars.
+</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_50: donate 50 stars.
+</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate &lt;number&gt;: donate &lt;number&gt; stars.
+</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /paysupport: help with purchases.
+</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /refund: refund a payment.
 </span></code></pre></div>
 <p>Code:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">CommandStart</span><span class="p">())</span>
@@ -1561,7 +1557,7 @@ on the Stepik platform.</p>
 <p>This bot has HTML markup mode enabled by default, but the start message cannot be sent with this mode, since 
 the substring <code>&lt;⁠number⁠&gt;</code> is used. Therefore, <code>parse_mode</code> is set to <code>None</code>. The <code>l10n</code> parameter – 
 is a middleware for localization that supplies the handler with a <code>FluentLocalization</code> object. If anything is unclear, 
-check the <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">source code</a> for this chapter.</p>
+check the <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/en/09_payments">source code</a> for this chapter.</p>
 <h3 id="commands-donate"><code>/donate</code> Commands<a class="headerlink" href="#commands-donate" title="Permanent link">¶</a></h3>
 <p>Next, we need to implement the <code>/⁠donate</code> command with a custom amount selection, as well as several ready-made presets. 
 As of June 2024, the maximum number of stars for purchase is 2500; when creating an invoice for a larger amount, 
@@ -1579,24 +1575,23 @@ the right half as a number, and for a regular command, we'll carefully check wha
 </span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">command</span><span class="p">:</span> <span class="n">CommandObject</span><span class="p">,</span>
 </span><span id="__code-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">l10n</span><span class="p">:</span> <span class="n">FluentLocalization</span><span class="p">,</span>
 </span><span id="__code-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">):</span>
-</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># If this is a /donate NUMBER command,</span>
-</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># extract the number from the command text</span>
-</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
-</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
-</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="c1"># Otherwise, try to parse user input</span>
-</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="c1"># Check that it's a number and in the correct range</span>
-</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">if</span> <span class="p">(</span>
-</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
-</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
-</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
-</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="p">):</span>
-</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
-</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
-</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="p">)</span>
-</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="c1"># End processing</span>
-</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>            <span class="k">return</span>
-</span><span id="__code-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
+</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># For /donate_25, read the amount from the command name.</span>
+</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
+</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="c1"># Otherwise, try to parse user input</span>
+</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="c1"># Check that it's a number and in the correct range</span>
+</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">if</span> <span class="p">(</span>
+</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
+</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
+</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
+</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="p">):</span>
+</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
+</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="p">)</span>
+</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="c1"># End processing</span>
+</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="k">return</span>
+</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Now that we have obtained and validated the number of stars, let's send the user an invoice, i.e., a payment request. 
 In the case of Telegram Stars, it looks like this:</p>
@@ -1682,20 +1677,18 @@ be automatically replaced with the Telegram Star icon:</p>
 </span><span id="__code-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="p">)</span>
 </span></code></pre></div>
 <p>New strings in localization:</p>
-<div class="highlight"><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>invoice-title = Voluntary donation
-</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>invoice-description =
-</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    {$starsCount -&gt;
-</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        [one] {$starsCount} star
-</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [few] {$starsCount} stars
+<div class="highlight"><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>invoice-title = Voluntary Donation
+</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>invoice-description =
+</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    {$starsCount -&gt;
+</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [one] {$starsCount} star
 </span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>       *[other] {$starsCount} stars
 </span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>}
 </span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>custom-donate-input-error = 
-</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    Please enter the amount in the format &lt;code&gt;/donate NUMBER&lt;/code&gt;, 
-</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    where NUMBER is from 1 to 2500 inclusive.
-</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
-</span><span id="__code-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>invoice-link-text =
-</span><span id="__code-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    Use &lt;a href="{$link}"&gt;this link&lt;/a&gt; to donate 1 star.
+</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>custom-donate-input-error = Please enter the amount in the format &lt;code&gt;/donate NUMBER&lt;/code&gt;, where NUMBER is between 1 and 2500 inclusive.
+</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>invoice-link-text =
+</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    Use &lt;a href="{$link}"&gt;this link&lt;/a&gt; to donate 1 star.
 </span></code></pre></div>
 <h3 id="pre-checkout">Pre-Payment Check<a class="headerlink" href="#pre-checkout" title="Permanent link">¶</a></h3>
 <p>If the user has enough Stars in their account, Bot API sends the bot an update of type 
@@ -1703,8 +1696,7 @@ be automatically replaced with the Telegram Star icon:</p>
 and either confirm the purchase or cancel it. Why cancel? For example, a user tried to buy the same unique item twice. 
 Or they are banned in the bot and shouldn't be able to purchase anything. Anything is possible. 
 If the purchase should be cancelled, the bot must respond to the PreCheckoutQuery with <code>ok=False</code> and a clear error message. For example:</p>
-<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># Error message in the FTL file:
-</span><span id="__code-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>pre-checkout-failed-reason = No more room for money 😭
+<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pre-checkout-failed-reason = No more room for money 😭
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><span id="__code-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Handler in Python:</span>
 </span><span id="__code-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nd">@router</span><span class="o">.</span><span class="n">pre_checkout_query</span><span class="p">()</span>
@@ -1747,12 +1739,12 @@ send an ID for future refunds (if applicable), or immediately return the Star in
 </span></code></pre></div>
 <p>Update the localization:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>payment-successful =
-</span><span id="__code-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    &lt;b&gt;Thank you very much!&lt;/b&gt;
+</span><span id="__code-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    &lt;b&gt;Thank you so much!&lt;/b&gt;
 </span><span id="__code-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
 </span><span id="__code-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    Your transaction ID:
 </span><span id="__code-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    &lt;code&gt;{$id}&lt;/code&gt;
 </span><span id="__code-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
-</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    Save it in case you need a refund in the future 😢
+</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    Save it in case you need to refund in the future 😢
 </span></code></pre></div>
 <p><div class="video-container"><video style="height: 50%; width: 50%" controls alt="type:video"><source src="../../images/payments/payment_video.MP4" type="video/mp4"></source></video></div></p>
 <h3 id="refunds">Payment Refunds<a class="headerlink" href="#refunds" title="Permanent link">¶</a></h3>
@@ -1820,20 +1812,21 @@ Let's handle these cases and implement refunds:</p>
 </span></code></pre></div>
 <p>This time we need to add more texts to the localization:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>refund-successful =
-</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    Refund completed successfully. The spent stars have already returned to your Telegram account.
+</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    Refund completed successfully. The spent stars have already been returned to your Telegram account.
 </span><span id="__code-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
 </span><span id="__code-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>refund-no-code-provided =
 </span><span id="__code-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    Please enter the command &lt;code&gt;/refund CODE&lt;/code&gt;, where CODE is the transaction ID.
-</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    You can see it after completing the payment, as well as in the "Stars" section in the Telegram app.
+</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    You can see it after completing a payment, as well as in the "Stars" section of the Telegram app.
 </span><span id="__code-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 </span><span id="__code-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>refund-code-not-found =
-</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    Purchase code not found. Please check the data you entered and try again.
-</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
-</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>refund-already-refunded =
-</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    A refund for this purchase has already been made.
-</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
-</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>cmd-paysupport =
-</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    If you want to return funds for a purchase, use the /refund command
+</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    This purchase code was not found. Please check the entered data and try again.
+</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    Note that you can only refund stars for transactions made in this bot.
+</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>refund-already-refunded =
+</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    A refund has already been processed for this purchase.
+</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>cmd-paysupport =
+</span><span id="__code-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    If you want to refund a purchase, use the /refund command
 </span></code></pre></div>
 <p>Result:</p>
 <p><img alt="successful refund" src="../../images/payments/refunds.png"></p>

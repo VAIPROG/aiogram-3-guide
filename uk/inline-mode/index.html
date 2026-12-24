@@ -2473,19 +2473,17 @@ Bot Settings -&gt; Inline Mode -&gt; Turn on</p>
 </span><span id="__code-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="p">):</span>
 </span><span id="__code-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="c1"># Пишемо прямо на екран. Але, можливо, ви захочете зберігати куди-небудь</span>
 </span><span id="__code-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="nb">print</span><span class="p">(</span>
-</span><span id="__code-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>        <span class="sa">f</span><span class="s2">"After '</span><span class="si">{</span><span class="n">chosen_result</span><span class="o">.</span><span class="n">query</span><span class="si">}</span><span class="s2">' query, "</span>
-</span><span id="__code-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>        <span class="sa">f</span><span class="s2">"user chose option with ID '</span><span class="si">{</span><span class="n">chosen_result</span><span class="o">.</span><span class="n">result_id</span><span class="si">}</span><span class="s2">'"</span>
-</span><span id="__code-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>    <span class="p">)</span>
+</span><span id="__code-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>        <span class="sa">f</span><span class="s2">"За запитом «</span><span class="si">{</span><span class="n">chosen_result</span><span class="o">.</span><span class="n">query</span><span class="si">}</span><span class="s2">» вибрано результат з ID </span><span class="si">{</span><span class="n">chosen_result</span><span class="o">.</span><span class="n">result_id</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__code-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>    <span class="p">)</span>
 </span></code></pre></div>
-<p>Незважаючи на те, що телеграм не рекомендує встановлювати великі значення для Inline Feedback, у цієї штуки є як 
-мінімум одне практичне застосування: деякі музичні боти намагаються завантажити повну версію композиції за запитом, 
-не зберігаючи пісню заздалегідь. Якщо це робити у момент виклику бота в інлайн-режимі, можна не вкластися в 10-15 секунд, 
-по закінченню яких Bot API повертає помилку про «прогірклу» апдейт.</p>
-<p>І ось як виручаються розробники: поки бот шукає трек, у попередньому прослуховуванні пропонується короткий сэмпл 
-(5-10 секунд). Коли користувач жме на якусь рядок, відправляється аудіоповідомлення з прикріпленою інлайн-кнопкою
-(інакше не можна редагувати повідомлення), бот ловить подію відправки, витягує з апдейту з типом <code>ChozenInlineResult</code> 
-наскрізний <code>inline_message_id</code> повідомлення, грузить повну версію аудіо та, використовуючи цей <code>inline_message_id</code> редагує 
-сэмпл на повноцінний трек. Telegram приучає до костилів, так. </p></div>
+<p>Telegram радить обмежувати частку запитів, для яких бот отримує зворотний зв’язок через Inline Feedback.
+Але іноді ботові важливо знати про кожен вибір. Наприклад, музичний бот може надіслати уривок тривалістю 5–10 секунд,
+а повний запис завантажити лише тоді, коли користувач вибере трек. Якщо чекати на весь файл перед відповіддю
+на інлайн-запит, за 10–15 секунд запит може втратити чинність.</p>
+<p>Коли користувач вибирає результат, у чаті з’являється аудіозапис з інлайн-клавіатурою.
+Саме завдяки клавіатурі в <code>ChosenInlineResult</code> доступне поле <code>inline_message_id</code>.
+За цим ідентифікатором бот зможе замінити уривок повним записом за допомогою <code>edit_message_media()</code>.
+Для цього сценарію ввімкніть зворотний зв’язок для всіх результатів і перевіряйте, чи є <code>inline_message_id</code> в отриманому оновленні.</p></div>
 
 
 

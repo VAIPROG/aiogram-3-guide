@@ -1514,23 +1514,22 @@
 <p>为了清晰起见，我们将开发一个接收自愿捐赠（捐款）的机器人。应该支持预设 (<code>/⁠donate_1</code>, <code>/⁠donate_25</code>, <code>/⁠donate_50</code>)，以及输入任意数量的 Stars (<code>/⁠donate 777</code>，其中数字作为命令参数传递)。我们还将创建一个 <code>/⁠refund</code> 命令，以便用户可以将花费的 Stars 返回到他们的 Telegram 账户。根据 <a href="https://telegram.org/tos/bot-developers#6-2-1-payment-disputes-for-digital-goods-and-services">Telegram 的要求</a>，所有接收数字产品和服务付款的机器人**必须**支持 <code>/⁠paysupport</code> 命令，但由于没有关于此的进一步说明，我们将只通知用户关于 <code>/⁠refund</code> 命令。</p>
 <h3 id="technologies">技术<a class="headerlink" href="#technologies" title="Permanent link">¶</a></h3>
 <p>首先是 aiogram，版本不低于 3.7.0。尽管 <a href="https://core.telegram.org/bots/api#sendinvoice">sendInvoice</a> 方法已经存在很长时间，但 <a href="https://core.telegram.org/bots/api#refundstarpayment">refundStarPayment</a> 方法仅在 Bot API 7.4 中添加，对应于 aiogram 的版本 3.7。</p>
-<p>日志显示使用 <a href="https://www.structlog.org/en/stable/">structlog</a> 库。您在本文的代码片段中看不到它，但在 <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">本章的源代码中</a> 有。</p>
-<p>机器人发送的信息文本使用 Mozilla 的 <a href="https://projectfluent.org/">Project Fluent</a>。除了 Python 代码片段外，您还会看到相应的本地化字符串。为了简化任务并帮助您专注于新材料，我们约定用户的语言无关紧要；机器人将始终从一个文件返回俄语字符串。</p>
+<p>日志显示使用 <a href="https://www.structlog.org/en/stable/">structlog</a> 库。您在本文的代码片段中看不到它，但在 <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/09_payments">本章的源代码中</a> 有。</p>
+<p>机器人通过 <a href="https://projectfluent.org/">Project Fluent</a> 从 <code>bot/l10n/locale.ftl</code> 读取消息。本例固定使用简体中文，不随用户的 Telegram 界面语言切换。中文的量词不随数量变化，因此可以直接写 <code>{$starsCount} 颗星</code>。</p>
 <div class="admonition info">
 <p>如果您想了解更多关于将 Telegram 机器人本地化为不同语言而不受上述自我限制，欢迎您参加我们在 Stepik 平台上的 <a href="https://stepik.org/a/153850?utm_source=aiogram3guide&amp;utm_medium=web&amp;utm_campaign=payments_chapter">付费课程</a>。</p>
 </div>
 <h3 id="command-start">编写代码。/start 命令<a class="headerlink" href="#command-start" title="Permanent link">¶</a></h3>
 <p>对于 <code>/⁠start</code> 命令，机器人应该返回这样的漂亮文本</p>
 <div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cmd-start =
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    你好！感谢您使用这个机器人。
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    可用的命令如下：
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_1：捐赠 1 个星星。
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_25：捐赠 25 个星星。
-</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate_50：捐赠 50 个星星。
-</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /donate &lt;数字&gt;：捐赠 &lt;数字&gt; 个星星。
-</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /paysupport：购买帮助。
-</span><span id="__code-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    • /refund：退款。
+</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    您好！感谢您使用本机器人。可用命令如下：
+</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    • /donate_1: 捐赠 1 颗星。
+</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_25: 捐赠 25 颗星。
+</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_50: 捐赠 50 颗星。
+</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate &lt;数字&gt;: 捐赠 &lt;数字&gt; 颗星。
+</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /paysupport: 购买帮助。
+</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /refund: 退款。
 </span></code></pre></div>
 <p>代码：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">CommandStart</span><span class="p">())</span>
@@ -1543,7 +1542,7 @@
 </span><span id="__code-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">parse_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__code-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="p">)</span>
 </span></code></pre></div>
-<p>这个机器人默认启用 HTML 标记模式，但启动消息不能以这种模式发送，因为它使用子字符串 <code>&lt;⁠数字⁠&gt;</code>。所以 <code>parse_mode</code> 设置为 <code>None</code>。参数 <code>l10n</code> 是一个本地化中间件，向处理程序提供 <code>FluentLocalization</code> 对象。如有任何不明白的地方，请查看 <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">本章源代码</a>。</p>
+<p>这个机器人默认启用 HTML 标记模式，但启动消息不能以这种模式发送，因为它使用子字符串 <code>&lt;⁠数字⁠&gt;</code>。所以 <code>parse_mode</code> 设置为 <code>None</code>。参数 <code>l10n</code> 是一个本地化中间件，向处理程序提供 <code>FluentLocalization</code> 对象。如有任何不明白的地方，请查看 <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/09_payments">本章源代码</a>。</p>
 <h3 id="commands-donate">/donate 命令<a class="headerlink" href="#commands-donate" title="Permanent link">¶</a></h3>
 <p>接下来，我们需要实现 <code>/⁠donate</code> 命令，允许任意选择金额，以及几个预设。截至 2024 年 6 月，购买的最大星星数量为 2500，当创建超过此金额的发票时，Telegram 客户端开始"崩溃"，不允许在购买前获得新的星星。所以我们将限制在 [1;2500] 范围内（包括边界）。</p>
 <p>预设命令和常规命令之间的区别很小；您可以将所有内容合并到一个处理程序中。让我们开始编写它：获取命令并解析其内容。对于预设，我们需要按下划线拆分命令本身的文本并提取右半部分作为数字，对于常规命令，我们仔细检查在其后传递的内容：</p>
@@ -1556,24 +1555,23 @@
 </span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">command</span><span class="p">:</span> <span class="n">CommandObject</span><span class="p">,</span>
 </span><span id="__code-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">l10n</span><span class="p">:</span> <span class="n">FluentLocalization</span><span class="p">,</span>
 </span><span id="__code-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">):</span>
-</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># 如果这是 /donate 数字 命令，</span>
-</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># 那么从命令文本中提取数字</span>
-</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
-</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
-</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="c1"># 否则尝试解析用户输入</span>
-</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="c1"># 检查数字及其范围</span>
-</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">if</span> <span class="p">(</span>
-</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
-</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
-</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
-</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="p">):</span>
-</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
-</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
-</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="p">)</span>
-</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="c1"># 完成处理</span>
-</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>            <span class="k">return</span>
-</span><span id="__code-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
+</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># 对于 /donate_25 这样的命令，从命令名中提取金额。</span>
+</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
+</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="c1"># 否则尝试解析用户输入</span>
+</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="c1"># 检查数字及其范围</span>
+</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">if</span> <span class="p">(</span>
+</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
+</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
+</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
+</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="p">):</span>
+</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
+</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="p">)</span>
+</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="c1"># 完成处理</span>
+</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="k">return</span>
+</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
 </span></code></pre></div>
 <p>现在，当星星数量被获得并验证后，我们向用户发送发票，即支付单据。对于 Telegram Stars，它如下所示：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    <span class="c1">### 这是来自前一个代码片段的处理程序的延续！ ###</span>
@@ -1656,24 +1654,17 @@
 </span></code></pre></div>
 <p>本地化中的新字符串：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>invoice-title = 自愿捐赠
-</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>invoice-description =
-</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    {$starsCount -&gt;
-</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        [one] {$starsCount} 个星星
-</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [few] {$starsCount} 个星星
-</span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>       *[other] {$starsCount} 个星星
-</span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>}
-</span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>custom-donate-input-error = 
-</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    请输入格式为 &lt;code&gt;/donate 数字&lt;/code&gt; 的金额，
-</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    其中 数字 从 1 到 2500（包括）。
-</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
-</span><span id="__code-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>invoice-link-text =
-</span><span id="__code-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    使用 &lt;a href="{$link}"&gt;此链接&lt;/a&gt; 进行 1 个星星的捐赠。
+</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>invoice-description = {$starsCount} 颗星
+</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>custom-donate-input-error = 请以 &lt;code&gt;/donate 数字&lt;/code&gt; 的格式输入金额，其中数字在 1 到 2500 之间（含）。
+</span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>invoice-link-text =
+</span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    请使用&lt;a href="{$link}"&gt;此链接&lt;/a&gt;捐赠 1 颗星。
 </span></code></pre></div>
 <h3 id="pre-checkout">支付前检查<a class="headerlink" href="#pre-checkout" title="Permanent link">¶</a></h3>
 <p>如果用户的账户上有足够的 Stars，Bot API 会向机器人发送类型为 <a href="https://core.telegram.org/bots/api#precheckoutquery">PreCheckoutQuery</a> 的更新。机器人有恰好 10 秒钟的时间再次检查一切，要么确认购买，要么取消它。为什么要取消？例如，用户尝试购买同一个唯一元素两次。或者他在机器人中被禁止，不应该能够购买任何东西。任何东西。如果需要取消购买，机器人应该用 <code>ok=False</code> 和清晰的错误文本响应 PreCheckoutQuery。例如：</p>
-<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># FTL 文件中的错误文本：
-</span><span id="__code-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>pre-checkout-failed-reason = 没有更多空间放钱了 😭
+<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pre-checkout-failed-reason = 钱箱已经满了 😭
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><span id="__code-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Python 处理程序：</span>
 </span><span id="__code-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nd">@router</span><span class="o">.</span><span class="n">pre_checkout_query</span><span class="p">()</span>
@@ -1718,7 +1709,7 @@
 </span><span id="__code-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    您的交易 ID：
 </span><span id="__code-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    &lt;code&gt;{$id}&lt;/code&gt;
 </span><span id="__code-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
-</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    如果您将来想退款，请保存它 😢
+</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    请保存它，以防将来需要退款 😢
 </span></code></pre></div>
 <p><div class="video-container"><video style="height: 50%; width: 50%" controls alt="type:video"><source src="../../images/payments/payment_video.MP4" type="video/mp4"></source></video></div></p>
 <h3 id="refunds">购买退款<a class="headerlink" href="#refunds" title="Permanent link">¶</a></h3>
@@ -1771,20 +1762,21 @@
 </span></code></pre></div>
 <p>这次我们需要添加更多文本：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>refund-successful =
-</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    退款已成功处理。花费的星星已经返回到您的 Telegram 账户。
+</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    退款成功。支付的星星已退回您的 Telegram 账户。
 </span><span id="__code-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
 </span><span id="__code-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>refund-no-code-provided =
-</span><span id="__code-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    请输入命令 &lt;code&gt;/refund 代码&lt;/code&gt;，其中 代码 是交易 ID。
-</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    它可以在完成付款后看到，也可以在 Telegram 应用程序的"Stars"部分看到。
+</span><span id="__code-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    请输入命令 &lt;code&gt;/refund 代码&lt;/code&gt;，其中代码是交易 ID。
+</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    您可以在完成付款后看到它，也可以在 Telegram 应用的"星星"部分找到它。
 </span><span id="__code-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 </span><span id="__code-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>refund-code-not-found =
-</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    找不到这样的购买代码。请检查您输入的数据并重试。
-</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
-</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>refund-already-refunded =
-</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    已经为此购买进行了退款。
-</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
-</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>cmd-paysupport =
-</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    如果您想返回购买资金，请使用 /refund 命令
+</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    未找到该购买代码。请检查输入的数据并重试。
+</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    请注意，您只能退还在此机器人中进行的交易的星星。
+</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>refund-already-refunded =
+</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    该购买已经完成过退款。
+</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>cmd-paysupport =
+</span><span id="__code-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    如果您想退款，请使用 /refund 命令
 </span></code></pre></div>
 <p>结果：</p>
 <p><img alt="成功的退款" src="../../images/payments/refunds.png"></p>

@@ -1526,12 +1526,9 @@
 <a href="https://core.telegram.org/bots/api#refundstarpayment">refundStarPayment</a> був доданий лише в Bot API 7.4, що 
 відповідає версії 3.7 у aiogram.</p>
 <p>Для відображення логів використовується бібліотека <a href="https://www.structlog.org/en/stable/">structlog</a>. 
-Її не буде видно в сніпетах у цьому тексті, але в <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">вихідних текстах до розділу</a> 
+Її не буде видно в сніпетах у цьому тексті, але в <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/uk/09_payments">вихідних текстах до розділу</a>
 вона є.</p>
-<p>Інформаційні тексти, що відправляються ботом, використовують <a href="https://projectfluent.org/">Project Fluent</a> від Mozilla. 
-Крім сніпета з Python-кодом ви будете бачити відповідні рядки локалізації. Щоб спростити собі завдання, 
-а вам допомогти сфокусуватися на новому матеріалі, умовимось, що мова користувача ролі не грає; бот завжди буде 
-видавати рядки російською мовою з одного файлу.</p>
+<p>Бот читає повідомлення з файлу <code>bot/l10n/locale.ftl</code> за допомогою <a href="https://projectfluent.org/">Project Fluent</a>. У цьому прикладі він завжди відповідає українською, незалежно від мови інтерфейсу Telegram. Спробуйте суми 1, 2, 5 та 11. Fluent підставить «1 зірка», «2 зірки», «5 зірок» та «11 зірок».</p>
 <div class="admonition info">
 <p>Якщо ви хочете дізнатися більше про локалізацію Telegram-ботів на різні мови без вищеописаних самообмежень, 
 запрошуємо вас на наш <a href="https://stepik.org/a/153850?utm_source=aiogram3guide&amp;utm_medium=web&amp;utm_campaign=payments_chapter">платний курс</a> 
@@ -1540,15 +1537,14 @@
 <h3 id="command-start">Пишемо код. Команда /start<a class="headerlink" href="#command-start" title="Permanent link">¶</a></h3>
 <p>За командою <code>/⁠start</code> бот повинен видавати такий красивий текст</p>
 <div class="highlight"><pre><span></span><code><span id="__code-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cmd-start =
-</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Здравствуйте! Спасибо, что решили воспользоваться ботом. 
-</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    Доступны следующие команды:
-</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_1: подарить 1 звезду.
-</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_25: подарить 25 звёзд.
-</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate_50: подарить 50 звёзд.
-</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /donate &lt;число&gt;: подарить &lt;число&gt; звёзд.
-</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /paysupport: помощь с покупками.
-</span><span id="__code-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    • /refund: возврат платежа (рефанд).
+</span><span id="__code-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Вітаємо! Дякуємо, що вирішили скористатися ботом. Доступні такі команди:
+</span><span id="__code-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__code-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    • /donate_1: подарувати 1 зірку.
+</span><span id="__code-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    • /donate_25: подарувати 25 зірок.
+</span><span id="__code-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    • /donate_50: подарувати 50 зірок.
+</span><span id="__code-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    • /donate &lt;число&gt;: подарувати вказану кількість зірок.
+</span><span id="__code-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    • /paysupport: допомога з покупками.
+</span><span id="__code-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    • /refund: повернення платежу (рефанд).
 </span></code></pre></div>
 <p>Код:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">CommandStart</span><span class="p">())</span>
@@ -1564,7 +1560,7 @@
 <p>У цього бота за умовчанням включений режим розмітки HTML, але стартове повідомлення не можна відправити з цим режимом, оскільки 
 використовується підрядок <code>&lt;⁠число⁠&gt;</code>. Тому <code>parse_mode</code> виставляється в <code>None</code>. Параметр <code>l10n</code> – 
 це мідлварь для локалізації, яка підкладає в хендлер об'єкт <code>FluentLocalization</code>. У будь-якій незрозумілій ситуації дивіться 
-в <a href="https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments">вихідники</a> до розділу.</p>
+в <a href="https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/uk/09_payments">вихідники</a> до розділу.</p>
 <h3 id="commands-donate">Команди /donate<a class="headerlink" href="#commands-donate" title="Permanent link">¶</a></h3>
 <p>Далі потрібно зробити команду <code>/⁠donate</code> з довільним вибором суми, а також кілька готових пресетів. 
 За станом на червень 2024 року максимальне число зірок для покупки – 2500, при створенні інвойса на більшу суму 
@@ -1582,24 +1578,23 @@ Telegram-клієнти починають «ламатися» і не дают
 </span><span id="__code-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">command</span><span class="p">:</span> <span class="n">CommandObject</span><span class="p">,</span>
 </span><span id="__code-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">l10n</span><span class="p">:</span> <span class="n">FluentLocalization</span><span class="p">,</span>
 </span><span id="__code-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">):</span>
-</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># Якщо це команда /donate ЧИСЛО,</span>
-</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># тоді витягуємо число з тексту команди</span>
-</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
-</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
-</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="c1"># В іншому випадку намагаємось розпарсити користувацький введення</span>
-</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="c1"># Перевірка на число і на його діапазон</span>
-</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">if</span> <span class="p">(</span>
-</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
-</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
-</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
-</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="p">):</span>
-</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
-</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
-</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="p">)</span>
-</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="c1"># Завершуємо обробку</span>
-</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>            <span class="k">return</span>
-</span><span id="__code-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
+</span><span id="__code-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># У команді /donate_25 сума є частиною назви команди.</span>
+</span><span id="__code-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">command</span> <span class="o">!=</span> <span class="s2">"donate"</span><span class="p">:</span>
+</span><span id="__code-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="__code-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="c1"># В іншому випадку намагаємось розпарсити користувацький введення</span>
+</span><span id="__code-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__code-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="c1"># Перевірка на число і на його діапазон</span>
+</span><span id="__code-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">if</span> <span class="p">(</span>
+</span><span id="__code-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="n">command</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span>
+</span><span id="__code-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
+</span><span id="__code-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>            <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2500</span>
+</span><span id="__code-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="p">):</span>
+</span><span id="__code-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>            <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
+</span><span id="__code-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>                <span class="n">l10n</span><span class="o">.</span><span class="n">format_value</span><span class="p">(</span><span class="s2">"custom-donate-input-error"</span><span class="p">)</span>
+</span><span id="__code-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="p">)</span>
+</span><span id="__code-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="c1"># Завершуємо обробку</span>
+</span><span id="__code-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="k">return</span>
+</span><span id="__code-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">amount</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Тепер, коли число зірок отримано і проvalidовано, відправимо користувачу інвойс, тобто рахунок на оплату. 
 У випадку з Telegram Stars це виглядає наступним чином:</p>
@@ -1685,20 +1680,19 @@ Telegram-клієнти починають «ламатися» і не дают
 </span><span id="__code-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="p">)</span>
 </span></code></pre></div>
 <p>Нові рядки в локалізації:</p>
-<div class="highlight"><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>invoice-title = Добровольное пожертвование
-</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>invoice-description =
-</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    {$starsCount -&gt;
-</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        [one] {$starsCount} звезда
-</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [few] {$starsCount} звезды
-</span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>       *[other] {$starsCount} звёзд
-</span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>}
-</span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>custom-donate-input-error = 
-</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    Пожалуйста, введите сумму в формате &lt;code&gt;/donate ЧИСЛО&lt;/code&gt;, 
-</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    где ЧИСЛО от 1 до 2500 включительно.
-</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
-</span><span id="__code-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>invoice-link-text =
-</span><span id="__code-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    Воспользуйтесь &lt;a href="{$link}"&gt;этой ссылкой&lt;/a&gt; для доната в размере 1 звезды.
+<div class="highlight"><pre><span></span><code><span id="__code-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>invoice-title = Добровільний внесок
+</span><span id="__code-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__code-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>invoice-description =
+</span><span id="__code-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    {$starsCount -&gt;
+</span><span id="__code-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [one] {$starsCount} зірка
+</span><span id="__code-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        [few] {$starsCount} зірки
+</span><span id="__code-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>       *[other] {$starsCount} зірок
+</span><span id="__code-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>}
+</span><span id="__code-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__code-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>custom-donate-input-error = Будь ласка, введіть суму у форматі &lt;code&gt;/donate ЧИСЛО&lt;/code&gt;, де ЧИСЛО від 1 до 2500 включно.
+</span><span id="__code-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+</span><span id="__code-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>invoice-link-text =
+</span><span id="__code-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    Щоб подарувати одну зірку, перейдіть за &lt;a href="{$link}"&gt;цим посиланням&lt;/a&gt;.
 </span></code></pre></div>
 <h3 id="pre-checkout">Перевірка перед оплатою<a class="headerlink" href="#pre-checkout" title="Permanent link">¶</a></h3>
 <p>Якщо у користувача достатньо Зірок на рахунку, то Bot API відправляє боту апдейт типу 
@@ -1706,8 +1700,7 @@ Telegram-клієнти починають «ламатися» і не дают
 все перевірити і або підтвердити покупку, або скасувати її. Навіщо скасовувати? Наприклад, користувач намагався купити один 
 і той же унікальний елемент двічі. Або він забанений у боті і не повинен мати можливість нічого купувати. Щось угодно. 
 Якщо варто скасувати покупку, то бот повинен відповісти на PreCheckoutQuery з <code>ok=False</code> і зрозумілим текстом помилки. Наприклад: </p>
-<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># Текст помилки в FTL-файлі:
-</span><span id="__code-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>pre-checkout-failed-reason = Для грошей більше немає місця 😭
+<div class="highlight"><pre><span></span><code><span id="__code-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pre-checkout-failed-reason = Більше немає місця для грошей 😭
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><span id="__code-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Обробник на Python:</span>
 </span><span id="__code-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nd">@router</span><span class="o">.</span><span class="n">pre_checkout_query</span><span class="p">()</span>
@@ -1750,12 +1743,12 @@ Telegram-клієнти починають «ламатися» і не дают
 </span></code></pre></div>
 <p>Оновлюємо локалізацію:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>payment-successful =
-</span><span id="__code-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    &lt;b&gt;Величезне спасибі!&lt;/b&gt;
+</span><span id="__code-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    &lt;b&gt;Щиро дякуємо!&lt;/b&gt;
 </span><span id="__code-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-</span><span id="__code-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    Ваш айді транзакції:
+</span><span id="__code-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    Ваш ідентифікатор транзакції:
 </span><span id="__code-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    &lt;code&gt;{$id}&lt;/code&gt;
 </span><span id="__code-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
-</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    Збережіть його, якщо раптом зробити рефанд у майбутньому 😢
+</span><span id="__code-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    Збережіть його на випадок, якщо захочете повернути кошти.
 </span></code></pre></div>
 <p><div class="video-container"><video style="height: 50%; width: 50%" controls alt="type:video"><source src="../../images/payments/payment_video.MP4" type="video/mp4"></source></video></div></p>
 <h3 id="refunds">Повернення покупок<a class="headerlink" href="#refunds" title="Permanent link">¶</a></h3>
@@ -1824,20 +1817,21 @@ Telegram-клієнти починають «ламатися» і не дают
 </span></code></pre></div>
 <p>Текстів потрібно буде додати на цей раз більше: </p>
 <div class="highlight"><pre><span></span><code><span id="__code-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>refund-successful =
-</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    Повернення здійснено успішно. Витрачені зірки вже повернулись на ваш рахунок у Telegram.
+</span><span id="__code-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    Повернення виконано успішно. Витрачені зірки вже повернулися на ваш рахунок у Telegram.
 </span><span id="__code-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
 </span><span id="__code-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>refund-no-code-provided =
-</span><span id="__code-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    Будь ласка, введіть команду &lt;code&gt;/refund КОД&lt;/code&gt;, де КОД – айді транзакції.
-</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    Його можна побачити після виконання платежу, а також в розділі "Зірки" в додатку Telegram.
+</span><span id="__code-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    Будь ласка, введіть команду &lt;code&gt;/refund КОД&lt;/code&gt;, де КОД – ідентифікатор транзакції.
+</span><span id="__code-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    Його можна побачити після виконання платежу, а також у розділі "Зірки" у додатку Telegram.
 </span><span id="__code-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 </span><span id="__code-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>refund-code-not-found =
-</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    Такий код покупки не знайдено. Будь ласка, перевірте вводимі дані і повторіть ще раз.
-</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
-</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>refund-already-refunded =
-</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    За цю покупку вже раніше було здійснено повернення коштів.
-</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
-</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>cmd-paysupport =
-</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    Якщо ви хочете повернути кошти за покупку, скористайтесь командою /refund
+</span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    Такий код покупки не знайдено. Будь ласка, перевірте введені дані та повторіть ще раз.
+</span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    Врахуйте, що можна повернути зірки лише за ті транзакції, що зроблені в цьому боті.
+</span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>refund-already-refunded =
+</span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    За цю покупку вже було здійснено повернення коштів.
+</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>cmd-paysupport =
+</span><span id="__code-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    Якщо ви хочете повернути кошти за покупку, скористайтеся командою /refund
 </span></code></pre></div>
 <p>Результат:</p>
 <p><img alt="успішне повернення коштів" src="../../images/payments/refunds.png"></p>

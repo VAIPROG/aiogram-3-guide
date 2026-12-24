@@ -1974,19 +1974,19 @@
 </span><span id="__code-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
 </span><span id="__code-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">forward_from_chat</span><span class="p">[</span><span class="n">F</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"channel"</span><span class="p">]</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">))</span>
 </span><span id="__code-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">forwarded_from_channel</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">,</span> <span class="n">channel</span><span class="p">:</span> <span class="n">Chat</span><span class="p">):</span>
-</span><span id="__code-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="sa">f</span><span class="s2">"This channel's ID is </span><span class="si">{</span><span class="n">channel</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__code-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="sa">f</span><span class="s2">"频道 ID 为 </span><span class="si">{</span><span class="n">channel</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>一个更复杂的例子。使用 magic-filter，你可以检查列表中的元素是否符合某个条件：</p>
 <div class="highlight"><pre><span></span><code><span id="__code-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aiogram.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageEntityType</span>
 </span><span id="__code-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 </span><span id="__code-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">entities</span><span class="p">[:]</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">MessageEntityType</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">)</span>
 </span><span id="__code-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">all_emails</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
-</span><span id="__code-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"All entities are emails"</span><span class="p">)</span>
+</span><span id="__code-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"所有实体都是电子邮件地址"</span><span class="p">)</span>
 </span><span id="__code-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
 </span><span id="__code-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
 </span><span id="__code-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="o">...</span><span class="p">]</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">MessageEntityType</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">)</span>
 </span><span id="__code-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">any_emails</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
-</span><span id="__code-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"At least one email!"</span><span class="p">)</span>
+</span><span id="__code-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"至少有一个电子邮件地址！"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="magic-data">MagicData<a class="headerlink" href="#magic-data" title="Permanent link">¶</a></h3>
 <p>最后，让我们简要介绍一下 <a href="https://docs.aiogram.dev/en/latest/dispatcher/filters/magic_data.html">MagicData</a>。这个过滤器
@@ -2127,9 +2127,9 @@
 </span><span id="__code-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9"></a>        <span class="n">event</span><span class="p">:</span> <span class="n">TelegramObject</span><span class="p">,</span>
 </span><span id="__code-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10"></a>        <span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </span><span id="__code-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"Before handler"</span><span class="p">)</span>
+</span><span id="__code-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"调用处理器之前"</span><span class="p">)</span>
 </span><span id="__code-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">handler</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
-</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"After handler"</span><span class="p">)</span>
+</span><span id="__code-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"调用处理器之后"</span><span class="p">)</span>
 </span><span id="__code-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15"></a>        <span class="k">return</span> <span class="n">result</span>
 </span></code></pre></div></td></tr></table></div>
 <p>每个建立在类基础上的中间件（我们不会考虑
@@ -2162,23 +2162,23 @@
 <code>Update</code> 和 <code>Message</code> 类型各注册一个外部和内部中间件。</p>
 <p>如果消息（<code>Message</code>）最终被某个处理器处理：</p>
 <ol>
-<li><code>[Update Outer] Before handler</code></li>
-<li><code>[Update Inner] Before handler</code></li>
-<li><code>[Message Outer] Before handler</code></li>
-<li><code>[Message Inner] Before handler</code></li>
-<li><code>[Message Inner] After handler</code></li>
-<li><code>[Message Outer] After handler</code></li>
-<li><code>[Update Inner] After handler</code></li>
-<li><code>[Update Outer] After handler</code></li>
+<li><code>[Update Outer] 调用处理器之前</code></li>
+<li><code>[Update Inner] 调用处理器之前</code></li>
+<li><code>[Message Outer] 调用处理器之前</code></li>
+<li><code>[Message Inner] 调用处理器之前</code></li>
+<li><code>[Message Inner] 调用处理器之后</code></li>
+<li><code>[Message Outer] 调用处理器之后</code></li>
+<li><code>[Update Inner] 调用处理器之后</code></li>
+<li><code>[Update Outer] 调用处理器之后</code></li>
 </ol>
 <p>如果消息没有找到正确的处理器：</p>
 <ol>
-<li><code>[Update Outer] Before handler</code></li>
-<li><code>[Update Inner] Before handler</code></li>
-<li><code>[Message Outer] Before handler</code></li>
-<li><code>[Message Outer] After handler</code></li>
-<li><code>[Update Inner] After handler</code></li>
-<li><code>[Update Outer] After handler</code></li>
+<li><code>[Update Outer] 调用处理器之前</code></li>
+<li><code>[Update Inner] 调用处理器之前</code></li>
+<li><code>[Message Outer] 调用处理器之前</code></li>
+<li><code>[Message Outer] 调用处理器之后</code></li>
+<li><code>[Update Inner] 调用处理器之后</code></li>
+<li><code>[Update Outer] 调用处理器之后</code></li>
 </ol>
 <div class="admonition question">
 <p class="admonition-title">在机器人中禁止用户</p>
@@ -2214,7 +2214,7 @@
 </span><span id="__code-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="hll">        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sleep_sec</span><span class="p">)</span>
 </span></span><span id="__code-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">handler</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 </span><span id="__code-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>        <span class="c1"># 如果在处理器中执行 return，此值将进入 result</span>
-</span><span id="__code-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Handler was delayed by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sleep_sec</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+</span><span id="__code-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"处理器延迟了 </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sleep_sec</span><span class="si">}</span><span class="s2"> 秒"</span><span class="p">)</span>
 </span><span id="__code-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>        <span class="k">return</span> <span class="n">result</span>
 </span></code></pre></div>
 <p>现在让我们将其挂在两个路由器上，值不同：</p>

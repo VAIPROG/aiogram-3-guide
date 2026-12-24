@@ -1705,7 +1705,7 @@
 users with many ways to input information. 
 One of them is commands: keywords that start with a slash, such as <code>/new</code> or <code>/ban</code>. 
 Sometimes, a bot can be designed to expect some <em>arguments</em> after the command itself, 
-like <code>/ban 2d</code> or <code>/set_timer 20h This is delayed message</code>. 
+like <code>/ban 2d</code> or <code>/set_timer 2h Remind me about the meeting</code>.
 The aiogram library includes a <code>Command()</code> filter, which makes developers' lives easier. 
 Let's implement the last example in code:</p>
 <div class="highlight"><pre><span></span><code><span id="__code-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nd">@router</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="s2">"set_timer"</span><span class="p">))</span>
@@ -1727,15 +1727,17 @@ Let's implement the last example in code:</p>
 </span><span id="__code-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
 </span><span id="__code-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
 </span><span id="__code-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>            <span class="s2">"Error: incorrect command format. Example:</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="__code-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>            <span class="s2">"/set_timer &lt;time&gt; &lt;message&gt;"</span>
+</span><span id="__code-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>            <span class="s2">"/set_timer 2h Remind me about the meeting"</span>
 </span><span id="__code-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="p">)</span>
 </span><span id="__code-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>        <span class="k">return</span>
 </span><span id="__code-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="k">await</span> <span class="n">message</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span>
 </span><span id="__code-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        <span class="s2">"Timer added!</span><span class="se">\n</span><span class="s2">"</span>
 </span><span id="__code-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        <span class="sa">f</span><span class="s2">"Time: </span><span class="si">{</span><span class="n">delay_time</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="__code-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        <span class="sa">f</span><span class="s2">"Text: </span><span class="si">{</span><span class="n">text_to_send</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__code-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>    <span class="p">)</span>
+</span><span id="__code-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        <span class="sa">f</span><span class="s2">"Text: </span><span class="si">{</span><span class="n">text_to_send</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="__code-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        <span class="n">parse_mode</span><span class="o">=</span><span class="kc">None</span>
+</span><span id="__code-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    <span class="p">)</span>
 </span></code></pre></div>
+<p>This handler only splits the arguments and echoes them back. It does not schedule a reminder. With <code>parse_mode=None</code>, Telegram displays the text literally, even if it contains HTML tags.</p>
 <p>Let's try passing the command with different arguments (or without any) and check the reaction:</p>
 <p><img alt="Command Arguments" src="../../images/en/messages/command_args.png"></p>
 <p>There may be a minor issue with commands in groups: 
@@ -2123,7 +2125,7 @@ you can place a media file on top with a long caption of 4096 characters below.<
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 21, 2026 07:04:29 UTC"><span class="timeago" datetime="2026-12-21T07:04:29+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 21, 2026 07:04:29 UTC">2026-12-21</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 24, 2026 05:16:51 UTC"><span class="timeago" datetime="2026-12-24T05:16:51+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 24, 2026 05:16:51 UTC">2026-12-24</span>
   </span>
 
     
