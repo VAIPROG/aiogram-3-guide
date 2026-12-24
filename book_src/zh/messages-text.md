@@ -200,7 +200,7 @@ async def start_encoded_deeplink(message: Message, command: CommandObject):
 
 ## 发送文本 {: id="sending" }
 
-用 `answer()` 向当前聊天发送消息，`reply()` 还会引用收到的消息。使用 `bot.send_message()` 时需要明确指定目标聊天。
+Telegram 的 [sendMessage](https://core.telegram.org/bots/api#sendmessage) 方法需要聊天 ID 和消息文本。发送 `/answer_and_reply` 后，三条消息都会出现在当前聊天中，只有第二条会引用你发送的命令。`answer()` 和 `reply()` 会从收到的消息中获取聊天 ID。使用 `bot.send_message()` 时需要自己指定 `chat_id`，因此也可以向机器人有发言权限的其他聊天发送消息。
 
 ```python
 @router.message(Command("answer_and_reply"))
@@ -210,60 +210,47 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 ```
 
-![发送和回复](../images/messages_text/answer_and_reply_dark.png#only-dark){ loading=lazy }
-![发送和回复](../images/messages_text/answer_and_reply_light.png#only-light){ loading=lazy }
+如果想让机器人回复自己刚刚发出的消息，可以保存 `answer()` 返回的 `Message` 对象，再调用 `first.reply()`。试着发送 `/reply_demo`，然后点击第二条消息中的引用，Telegram 就会跳转到第一条消息。
+
+```python
+@router.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("这是一条新消息。")
+    await first.reply("这条消息回复了第一条消息。")
+    await message.bot.send_message(chat_id=message.chat.id, text="这里明确指定了聊天 ID。")
+```
+
+![第二条消息引用了机器人发出的第一条消息](../images/zh/messages/reply_demo_dark.png#only-dark){ loading=lazy }
+![第二条消息引用了机器人发出的第一条消息](../images/zh/messages/reply_demo_light.png#only-light){ loading=lazy }
 
 ## 格式化输出 {: id="formatting-options" }
 
-发送消息时选择格式由 `parse_mode` 参数决定，例如：
+参数 `parse_mode` 告诉 Telegram 如何解析标记。创建机器人时，先把 HTML 设为默认模式。这里的 `config` 来自[快速入门](quickstart.md)。加上 `F.text` 后，只有文本消息中的 `/formatting` 才能触发处理器。如果省略这个过滤器，在照片说明中写入同一命令也可能触发处理器。
+
 ```python
-from aiogram import F
-from aiogram.types import Message
-from aiogram.filters import Command, CommandObject
+from aiogram import Bot, F
+from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-# 如果不指定过滤器 F.text，
-# 那么处理程序甚至会对带有标题 /formatting 的图片起作用
-@router.message(F.text, Command("formatting"))
-async def any_message(message: Message):
-    await message.answer(
-        "Hello, <b>world</b>!", 
-        parse_mode=ParseMode.HTML
-    )
-    await message.answer(
-        r"Hello, *world*\!",
-        parse_mode=ParseMode.MARKDOWN_V2
-    )
+bot = Bot(
+    token=config.bot_token.get_secret_value(),
+    default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+)
 ```
-
-![各种格式的 Hello world](../images/ru/messages/l02_1.png)
-
-如果机器人中普遍使用某种格式，那么每次都指定 `parse_mode` 参数会很麻烦。幸运的是，
-在 aiogram 中，您可以设置机器人的默认参数。为此，创建 `DefaultBotProperties` 对象
-并将所需设置传递给它：
 
 ```python
-from aiogram.client.default import DefaultBotProperties
-
-bot = Bot(
-    token="123:abcxyz",
-    default=DefaultBotProperties(
-        parse_mode=ParseMode.HTML
-        # 这里还有许多其他有趣的设置
-    )
-)
-
-# 在函数中的某个地方...
-await message.answer("带有 <u>HTML 标记</u> 的消息")
-# 要在特定请求中明确禁用格式，
-# 传递 parse_mode=None
-await message.answer(
-    "没有 <s>任何标记</s> 的消息", 
-    parse_mode=None
-)
+@router.message(F.text, Command("formatting"))
+async def any_message(message: Message):
+    await message.answer("你好，<b>世界</b>!", parse_mode=ParseMode.HTML)
+    await message.answer(r"你好，*世界*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer("带有 <u>HTML 标记</u> 的消息")
+    await message.answer("没有 <s>任何标记</s> 的消息", parse_mode=None)
 ```
 
-![设置默认标记类型](../images/ru/messages/l02_2.png)
+![两条带粗体的问候语、带下划线的文本和原样显示的标签](../images/zh/messages/formatting_dark.png#only-dark){ loading=lazy }
+![两条带粗体的问候语、带下划线的文本和原样显示的标签](../images/zh/messages/formatting_light.png#only-light){ loading=lazy }
+
+前两条问候语的显示效果相同。HTML 用 `<b>` 表示粗体，MarkdownV2 用星号，还需要在英文感叹号 `!` 前加反斜杠。字符串前缀 `r` 会保留这个反斜杠。第三次调用使用默认的 HTML 模式，部分文字带有下划线。最后一次调用传入 `parse_mode=None`，关闭本次解析，因此能直接看到 `<s>` 标签。
 
 ## 输入转义 {: id="input-escaping" }
 

@@ -14,9 +14,11 @@
 
 | 语言 | 媒体文件总数 | 语言专属目录中的文件 | 待检查的共用文件 |
 |---|---:|---:|---:|
-| [English](book_src/en/) | 97 | 39 | 58 |
-| [Українська](book_src/uk/) | 96 | 12 | 84 |
-| [简体中文](book_src/zh/) | 96 | 12 | 84 |
+| [English](book_src/en/) | 97 | 41 | 56 |
+| [Українська](book_src/uk/) | 96 | 16 | 80 |
+| [简体中文](book_src/zh/) | 96 | 16 | 80 |
+
+12 张截图展示了三个译本在浅色和深色主题下的[消息回复与格式设置](https://vai-rice.space/aiogram-3-guide/zh/messages-text/#sending)。
 
 另有 6 张 Telegram Desktop 截图展示了在两种主题下发送 `/new` 后的[角色选择界面](https://vai-rice.space/aiogram-3-guide/zh/blog/2026/02/topics-and-llm/#personas)。
 

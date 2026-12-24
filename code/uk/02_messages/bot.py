@@ -62,7 +62,14 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 
 
-@dp.message(Command("formatting"))
+@dp.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("Це нове повідомлення.")
+    await first.reply("Це відповідь на перше повідомлення.")
+    await message.bot.send_message(chat_id=message.chat.id, text="Ідентифікатор чату вказано явно.")
+
+
+@dp.message(F.text, Command("formatting"))
 async def any_message(message: Message):
     """
     Обробник команди /formatting - демонструє різні режими парсингу

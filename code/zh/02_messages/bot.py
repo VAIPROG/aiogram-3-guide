@@ -53,9 +53,16 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 
 
-@dp.message(Command("formatting"))
+@dp.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("这是一条新消息。")
+    await first.reply("这条消息回复了第一条消息。")
+    await message.bot.send_message(chat_id=message.chat.id, text="这里明确指定了聊天 ID。")
+
+
+@dp.message(F.text, Command("formatting"))
 async def any_message(message: Message):
-    await message.answer("你好，<b>世界</b>！", parse_mode=ParseMode.HTML)
+    await message.answer("你好，<b>世界</b>!", parse_mode=ParseMode.HTML)
     await message.answer(r"你好，*世界*\!", parse_mode=ParseMode.MARKDOWN_V2)
     await message.answer("带有 <u>HTML 标记</u> 的消息")
     await message.answer("没有 <s>任何标记</s> 的消息", parse_mode=None)

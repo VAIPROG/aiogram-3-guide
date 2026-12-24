@@ -62,7 +62,14 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 
 
-@dp.message(Command("formatting"))
+@dp.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("This is a new message.")
+    await first.reply("This reply quotes the first message.")
+    await message.bot.send_message(chat_id=message.chat.id, text="The chat ID was set explicitly.")
+
+
+@dp.message(F.text, Command("formatting"))
 async def any_message(message: Message):
     """
     Handler for /formatting command - demonstrates different parse modes

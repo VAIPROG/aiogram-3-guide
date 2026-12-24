@@ -207,7 +207,7 @@ See [Telegram’s client link reference](https://core.telegram.org/api/links) fo
 
 ## Sending text {: id="sending" }
 
-`answer()` sends to the current chat. `reply()` also quotes the incoming message. With `bot.send_message()` you choose the destination explicitly.
+Telegram’s [sendMessage](https://core.telegram.org/bots/api#sendmessage) method needs a chat ID and some text. Run `/answer_and_reply`. All three messages go to the same chat. Only the second one quotes your command. Both `answer()` and `reply()` take the destination from the incoming message. With `bot.send_message()` you specify `chat_id` yourself, so you can also send to another chat where the bot can post.
 
 ```python
 @router.message(Command("answer_and_reply"))
@@ -217,60 +217,47 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 ```
 
-![Sending and replying](../images/messages_text/answer_and_reply_dark.png#only-dark){ loading=lazy }
-![Sending and replying](../images/messages_text/answer_and_reply_light.png#only-light){ loading=lazy }
+What if the bot should reply to its own message? Save the `Message` returned by `answer()` and call `first.reply()`. Try `/reply_demo` and tap the quoted text in the second bubble. Telegram jumps to the first message.
+
+```python
+@router.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("This is a new message.")
+    await first.reply("This reply quotes the first message.")
+    await message.bot.send_message(chat_id=message.chat.id, text="The chat ID was set explicitly.")
+```
+
+![The second message quotes the first bot message](../images/en/messages/reply_demo_dark.png#only-dark){ loading=lazy }
+![The second message quotes the first bot message](../images/en/messages/reply_demo_light.png#only-light){ loading=lazy }
 
 ## Formatted Output {: id="formatting-options" }
 
-The choice of formatting when sending messages is determined by the `parse_mode` argument, for example:
+The `parse_mode` parameter tells Telegram how to interpret markup. Set HTML as the default when creating the bot. Here `config` comes from the [quick start](quickstart.md). The `F.text` filter limits `/formatting` to text messages. Without it, a photo with that command in its caption could also trigger the handler.
+
 ```python
-from aiogram import F
-from aiogram.types import Message
-from aiogram.filters import Command, CommandObject
+from aiogram import Bot, F
+from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-# If you don't specify the F.text filter,
-# then the handler will even trigger on an image with the caption /test
-@router.message(F.text, Command("formatting"))
-async def any_message(message: Message):
-    await message.answer(
-        "Hello, <b>world</b>!", 
-        parse_mode=ParseMode.HTML
-    )
-    await message.answer(
-        r"Hello, *world*\!",
-        parse_mode=ParseMode.MARKDOWN_V2
-    )
+bot = Bot(
+    token=config.bot_token.get_secret_value(),
+    default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+)
 ```
-
-![Hello world with different formatting](../images/en/messages/l02_1.png)
-
-If a particular formatting is used throughout the bot, specifying the `parse_mode` argument each time can be quite cumbersome. 
-Fortunately, in aiogram, you can set default bot parameters. To do this, create a `DefaultBotProperties` object 
-and pass the required settings into it:
 
 ```python
-from aiogram.client.default import DefaultBotProperties
-
-bot = Bot(
-    token="123:abcxyz",
-    default=DefaultBotProperties(
-        parse_mode=ParseMode.HTML
-        # there are many other interesting settings here
-    )
-)
-
-# somewhere in a function...
-await message.answer("Message with <u>HTML markup</u>")
-# to explicitly disable formatting in a specific request, 
-# pass parse_mode=None
-await message.answer(
-    "Message without <s>any markup</s>", 
-    parse_mode=None
-)
+@router.message(F.text, Command("formatting"))
+async def any_message(message: Message):
+    await message.answer("Hello, <b>world</b>!", parse_mode=ParseMode.HTML)
+    await message.answer(r"Hello, *world*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer("Message with <u>HTML markup</u>")
+    await message.answer("Message without <s>any markup</s>", parse_mode=None)
 ```
 
-![Default formatting type setting](../images/en/messages/l02_2.png)
+![Two bold greetings, underlined HTML and literal tags](../images/en/messages/formatting_dark.png#only-dark){ loading=lazy }
+![Two bold greetings, underlined HTML and literal tags](../images/en/messages/formatting_light.png#only-light){ loading=lazy }
+
+The first two lines look identical. HTML uses `<b>`, while MarkdownV2 uses asterisks and requires a backslash before `!`. The raw string preserves that backslash. The third call inherits HTML, so Telegram underlines part of the text. Passing `parse_mode=None` disables parsing for the last call and leaves the `<s>` tags visible.
 
 ## Input Escaping {: id="input-escaping" }
 

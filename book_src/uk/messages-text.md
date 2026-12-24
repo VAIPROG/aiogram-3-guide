@@ -201,7 +201,7 @@ async def start_encoded_deeplink(message: Message, command: CommandObject):
 
 ## Надсилання тексту {: id="sending" }
 
-Метод `answer()` пише в поточний чат. Метод `reply()` також посилається на вхідне повідомлення. У `bot.send_message()` ви самі вказуєте чат.
+Метод [sendMessage](https://core.telegram.org/bots/api#sendmessage) приймає ідентифікатор чату й текст. Надішліть `/answer_and_reply`. Усі три повідомлення з’являться в тому самому чаті, але лише друге цитуватиме команду. Методи `answer()` і `reply()` беруть ідентифікатор чату з отриманого повідомлення. У `bot.send_message()` ви вказуєте `chat_id` самостійно, тому можете надіслати текст і в інший чат, де боту дозволено писати.
 
 ```python
 @router.message(Command("answer_and_reply"))
@@ -211,60 +211,47 @@ async def send(message: Message):
     await message.bot.send_message(chat_id=message.chat.id, text="3")
 ```
 
-![Надсилання й відповідь](../images/messages_text/answer_and_reply_dark.png#only-dark){ loading=lazy }
-![Надсилання й відповідь](../images/messages_text/answer_and_reply_light.png#only-light){ loading=lazy }
+Як відповісти на власне повідомлення бота? Збережіть об’єкт `Message`, який повертає `answer()`, і викличте `first.reply()`. Надішліть `/reply_demo` та натисніть цитату в другому повідомленні. Telegram перейде до першого.
+
+```python
+@router.message(Command("reply_demo"))
+async def reply_demo(message: Message):
+    first = await message.answer("Це нове повідомлення.")
+    await first.reply("Це відповідь на перше повідомлення.")
+    await message.bot.send_message(chat_id=message.chat.id, text="Ідентифікатор чату вказано явно.")
+```
+
+![Друге повідомлення цитує перше повідомлення бота](../images/uk/messages/reply_demo_dark.png#only-dark){ loading=lazy }
+![Друге повідомлення цитує перше повідомлення бота](../images/uk/messages/reply_demo_light.png#only-light){ loading=lazy }
 
 ## Форматований вивід {: id="formatting-options" }
 
-За вибір форматування при відправці повідомлень відповідає аргумент `parse_mode`, наприклад:
+Параметр `parse_mode` визначає, як Telegram оброблятиме розмітку. Під час створення бота виберемо HTML за замовчуванням. Об’єкт `config` візьмемо з [першого розділу](quickstart.md). Завдяки фільтру `F.text` команда `/formatting` спрацює лише в текстовому повідомленні. Без нього обробник міг би спрацювати й для фото з цією командою в підписі.
+
 ```python
-from aiogram import F
-from aiogram.types import Message
-from aiogram.filters import Command, CommandObject
+from aiogram import Bot, F
+from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-# Якщо не вказати фільтр F.text, 
-# то хендлер спрацює навіть на картинку з підписом /test
-@router.message(F.text, Command("formatting"))
-async def any_message(message: Message):
-    await message.answer(
-        "Hello, <b>world</b>!", 
-        parse_mode=ParseMode.HTML
-    )
-    await message.answer(
-        r"Hello, *world*\!",
-        parse_mode=ParseMode.MARKDOWN_V2
-    )
+bot = Bot(
+    token=config.bot_token.get_secret_value(),
+    default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+)
 ```
-
-![Hello world з різним форматуванням](../images/ru/messages/l02_1.png)
-
-Якщо в боті скрізь використовується певне форматування, то кожен раз вказувати аргумент `parse_mode` досить 
-обтяжливо. На щастя, в aiogram можна задати параметри бота за замовчуванням. Для цього створіть об'єкт `DefaultBotProperties` 
-і передайте туди потрібні налаштування:
 
 ```python
-from aiogram.client.default import DefaultBotProperties
-
-bot = Bot(
-    token="123:abcxyz",
-    default=DefaultBotProperties(
-        parse_mode=ParseMode.HTML
-        # тут ще багато інших цікавих налаштувань
-    )
-)
-
-# де-небудь у функції...
-await message.answer("Повідомлення з <u>HTML-розміткою</u>")
-# щоб явно вимкнути форматування в конкретному запиті, 
-# передайте parse_mode=None
-await message.answer(
-    "Повідомлення без <s>якої-либо розмітки</s>", 
-    parse_mode=None
-)
+@router.message(F.text, Command("formatting"))
+async def any_message(message: Message):
+    await message.answer("Привіт, <b>світе</b>!", parse_mode=ParseMode.HTML)
+    await message.answer(r"Привіт, *світе*\!", parse_mode=ParseMode.MARKDOWN_V2)
+    await message.answer("Повідомлення з <u>HTML розміткою</u>")
+    await message.answer("Повідомлення без <s>будь-якої розмітки</s>", parse_mode=None)
 ```
 
-![Налаштування типу розмітки за замовчуванням](../images/ru/messages/l02_2.png)
+![Два привітання з жирним текстом, підкреслення й видимі теги](../images/uk/messages/formatting_dark.png#only-dark){ loading=lazy }
+![Два привітання з жирним текстом, підкреслення й видимі теги](../images/uk/messages/formatting_light.png#only-light){ loading=lazy }
+
+Перші два привітання виглядають однаково. В HTML жирний шрифт задає тег `<b>`, а в MarkdownV2 — зірочки. У MarkdownV2 перед `!` ставимо зворотну скісну риску. Префікс `r` зберігає її в рядку. Третій виклик успадковує HTML, тому частину тексту підкреслено. В останньому виклику `parse_mode=None` вимикає розбір розмітки, тож теги `<s>` видно в повідомленні.
 
 ## Екранування введення {: id="input-escaping" }
 
