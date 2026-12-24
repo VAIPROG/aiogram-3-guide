@@ -196,7 +196,7 @@ async def send_gif(message: Message):
     Показує позиціонування підпису над медіа
     """
     await message.answer_animation(
-        animation="<gif file_id>",     # Замініть на справжній file_id
+        animation="<file_id гіфки>",     # Замініть на справжній file_id
         caption="Я сьогодні:",
         show_caption_above_media=True  # Показати підпис над GIF
     )
@@ -409,7 +409,7 @@ async def cmd_album(message: Message):
     
     # Метод 3: Використання існуючого file_id (найефективніше для повторного використання)
     album_builder.add_photo(
-        media="<your file_id>"  # Замінити на справжній file_id з попередніх завантажень
+        media="<ваш file_id>"  # Замінити на справжній file_id з попередніх завантажень
     )
     
     # Відправити медіагрупу - не забути викликати build()!

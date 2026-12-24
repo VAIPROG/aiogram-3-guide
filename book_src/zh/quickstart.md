@@ -95,15 +95,15 @@ async def any_message(                   # [4]
 async def main():
     token = getenv("BOT_TOKEN")          # [7]
     if not token:                        # [7]
-        error = "No token provided"      # [7]
+        error = "未提供机器人令牌"      # [7]
         raise ValueError(error)          # [7]
     bot = Bot(token=token)               # [8]
 
-    print("Starting bot...")
+    print("正在启动机器人…")
     try:
         await dp.start_polling(bot)      # [9]
     finally:
-        print("Bot stopped")
+        print("机器人已停止")
 
 
 if __name__ == '__main__':
@@ -284,7 +284,7 @@ uv add pydantic-settings structlog
 
 如果目录是 git 存储库的一部分，请确保将 `settings.toml` 添加到 `.gitignore`。
 `config.py` 和 `logging_config.py` 文件的内容来自本书 git 存储库的 
-[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/01_quickstart) 目录。
+[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/01_quickstart/chapter/bot) 目录。
 接下来我们将直接讨论业务逻辑。
 
 
@@ -468,11 +468,11 @@ async def main() -> None:
     dp.include_routers(*get_routers())
 
     # 在轮询模式下启动机器人
-    await logger.ainfo("Starting polling...")
+    await logger.ainfo("开始轮询…")
     try:
         await dp.start_polling(bot)
     finally:
-        await logger.ainfo("Bot stopped")
+        await logger.ainfo("机器人已停止")
 
 
 asyncio.run(main())
@@ -500,7 +500,7 @@ allow_third_party_logs = true
 
 ```
 $ uv run -m bot              
-2026-05-07 14:38:49 [info] Starting polling...            project_name=hello_world
+2026-05-07 14:38:49 [info] 开始轮询…            project_name=hello_world
 2026-05-07 14:38:49 [info] Start polling                  project_name=hello_world
 2026-05-07 14:38:49 [info] Run polling for bot @bot id=1234567890 - 'test_bot' project_name=hello_world
 ```

@@ -101,15 +101,15 @@ async def any_message(                   # [4]
 async def main():
     token = getenv("BOT_TOKEN")          # [7]
     if not token:                        # [7]
-        error = "No token provided"      # [7]
+        error = "Не вказано токен бота"      # [7]
         raise ValueError(error)          # [7]
     bot = Bot(token=token)               # [8]
 
-    print("Starting bot...")
+    print("Запускаємо бота…")
     try:
         await dp.start_polling(bot)      # [9]
     finally:
-        print("Bot stopped")
+        print("Бота зупинено")
 
 
 if __name__ == '__main__':
@@ -283,7 +283,7 @@ uv add pydantic-settings structlog
 
 Якщо каталог є частиною git-репозиторію, то обов'язково додайте `settings.toml` в `.gitignore`. Вміст файлів 
 `config.py` і `logging_config.py` візьміть з каталогу 
-[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/uk/01_quickstart) з git-репозиторію
+[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/uk/01_quickstart/chapter/bot) з git-репозиторію
 до цієї книги. Далі поговоримо вже безпосередньо про бізнес-логіку.
 
 
@@ -457,11 +457,11 @@ async def main() -> None:
     dp.include_routers(*get_routers())
 
     # Запуск бота в режимі поллінгу
-    await logger.ainfo("Starting polling...")
+    await logger.ainfo("Починаємо опитування сервера…")
     try:
         await dp.start_polling(bot)
     finally:
-        await logger.ainfo("Bot stopped")
+        await logger.ainfo("Бота зупинено")
 
 
 asyncio.run(main())
@@ -489,7 +489,7 @@ allow_third_party_logs = true
 
 ```
 $ uv run -m bot              
-2026-05-07 14:38:49 [info] Starting polling...            project_name=hello_world
+2026-05-07 14:38:49 [info] Починаємо опитування сервера…            project_name=hello_world
 2026-05-07 14:38:49 [info] Start polling                  project_name=hello_world
 2026-05-07 14:38:49 [info] Run polling for bot @bot id=1234567890 - 'test_bot' project_name=hello_world
 ```
