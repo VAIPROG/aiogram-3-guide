@@ -36,7 +36,7 @@ async def main():
     )
 
     logger: FilteringBoundLogger = structlog.get_logger()
-    await logger.ainfo("Starting polling...")
+    await logger.ainfo("Починаємо опитування сервера…")
 
     try:
         await dp.start_polling(bot)

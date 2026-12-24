@@ -36,7 +36,7 @@ async def any_message(
 async def main():
     bot_token = getenv("BOT_TOKEN")
     if not bot_token:
-        error = "No token provided"
+        error = "未提供机器人令牌"
         raise ValueError(error)
 
     bot = Bot(token=bot_token)

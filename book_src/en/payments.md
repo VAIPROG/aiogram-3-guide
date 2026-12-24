@@ -36,12 +36,9 @@ First and foremost, aiogram, version 3.7.0 or higher. While support for the
 which corresponds to version 3.7 in aiogram.
 
 For log display, we use the [structlog](https://www.structlog.org/en/stable/) library. 
-It won't be visible in the code snippets in this text, but it is present in the [source code for this chapter](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments).
+It won't be visible in the code snippets in this text, but it is present in the [source code for this chapter](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/en/09_payments).
 
-The informational texts sent by the bot use [Project Fluent](https://projectfluent.org/) from Mozilla. 
-Besides Python code snippets, you will see corresponding localization strings. To simplify our task 
-and help you focus on the new material, let's assume that user language doesn't matter; the bot will always 
-return strings in Russian from a single file.
+The bot reads its messages from `bot/l10n/locale.ftl` using [Project Fluent](https://projectfluent.org/). This example always uses English, regardless of the user’s Telegram language. Try amounts 1 and 2. Fluent selects `one` for “1 star” and `other` for “2 stars”.
 
 !!! info ""
     If you want to learn more about localizing Telegram bots for multiple languages without the above limitations, 
@@ -54,15 +51,14 @@ On the `/start` command, the bot should display a nice text like this:
 
 ```fluent
 cmd-start =
-    Hello! Thank you for using the bot. 
-    Available commands:
+    Hello! Thank you for using this bot. Available commands:
 
     • /donate_1: donate 1 star.
     • /donate_25: donate 25 stars.
     • /donate_50: donate 50 stars.
     • /donate <number>: donate <number> stars.
     • /paysupport: help with purchases.
-    • /refund: payment refund.
+    • /refund: refund a payment.
 ```
 
 Code:
@@ -82,7 +78,7 @@ async def cmd_start(
 This bot has HTML markup mode enabled by default, but the start message cannot be sent with this mode, since 
 the substring <code><&#8288;number&#8288;></code> is used. Therefore, `parse_mode` is set to `None`. The `l10n` parameter – 
 is a middleware for localization that supplies the handler with a `FluentLocalization` object. If anything is unclear, 
-check the [source code](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments) for this chapter.
+check the [source code](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/en/09_payments) for this chapter.
 
 ### `/donate` Commands {: id="commands-donate" }
 
@@ -105,8 +101,7 @@ async def cmd_donate(
     command: CommandObject,
     l10n: FluentLocalization,
 ):
-    # If this is a /donate NUMBER command,
-    # extract the number from the command text
+    # For /donate_25, read the amount from the command name.
     if command.command != "donate":
         amount = int(command.command.split("_")[1])
     # Otherwise, try to parse user input
@@ -222,17 +217,15 @@ async def cmd_link(
 New strings in localization:
 
 ```fluent
-invoice-title = Voluntary donation
+invoice-title = Voluntary Donation
+
 invoice-description =
     {$starsCount ->
         [one] {$starsCount} star
-        [few] {$starsCount} stars
        *[other] {$starsCount} stars
 }
 
-custom-donate-input-error = 
-    Please enter the amount in the format <code>/donate NUMBER</code>, 
-    where NUMBER is from 1 to 2500 inclusive.
+custom-donate-input-error = Please enter the amount in the format <code>/donate NUMBER</code>, where NUMBER is between 1 and 2500 inclusive.
 
 invoice-link-text =
     Use <a href="{$link}">this link</a> to donate 1 star.
@@ -246,8 +239,7 @@ and either confirm the purchase or cancel it. Why cancel? For example, a user tr
 Or they are banned in the bot and shouldn't be able to purchase anything. Anything is possible. 
 If the purchase should be cancelled, the bot must respond to the PreCheckoutQuery with `ok=False` and a clear error message. For example:
 
-```text
-# Error message in the FTL file:
+```fluent
 pre-checkout-failed-reason = No more room for money 😭
 ```
 
@@ -305,12 +297,12 @@ Update the localization:
 
 ```fluent
 payment-successful =
-    <b>Thank you very much!</b>
+    <b>Thank you so much!</b>
 
     Your transaction ID:
     <code>{$id}</code>
 
-    Save it in case you need a refund in the future 😢
+    Save it in case you need to refund in the future 😢
 ```
 
 ![type:video](../images/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
@@ -390,20 +382,21 @@ This time we need to add more texts to the localization:
 
 ```fluent
 refund-successful =
-    Refund completed successfully. The spent stars have already returned to your Telegram account.
+    Refund completed successfully. The spent stars have already been returned to your Telegram account.
 
 refund-no-code-provided =
     Please enter the command <code>/refund CODE</code>, where CODE is the transaction ID.
-    You can see it after completing the payment, as well as in the "Stars" section in the Telegram app.
+    You can see it after completing a payment, as well as in the "Stars" section of the Telegram app.
 
 refund-code-not-found =
-    Purchase code not found. Please check the data you entered and try again.
+    This purchase code was not found. Please check the entered data and try again.
+    Note that you can only refund stars for transactions made in this bot.
 
 refund-already-refunded =
-    A refund for this purchase has already been made.
+    A refund has already been processed for this purchase.
 
 cmd-paysupport =
-    If you want to return funds for a purchase, use the /refund command
+    If you want to refund a purchase, use the /refund command
 ```
 
 Result:

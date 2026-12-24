@@ -6,21 +6,20 @@ from aiogram.types import Message
 
 class HasUsernamesFilter(BaseFilter):
     async def __call__(self, message: Message) -> Union[bool, Dict[str, Any]]:
-        # Если entities вообще нет, вернётся None,
-        # в этом случае считаем, что это пустой список
+        # Treat a missing list of entities as an empty list.
         entities = message.entities or []
 
-        # Проверяем любые юзернеймы и извлекаем их из текста
-        # методом extract_from(). Подробнее см. главу
-        # про работу с сообщениями
+        # Extract mentions using Telegram’s UTF-16 offsets.
+        # See the section on entities in the chapter
+        # on text messages.
         found_usernames = [
             item.extract_from(message.text) for item in entities
             if item.type == "mention"
         ]
 
-        # Если юзернеймы есть, то "проталкиваем" их в хэндлер
-        # по имени "usernames"
+        # Pass any mentions to the handler
+        # as the usernames argument.
         if len(found_usernames) > 0:
             return {"usernames": found_usernames}
-        # Если не нашли ни одного юзернейма, вернём False
+        # Skip the handler if there are no mentions.
         return False

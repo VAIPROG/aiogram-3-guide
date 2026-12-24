@@ -68,7 +68,7 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 
 def get_yes_no_kb() -> ReplyKeyboardMarkup:
     kb = ReplyKeyboardBuilder()
-    kb.button(text="Да")
+    kb.button(text="是")
     kb.button(text="否")
     kb.adjust(2)
     return kb.as_markup(resize_keyboard=True)
@@ -93,7 +93,7 @@ async def cmd_start(message: Message):
         reply_markup=get_yes_no_kb()
     )
 
-@router.message(F.text.lower() == "да")
+@router.message(F.text.lower() == "是")
 async def answer_yes(message: Message):
     await message.answer(
         "太好了！",

@@ -337,7 +337,7 @@ async def message_with_usernames(
 
 Алекс, засновник й головний розробник aiogram, написав бібліотеку 
 [magic-filter](https://github.com/aiogram/magic-filter/), яка реалізує динамічне отримання 
-значень атрибутів об'єктів (этакий `getattr` на максималах). Більше того, вона вже поставляється разом з **aiogram 3.x**. 
+значень атрибутів об'єктів (розширений аналог `getattr`). Більше того, вона вже поставляється разом з **aiogram 3.x**.
 Якщо ви встановили собі «тройку», значить, у вас уже встановлена **magic-filter**.
 
 !!! info ""
@@ -409,7 +409,7 @@ from aiogram.types import Message, Chat
 
 @router.message(F.forward_from_chat[F.type == "channel"].as_("channel"))
 async def forwarded_from_channel(message: Message, channel: Chat):
-    await message.answer(f"This channel's ID is {channel.id}")
+    await message.answer(f"ID цього каналу {channel.id}")
 ```
 
 Ще більш складний приклад. За допомогою magic-filter можна перевірити елементи списку на відповідність якомусь признаку:
@@ -419,12 +419,12 @@ from aiogram.enums import MessageEntityType
 
 @router.message(F.entities[:].type == MessageEntityType.EMAIL)
 async def all_emails(message: Message):
-    await message.answer("All entities are emails")
+    await message.answer("Усі сутності — електронні адреси")
 
 
 @router.message(F.entities[...].type == MessageEntityType.EMAIL)
 async def any_emails(message: Message):
-    await message.answer("At least one email!")
+    await message.answer("Є принаймні одна електронна адреса!")
 ```
 
 ### MagicData {: id="magic-data" }
@@ -471,7 +471,7 @@ async def any_callback(callback: CallbackQuery):
     )
 
 # Хендлери цього роутера використовуються ПОЗА режимом обслуговування,
-# тобто коли maintenance_mode дорівнює False або взагалі не указаний
+# тобто коли maintenance_mode дорівнює False або взагалі не вказано
 @regular_router.message(CommandStart())
 async def cmd_start(message: Message):
     builder = InlineKeyboardBuilder()
@@ -510,7 +510,7 @@ if __name__ == "__main__":
 !!! tip "Всього має бути в міру"
     Magic-filter надає доволі потужний інструмент для фільтрування й часто дозволяє компактно описати складну логіку, 
     але це не панацея й не універсальне засіб. Якщо ви не можете на льоту написати красивий магічний фільтр, 
-    не потрібно переживати; просто зробіть [клас-фільтр](filters-and-middlewares.md/#filters-as-classes). 
+    не потрібно переживати; просто зробіть [клас-фільтр](filters-and-middlewares.md#filters-as-classes).
     Ніхто вас за це не засудить.
 
 
@@ -566,9 +566,9 @@ class SomeMiddleware(BaseMiddleware):
         event: TelegramObject,
         data: Dict[str, Any]
     ) -> Any:
-        print("Before handler")
+        print("До обробника")
         result = await handler(event, data)
-        print("After handler")
+        print("Після обробника")
         return result
 ```
 
@@ -602,23 +602,23 @@ class SomeMiddleware(BaseMiddleware):
 
 Якщо повідомлення (`Message`) в кінцевому рахунку обробилось яким-то хендлером:
 
-1. `[Update Outer] Before handler`
-2. `[Update Inner] Before handler`
-3. `[Message Outer] Before handler`
-4. `[Message Inner] Before handler`
-5. `[Message Inner] After handler`
-6. `[Message Outer] After handler`
-7. `[Update Inner] After handler`
-8. `[Update Outer] After handler`
+1. `[Update Outer] До обробника`
+2. `[Update Inner] До обробника`
+3. `[Message Outer] До обробника`
+4. `[Message Inner] До обробника`
+5. `[Message Inner] Після обробника`
+6. `[Message Outer] Після обробника`
+7. `[Update Inner] Після обробника`
+8. `[Update Outer] Після обробника`
 
 Якщо повідомлення не знайшло потрібний хендлер:
 
-1. `[Update Outer] Before handler`
-2. `[Update Inner] Before handler`
-3. `[Message Outer] Before handler`
-4. `[Message Outer] After handler`
-5. `[Update Inner] After handler`
-6. `[Update Outer] After handler`
+1. `[Update Outer] До обробника`
+2. `[Update Inner] До обробника`
+3. `[Message Outer] До обробника`
+4. `[Message Outer] Після обробника`
+5. `[Update Inner] Після обробника`
+6. `[Update Outer] Після обробника`
 
 !!! question "Банимо користувачів у боті"
     Дуже часто в групах по Telegram-ботам питають один і той же питання: «а як банити користувача в боті, щоб 
@@ -654,12 +654,12 @@ class SlowpokeMiddleware(BaseMiddleware):
             event: TelegramObject,
             data: Dict[str, Any],
     ) -> Any:
-        # Чекаємо указану кількість секунд й передаємо керування далі по ланцюгу
+        # Чекаємо вказану кількість секунд й передаємо керування далі по ланцюгу
         # (це може бути як хендлер, так і наступна мідлварь)
         await asyncio.sleep(self.sleep_sec)
         result = await handler(event, data)
         # Якщо в хендлері зробити return, то це значення потраплятиме в result
-        print(f"Handler was delayed by {self.sleep_sec} seconds")
+        print(f"Затримка обробника — {self.sleep_sec} с")
         return result
 ```
 
@@ -684,7 +684,7 @@ router2.message.middleware(SlowpokeMiddleware(sleep_sec=10))
 словник чим угодно. Більше того, пізніше викликані мідлвари можуть бачити те, що туди положили раніше викликані.
 
 Розглянемо наступну ситуацію: перша мідлварь за Telegram ID користувача отримує якийсь внутрішній айдішник (наприклад, з 
-ніби побічного сервісу), а друга мідлварь за цим внутрішнім айді обчислює «щасливий місяць» користувача
+ніби стороннього сервісу), а друга мідлварь за цим внутрішнім айді обчислює «щасливий місяць» користувача
 (залишок від ділення внутрішнього айді на 12). Усе це кладеться в хендлер, який радує або сумує людину, яка викликала 
 команду. Звучить складно, але зараз все зрозумієте. Почнемо з мідлварів:
 
@@ -695,10 +695,10 @@ from datetime import datetime
 from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
-# Мідлварь, яка достає внутрішній айді користувача з якогось побічного сервісу
+# Мідлварь, яка достає внутрішній айді користувача з якогось стороннього сервісу
 class UserInternalIdMiddleware(BaseMiddleware):
-    # Розумієтесь, ніякого сервісу у нас у прикладі немає,
-    # а тільки суровий рандом:
+    # У прикладі ми не звертаємося до сервісу,
+    # а генеруємо випадкове число.
     def get_internal_id(self, user_id: int) -> int:
         return randint(100_000_000, 900_000_000) + user_id
 
@@ -757,7 +757,7 @@ async def main():
 
 Ось які результати вийшли в листопаді (11-й місяць):
 
-![У кого-то місяць щасливий, а у кого-то не дуже](../images/filters-and-middlewares/happymonth.png)
+![Для когось місяць щасливий, а для когось ні](../images/filters-and-middlewares/happymonth.png)
 
 #### Ніяких колбеків у вихідні! {: id="no-callbacks-on-weekend" }
 
@@ -802,7 +802,7 @@ class WeekendCallbackMiddleware(BaseMiddleware):
         # то продовжуємо обробку.
         if not self.is_weekend():
             return await handler(event, data)
-        # В противному разі відповідаємо на колбек самостійно
+        # В іншому разі відповідаємо на колбек самостійно
         # й припиняємо подальшу обробку
         await event.answer(
             "Яка робота? Завод зупинений до понеділка!",
@@ -825,7 +825,7 @@ async def cmd_checkin(message: Message):
 async def callback_checkin(callback: CallbackQuery):
     # Тут багато складного коду
     await callback.answer(
-        text="Спасибо, що підтвердили свою присутність!",
+        text="Дякую, що підтвердили свою присутність!",
         show_alert=True
     )
 
@@ -883,7 +883,7 @@ class ChatActionMiddleware(BaseMiddleware):
     ) -> Any:
         long_operation_type = get_flag(data, "long_operation")
 
-        # Якщо такого прапору на хендлері немає
+        # Якщо такого прапорця на хендлері немає
         if not long_operation_type:
             return await handler(event, data)
 

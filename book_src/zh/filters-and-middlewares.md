@@ -402,7 +402,7 @@ from aiogram.types import Message, Chat
 
 @router.message(F.forward_from_chat[F.type == "channel"].as_("channel"))
 async def forwarded_from_channel(message: Message, channel: Chat):
-    await message.answer(f"This channel's ID is {channel.id}")
+    await message.answer(f"频道 ID 为 {channel.id}")
 ```
 
 一个更复杂的例子。使用 magic-filter，你可以检查列表中的元素是否符合某个条件：
@@ -412,12 +412,12 @@ from aiogram.enums import MessageEntityType
 
 @router.message(F.entities[:].type == MessageEntityType.EMAIL)
 async def all_emails(message: Message):
-    await message.answer("All entities are emails")
+    await message.answer("所有实体都是电子邮件地址")
 
 
 @router.message(F.entities[...].type == MessageEntityType.EMAIL)
 async def any_emails(message: Message):
-    await message.answer("At least one email!")
+    await message.answer("至少有一个电子邮件地址！")
 ```
 
 ### MagicData {: id="magic-data" }
@@ -503,7 +503,7 @@ if __name__ == "__main__":
 !!! tip "适度最好"
     Magic-filter 提供了一个相当强大的过滤工具，有时可以紧凑地描述复杂的逻辑，
     但这不是万能的。如果你不能立即写出一个漂亮的魔法过滤器，
-    不要担心；只需制作一个[过滤器类](filters-and-middlewares.md/#filters-as-classes)。
+    不要担心；只需制作一个[过滤器类](filters-and-middlewares.md#filters-as-classes)。
     没有人会因此指责你。
 
 
@@ -558,9 +558,9 @@ class SomeMiddleware(BaseMiddleware):
         event: TelegramObject,
         data: Dict[str, Any]
     ) -> Any:
-        print("Before handler")
+        print("调用处理器之前")
         result = await handler(event, data)
-        print("After handler")
+        print("调用处理器之后")
         return result
 ```
 
@@ -595,23 +595,23 @@ class SomeMiddleware(BaseMiddleware):
 
 如果消息（`Message`）最终被某个处理器处理：
 
-1. `[Update Outer] Before handler`
-2. `[Update Inner] Before handler`
-3. `[Message Outer] Before handler`
-4. `[Message Inner] Before handler`
-5. `[Message Inner] After handler`
-6. `[Message Outer] After handler`
-7. `[Update Inner] After handler`
-8. `[Update Outer] After handler`
+1. `[Update Outer] 调用处理器之前`
+2. `[Update Inner] 调用处理器之前`
+3. `[Message Outer] 调用处理器之前`
+4. `[Message Inner] 调用处理器之前`
+5. `[Message Inner] 调用处理器之后`
+6. `[Message Outer] 调用处理器之后`
+7. `[Update Inner] 调用处理器之后`
+8. `[Update Outer] 调用处理器之后`
 
 如果消息没有找到正确的处理器：
 
-1. `[Update Outer] Before handler`
-2. `[Update Inner] Before handler`
-3. `[Message Outer] Before handler`
-4. `[Message Outer] After handler`
-5. `[Update Inner] After handler`
-6. `[Update Outer] After handler`
+1. `[Update Outer] 调用处理器之前`
+2. `[Update Inner] 调用处理器之前`
+3. `[Message Outer] 调用处理器之前`
+4. `[Message Outer] 调用处理器之后`
+5. `[Update Inner] 调用处理器之后`
+6. `[Update Outer] 调用处理器之后`
 
 !!! question "在机器人中禁止用户"
     在 Telegram 机器人的群组中经常被问到一个问题："如何在机器人中禁止用户，
@@ -651,7 +651,7 @@ class SlowpokeMiddleware(BaseMiddleware):
         await asyncio.sleep(self.sleep_sec)
         result = await handler(event, data)
         # 如果在处理器中执行 return，此值将进入 result
-        print(f"Handler was delayed by {self.sleep_sec} seconds")
+        print(f"处理器延迟了 {self.sleep_sec} 秒")
         return result
 ```
 

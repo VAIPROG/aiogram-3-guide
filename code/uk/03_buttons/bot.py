@@ -110,14 +110,14 @@ async def cmd_special_buttons(message: types.Message):
     # ... а третій знову з двох
     builder.row(
         types.KeyboardButton(
-            text="Вибрати преміум користувача",
-            request_user=types.KeyboardButtonRequestUser(
+            text="Вибрати користувача Telegram Premium",
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
         ),
         types.KeyboardButton(
-            text="Вибрати супергрупу з форумами",
+            text="Вибрати супергрупу з темами",
             request_chat=types.KeyboardButtonRequestChat(
                 request_id=2,
                 chat_is_channel=False,
@@ -133,26 +133,17 @@ async def cmd_special_buttons(message: types.Message):
     )
 
 
-@dp.message(F.user_shared)
-async def on_user_shared(message: types.Message):
-    """
-    Обробник поділеного користувача - спрацьовує при натисканні кнопки запиту користувача
-    """
-    print(
-        f"Запит {message.user_shared.request_id}. "
-        f"ID користувача: {message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"Запит {shared.request_id}. ID користувачів: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    """
-    Обробник поділеного чату - спрацьовує при натисканні кнопки запиту чату
-    """
-    print(
-        f"Запит {message.chat_shared.request_id}. "
-        f"ID чату: {message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"Запит {shared.request_id}. ID чату: {shared.chat_id}")
 
 
 @dp.message(Command("inline_url"))
@@ -170,7 +161,7 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
     
     # Кнопка з Telegram-посиланням
     builder.row(types.InlineKeyboardButton(
-        text="Оф. канал Telegram",
+        text="Офіційний канал Telegram",
         url="tg://resolve?domain=telegram")
     )
 

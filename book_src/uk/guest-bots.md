@@ -35,7 +35,7 @@ description: Гостьовий режим (Guest mode)
 Приклад: відомий "@grok is this true?" з X/Twitter. Різниця в тому, який рівень участі 
 людини в процесі та наскільки синхронний цей процес. Інлайн-режим припускає, 
 що людина вводить усі дані, розглядає варіанти й відправляє потрібний у чат. 
-Гостьовий режим – це "fire and forget", тобто штовхнув бота й спілкуєшся далі де угодно, 
+Гостьовий режим – це "fire and forget", тобто штовхнув бота й спілкуєшся далі де завгодно,
 доки бот виконує завдання. Подивіться на скриншот вище, щоб побачити схожість та відмінність.
 
 Важливо розуміти: гостьовий режим не дає викликаному боту доступу до повідомлень, крім одного-двох (повідомлення, 
@@ -183,19 +183,17 @@ async def guest_message(
         llm_model: str,
         system_prompt: str,
 ) -> None:
-    # Перевірка, чи є викликаюче повідомлення відповіддю на якесь інше.
-    if (replied_message := message.reply_to_message) is None:
-        # Це піде в системний промпт
-        replied_message = "(none provided)"
+    # Перевірка, чи користувач відповів на інше повідомлення.
+    source = message.reply_to_message
+    if source is None:
+        replied_message = "(немає повідомлення, на яке відповідають)"
+    elif source.text:
+        replied_message = source.text
+    elif source.caption:
+        replied_message = f"(Підпис до медіа: {source.caption})"
     else:
-        replied_message = (
-            replied_message.text
-            or f"(some mediafile, contents unknown, "
-               f"but there is a caption: {replied_message.caption})"
-            # Вважаємо, що не вміємо «читати» медіафайли
-            or "(some mediafile, contents unknown)"
-        )
-    # Підготовка системного промта
+        replied_message = "(медіа без підпису)"
+
     prompt = (
         system_prompt
         .replace("{{replied_message}}", replied_message)

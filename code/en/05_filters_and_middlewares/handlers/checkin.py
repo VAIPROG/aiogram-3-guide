@@ -13,7 +13,7 @@ router.message.middleware(WeekendMessageMiddleware())
 @router.message(Command("checkin"))
 async def cmd_checkin(message: Message):
     await message.answer(
-        "Пожалуйста, нажмите на кнопку ниже:",
+        "Press the button below to check in.",
         reply_markup=get_checkin_kb()
     )
 
@@ -21,6 +21,6 @@ async def cmd_checkin(message: Message):
 @router.callback_query(F.data == "confirm")
 async def checkin_confirm(callback: CallbackQuery):
     await callback.answer(
-        "Спасибо, подтверждено!",
+        "Thanks for checking in!",
         show_alert=True
     )

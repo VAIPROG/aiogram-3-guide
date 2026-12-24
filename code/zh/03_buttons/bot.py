@@ -75,14 +75,14 @@ async def cmd_special_buttons(message: types.Message):
     # ... 第三行再次两个
     builder.row(
         types.KeyboardButton(
-            text="选择高级用户",
-            request_user=types.KeyboardButtonRequestUser(
+            text="选择 Telegram Premium 用户",
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
         ),
         types.KeyboardButton(
-            text="选择带有论坛的超级群组",
+            text="选择启用了话题的超级群组",
             request_chat=types.KeyboardButtonRequestChat(
                 request_id=2,
                 chat_is_channel=False,
@@ -98,20 +98,17 @@ async def cmd_special_buttons(message: types.Message):
     )
 
 
-@dp.message(F.user_shared)
-async def on_user_shared(message: types.Message):
-    print(
-        f"请求 {message.user_shared.request_id}。"
-        f"用户 ID：{message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"请求 {shared.request_id}. 用户 ID: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    print(
-        f"请求 {message.chat_shared.request_id}。"
-        f"聊天 ID：{message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"请求 {shared.request_id}. 聊天 ID: {shared.chat_id}")
 
 
 @dp.message(Command("inline_url"))

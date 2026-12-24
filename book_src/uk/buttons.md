@@ -27,11 +27,11 @@ description: Кнопки
 @dp.message(Command("start"))
 async def cmd_start(message: types.Message):
     kb = [
-        [types.KeyboardButton(text="С пюрешкой")],
+        [types.KeyboardButton(text="З пюрешкою")],
         [types.KeyboardButton(text="Без пюрешки")]
     ]
     keyboard = types.ReplyKeyboardMarkup(keyboard=kb)
-    await message.answer("Как подавать котлеты?", reply_markup=keyboard)
+    await message.answer("Як подавати котлети?", reply_markup=keyboard)
 ```
 
 !!! info ""
@@ -58,16 +58,16 @@ async def cmd_start(message: types.Message):
 async def cmd_start(message: types.Message):
     kb = [
         [
-            types.KeyboardButton(text="С пюрешкой"),
+            types.KeyboardButton(text="З пюрешкою"),
             types.KeyboardButton(text="Без пюрешки")
         ],
     ]
     keyboard = types.ReplyKeyboardMarkup(
         keyboard=kb,
         resize_keyboard=True,
-        input_field_placeholder="Выберите способ подачи"
+        input_field_placeholder="Виберіть спосіб подачі"
     )
-    await message.answer("Как подавать котлеты?", reply_markup=keyboard)
+    await message.answer("Як подавати котлети?", reply_markup=keyboard)
 ```
 
 Дивимося — дійсно красиво:
@@ -79,22 +79,22 @@ async def cmd_start(message: types.Message):
 поговоримо в [іншій главі](filters-and-middlewares.md#magic-filters):
 
 ```python
-# новый импорт!
+# новий імпорт!
 from aiogram import F
 
-@dp.message(F.text.lower() == "с пюрешкой")
+@dp.message(F.text.lower() == "з пюрешкою")
 async def with_puree(message: types.Message):
-    await message.reply("Отличный выбор!")
+    await message.reply("Відмінний вибір!")
 
 @dp.message(F.text.lower() == "без пюрешки")
 async def without_puree(message: types.Message):
-    await message.reply("Так невкусно!")
+    await message.reply("Так несмачно!")
 ```
 
 ![Реакція на натиск кнопок](../images/buttons/l03_4.png)
 
 Щоб видалити кнопки, необхідно відправити нове повідомлення зі спеціальною «видаляючою» клавіатурою типу 
-`ReplyKeyboardRemove`. Наприклад: `await message.reply("Отличный выбор!", reply_markup=types.ReplyKeyboardRemove())`
+`ReplyKeyboardRemove`. Наприклад: `await message.reply("Відмінний вибір!", reply_markup=types.ReplyKeyboardRemove())`
 
 ### Keyboard Builder {: id="reply-builder" }
 
@@ -109,7 +109,7 @@ async def without_puree(message: types.Message):
 Створимо пронумеровану клавіатуру розміром 4×4:
 
 ```python
-# новый импорт!
+# новий імпорт!
 from aiogram.utils.keyboard import ReplyKeyboardBuilder
 
 @dp.message(Command("reply_builder"))
@@ -119,7 +119,7 @@ async def reply_builder(message: types.Message):
         builder.add(types.KeyboardButton(text=str(i)))
     builder.adjust(4)
     await message.answer(
-        "Выберите число:",
+        "Виберіть число:",
         reply_markup=builder.as_markup(resize_keyboard=True),
     )
 ```
@@ -160,11 +160,7 @@ async def reply_builder(message: types.Message):
 об'єкт [KeyboardButtonPollType](https://core.telegram.org/bots/api#keyboardbuttonpolltype), 
 необов'язковий аргумент `type` служить для уточнення типу опитування (опитування або вікторина).
 
-**Вибір і відправка боту даних користувача з потрібними критеріями**. Показує вікно вибору користувача зі списку чатів 
-того, хто натиснув на кнопку. Необхідно передати об'єкт 
-[KeyboardButtonRequestUser](https://core.telegram.org/bots/api#keyboardbuttonrequestuser), в якому надо вказати 
-згенерований будь-яким способом айді запиту і критерії, наприклад, "бот", "є підписка Telegram Premium" і т.д. 
-Після вибору користувача бот отримає сервісне повідомлення з типом [UserShared](https://core.telegram.org/bots/api#usershared).
+**Вибір користувачів.** Передайте в `request_users` об’єкт [KeyboardButtonRequestUsers](https://core.telegram.org/bots/api#keyboardbuttonrequestusers). Параметр `user_is_premium=True` залишає у списку лише користувачів Telegram Premium. У відповідь бот отримає [UsersShared](https://core.telegram.org/bots/api#usersshared) з початковим `request_id` і списком користувачів, навіть якщо вибрати можна лише одного. Кожній кнопці на клавіатурі призначте окремий ідентифікатор запиту.
 
 **Вибір і відправка боту чату з потрібними критеріями**. Показує вікно вибору користувача зі списку чатів 
 того, хто натиснув на кнопку. Необхідно передати об'єкт 
@@ -181,29 +177,29 @@ async def reply_builder(message: types.Message):
 @dp.message(Command("special_buttons"))
 async def cmd_special_buttons(message: types.Message):
     builder = ReplyKeyboardBuilder()
-    # метод row позволяет явным образом сформировать ряд
-    # из одной или нескольких кнопок. Например, первый ряд
-    # будет состоять из двух кнопок...
+    # Метод row створює окремий рядок
+    # з однієї або кількох кнопок. У першому рядку
+    # буде дві кнопки.
     builder.row(
-        types.KeyboardButton(text="Запросить геолокацию", request_location=True),
-        types.KeyboardButton(text="Запросить контакт", request_contact=True)
+        types.KeyboardButton(text="Запросити геолокацію", request_location=True),
+        types.KeyboardButton(text="Запросити контакт", request_contact=True)
     )
-    # ... второй из одной ...
+    # У другому одна кнопка.
     builder.row(types.KeyboardButton(
-        text="Создать викторину",
+        text="Створити вікторину",
         request_poll=types.KeyboardButtonPollType(type="quiz"))
     )
-    # ... а третий снова из двух
+    # У третьому знову дві.
     builder.row(
         types.KeyboardButton(
-            text="Выбрать премиум пользователя",
-            request_user=types.KeyboardButtonRequestUser(
+            text="Вибрати користувача Telegram Premium",
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
         ),
         types.KeyboardButton(
-            text="Выбрать супергруппу с форумами",
+            text="Вибрати супергрупу з темами",
             request_chat=types.KeyboardButtonRequestChat(
                 request_id=2,
                 chat_is_channel=False,
@@ -211,10 +207,10 @@ async def cmd_special_buttons(message: types.Message):
             )
         )
     )
-    # WebApp-ов пока нет, сорри :(
+    # Кнопки Web App у цьому прикладі не використовуємо.
 
     await message.answer(
-        "Выберите действие:",
+        "Виберіть дію:",
         reply_markup=builder.as_markup(resize_keyboard=True),
     )
 ```
@@ -224,23 +220,20 @@ async def cmd_special_buttons(message: types.Message):
 Напоследок, два шаблони хендлерів на прийом натисків від нижніх двох кнопок:
 
 ```python
-# новый импорт
+# новий імпорт
 from aiogram import F
 
-@dp.message(F.user_shared)
-async def on_user_shared(message: types.Message):
-    print(
-        f"Request {message.user_shared.request_id}. "
-        f"User ID: {message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"Запит {shared.request_id}. ID користувачів: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    print(
-        f"Request {message.chat_shared.request_id}. "
-        f"User ID: {message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"Запит {shared.request_id}. ID чату: {shared.chat_id}")
 ```
 
 
@@ -259,7 +252,7 @@ async def on_chat_shared(message: types.Message):
 Найпростіші інлайн-кнопки відносяться до типу URL, тобто «посилання». Підтримуються лише протоколи HTTP(S) і tg://
 
 ```python
-# новый импорт
+# новий імпорт
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 @dp.message(Command("inline_url"))
@@ -269,22 +262,22 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
         text="GitHub", url="https://github.com")
     )
     builder.row(types.InlineKeyboardButton(
-        text="Оф. канал Telegram",
+        text="Офіційний канал Telegram",
         url="tg://resolve?domain=telegram")
     )
 
-    # Чтобы иметь возможность показать ID-кнопку,
-    # У юзера должен быть False флаг has_private_forwards
+    # Кнопку з посиланням за ID показуємо,
+    # якщо has_private_forwards не встановлено.
     user_id = 1234567890
     chat_info = await bot.get_chat(user_id)
     if not chat_info.has_private_forwards:
         builder.row(types.InlineKeyboardButton(
-            text="Какой-то пользователь",
+            text="Якийсь користувач",
             url=f"tg://user?id={user_id}")
         )
 
     await message.answer(
-        'Выберите ссылку',
+        'Виберіть посилання',
         reply_markup=builder.as_markup(),
     )
 ```
@@ -311,11 +304,11 @@ async def cmd_inline_url(message: types.Message, bot: Bot):
 async def cmd_random(message: types.Message):
     builder = InlineKeyboardBuilder()
     builder.add(types.InlineKeyboardButton(
-        text="Нажми меня",
+        text="Натисни мене",
         callback_data="random_value")
     )
     await message.answer(
-        "Нажмите на кнопку, чтобы бот отправил число от 1 до 10",
+        "Натисніть на кнопку, щоб бот надіслав число від 1 до 10",
         reply_markup=builder.as_markup()
     )
 ```
@@ -342,10 +335,10 @@ async def send_random_value(callback: types.CallbackQuery):
 async def send_random_value(callback: types.CallbackQuery):
     await callback.message.answer(str(randint(1, 10)))
     await callback.answer(
-        text="Спасибо, что воспользовались ботом!",
+        text="Дякуємо, що скористалися ботом!",
         show_alert=True
     )
-    # или просто await callback.answer()
+    # або просто await callback.answer()
 ```
 
 ![Вспливаюче вікно при натиску на колбек-кнопку](../images/buttons/l03_6.png)
@@ -372,8 +365,8 @@ async def send_random_value(callback: types.CallbackQuery):
 в пам'яті в словнику (про скінченні автомати поговоримо як-небудь _в інший раз_).
 
 ```python
-# Здесь хранятся пользовательские данные.
-# Т.к. это словарь в памяти, то при перезапуске он очистится
+# Тут зберігаються дані користувачів.
+# Після перезапуску бота словник у пам’яті очиститься.
 user_data = {}
 
 def get_keyboard():
@@ -382,7 +375,7 @@ def get_keyboard():
             types.InlineKeyboardButton(text="-1", callback_data="num_decr"),
             types.InlineKeyboardButton(text="+1", callback_data="num_incr")
         ],
-        [types.InlineKeyboardButton(text="Подтвердить", callback_data="num_finish")]
+        [types.InlineKeyboardButton(text="Підтвердити", callback_data="num_finish")]
     ]
     keyboard = types.InlineKeyboardMarkup(inline_keyboard=buttons)
     return keyboard
@@ -390,7 +383,7 @@ def get_keyboard():
 
 async def update_num_text(message: types.Message, new_value: int):
     await message.edit_text(
-        f"Укажите число: {new_value}",
+        f"Вкажіть число: {new_value}",
         reply_markup=get_keyboard()
     )
 
@@ -398,7 +391,7 @@ async def update_num_text(message: types.Message, new_value: int):
 @dp.message(Command("numbers"))
 async def cmd_numbers(message: types.Message):
     user_data[message.from_user.id] = 0
-    await message.answer("Укажите число: 0", reply_markup=get_keyboard())
+    await message.answer("Вкажіть число: 0", reply_markup=get_keyboard())
 
     
 @dp.callback_query(F.data.startswith("num_"))
@@ -413,12 +406,12 @@ async def callbacks_num(callback: types.CallbackQuery):
         user_data[callback.from_user.id] = user_value-1
         await update_num_text(callback.message, user_value-1)
     elif action == "finish":
-        await callback.message.edit_text(f"Итого: {user_value}")
+        await callback.message.edit_text(f"Підсумок: {user_value}")
 
     await callback.answer()
 ```
 
-І, здавалось би, всё працює: 
+На перший погляд усе працює.
 
 ![Все працює?](../images/ru/buttons/l03_7.png)
 
@@ -442,14 +435,14 @@ as a current content and reply markup of the message`
 Щоб не дуже ускладнювати приклад, обійдемося першим способом і трохи оновимо функцію `update_num_text()`:
 
 ```python
-# Новые импорты!
+# Нові імпорти!
 from contextlib import suppress
 from aiogram.exceptions import TelegramBadRequest
 
 async def update_num_text(message: types.Message, new_value: int):
     with suppress(TelegramBadRequest):
         await message.edit_text(
-            f"Укажите число: {new_value}",
+            f"Вкажіть число: {new_value}",
             reply_markup=get_keyboard()
         )
 ```
@@ -471,7 +464,7 @@ async def update_num_text(message: types.Message, new_value: int):
 значення. За замовчуванням воно буде None, т.к. для дії "finish" дельта зміни не потрібна. Код:
 
 ```python
-# новые импорты!
+# нові імпорти!
 from typing import Optional
 from aiogram.filters.callback_data import CallbackData
 
@@ -504,9 +497,9 @@ def get_keyboard_fab():
         text="+2", callback_data=NumbersCallbackFactory(action="change", value=2)
     )
     builder.button(
-        text="Подтвердить", callback_data=NumbersCallbackFactory(action="finish")
+        text="Підтвердити", callback_data=NumbersCallbackFactory(action="finish")
     )
-    # Выравниваем кнопки по 4 в ряд, чтобы получилось 4 + 1
+    # У першому рядку чотири кнопки, у другому одна.
     builder.adjust(4)
     return builder.as_markup()
 ```
@@ -517,14 +510,14 @@ def get_keyboard_fab():
 async def update_num_text_fab(message: types.Message, new_value: int):
     with suppress(TelegramBadRequest):
         await message.edit_text(
-            f"Укажите число: {new_value}",
+            f"Вкажіть число: {new_value}",
             reply_markup=get_keyboard_fab()
         )
 
 @dp.message(Command("numbers_fab"))
 async def cmd_numbers_fab(message: types.Message):
     user_data[message.from_user.id] = 0
-    await message.answer("Укажите число: 0", reply_markup=get_keyboard_fab())
+    await message.answer("Вкажіть число: 0", reply_markup=get_keyboard_fab())
 ```
 
 Нарешті, переходимо до головного — обробці колбеків. Для цього в декоратор надо передати клас, колбеки з яким 
@@ -537,15 +530,15 @@ async def callbacks_num_change_fab(
         callback: types.CallbackQuery, 
         callback_data: NumbersCallbackFactory
 ):
-    # Текущее значение
+    # Поточне значення
     user_value = user_data.get(callback.from_user.id, 0)
-    # Если число нужно изменить
+    # Змінюємо число
     if callback_data.action == "change":
         user_data[callback.from_user.id] = user_value + callback_data.value
         await update_num_text_fab(callback.message, user_value + callback_data.value)
-    # Если число нужно зафиксировать
+    # Фіксуємо вибране число
     else:
-        await callback.message.edit_text(f"Итого: {user_value}")
+        await callback.message.edit_text(f"Підсумок: {user_value}")
     await callback.answer()
 ```
 
@@ -555,16 +548,16 @@ async def callbacks_num_change_fab(
 в іншій главі, а зараз просто скористаємося «магією» і прийнемо це на віру:
 
 ```python
-# новый импорт!
+# новий імпорт!
 from magic_filter import F
 
-# Нажатие на одну из кнопок: -2, -1, +1, +2
+# Натискання однієї з кнопок: -2, -1, +1, +2
 @dp.callback_query(NumbersCallbackFactory.filter(F.action == "change"))
 async def callbacks_num_change_fab(
         callback: types.CallbackQuery, 
         callback_data: NumbersCallbackFactory
 ):
-    # Текущее значение
+    # Поточне значення
     user_value = user_data.get(callback.from_user.id, 0)
 
     user_data[callback.from_user.id] = user_value + callback_data.value
@@ -572,13 +565,13 @@ async def callbacks_num_change_fab(
     await callback.answer()
 
 
-# Нажатие на кнопку "подтвердить"
+# Натискання кнопки «Підтвердити»
 @dp.callback_query(NumbersCallbackFactory.filter(F.action == "finish"))
 async def callbacks_num_finish_fab(callback: types.CallbackQuery):
-    # Текущее значение
+    # Поточне значення
     user_value = user_data.get(callback.from_user.id, 0)
 
-    await callback.message.edit_text(f"Итого: {user_value}")
+    await callback.message.edit_text(f"Підсумок: {user_value}")
     await callback.answer()
 ```
 
@@ -598,7 +591,7 @@ async def callbacks_num_finish_fab(callback: types.CallbackQuery):
 Итак, найпростіший варіант — це додати вот таку рядок після створення диспетчера:
 
 ```python
-# не забываем про новый импорт
+# Імпортуємо декоратор
 from aiogram.utils.callback_answer import CallbackAnswerMiddleware
 
 dp = Dispatcher()
@@ -623,18 +616,18 @@ dp.callback_query.middleware(
 і виставити йому нові значення:
 
 ```python
-# новый импорт!
+# новий імпорт!
 from aiogram.utils.callback_answer import CallbackAnswer
 
 @dp.callback_query()
 async def my_handler(callback: CallbackQuery, callback_answer: CallbackAnswer):
-    ... # тут какой-то код
+    ... # тут ваш код
     if <everything is ok>:
-        callback_answer.text = "Отлично!"
+        callback_answer.text = "Чудово!"
     else:
-        callback_answer.text = "Что-то пошло не так. Попробуйте позже"
+        callback_answer.text = "Щось пішло не так. Спробуйте пізніше."
         callback_answer.cache_time = 10
-    ... # тут какой-то код
+    ... # тут ваш код
 ```
 
 **Важливо**: цей спосіб не буде працювати, якщо у мідлвари виставлений флаг `pre=True`. У цьому випадку надо повністю 
@@ -646,12 +639,12 @@ from aiogram import flags
 from aiogram.utils.callback_answer import CallbackAnswer
 
 @dp.callback_query()
-@flags.callback_answer(pre=False)  # переопределяем флаг pre
+@flags.callback_answer(pre=False)  # змінюємо значення прапорця pre
 async def my_handler(callback: CallbackQuery, callback_answer: CallbackAnswer):
-    ... # тут какой-то код
+    ... # тут ваш код
     if <everything is ok>:
-        callback_answer.text = "Теперь этот текст будет видно!"
-    ... # тут какой-то код
+        callback_answer.text = "Тепер цей текст буде видно!"
+    ... # тут ваш код
 ```
 
 На цьому ми наразі завершимо знайомство з кнопками.

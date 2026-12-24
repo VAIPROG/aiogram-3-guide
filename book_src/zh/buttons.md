@@ -137,7 +137,7 @@ async def reply_builder(message: types.Message):
 **创建民意调查/测验**。按下按钮时，系统会提示用户创建民意调查或测验，然后将其发送到当前聊天。需要传递[KeyboardButtonPollType](https://core.telegram.org/bots/api#keyboardbuttonpolltype)对象，
 可选参数 `type` 用于指定民意调查类型（民意调查或测验）。
 
-**选择并向机器人发送具有所需条件的用户数据**。显示一个用户选择窗口，来自点击按钮的用户的聊天列表。需要传递[KeyboardButtonRequestUser](https://core.telegram.org/bots/api#keyboardbuttonrequestuser)对象，其中需要指定以任何方式生成的请求 ID 和条件，例如"机器人"、"拥有 Telegram Premium 订阅"等。选择用户后，机器人将收到类型为[UserShared](https://core.telegram.org/bots/api#usershared)的服务消息。
+**选择用户。** 将 [KeyboardButtonRequestUsers](https://core.telegram.org/bots/api#keyboardbuttonrequestusers) 对象传给 `request_users`。设置 `user_is_premium=True` 后，只能选择 Telegram Premium 用户。机器人收到的 [UsersShared](https://core.telegram.org/bots/api#usersshared) 包含原来的 `request_id` 和用户列表。即使只允许选择一人，返回值也是列表。请为同一键盘上的每个请求按钮分配不同的请求 ID。
 
 **选择并向机器人发送具有所需条件的聊天**。显示一个用户选择窗口，来自点击按钮的用户的聊天列表。需要传递[KeyboardButtonRequestChat](https://core.telegram.org/bots/api#keyboardbuttonrequestchat)对象，其中需要指定以任何方式生成的请求 ID 和条件，例如"组或频道"、"用户是聊天的创建者"等。选择用户后，机器人将收到类型为[ChatShared](https://core.telegram.org/bots/api#chatshared)的服务消息。
 
@@ -165,7 +165,7 @@ async def cmd_special_buttons(message: types.Message):
     builder.row(
         types.KeyboardButton(
             text="选择 Premium 用户",
-            request_user=types.KeyboardButtonRequestUser(
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
@@ -195,20 +195,17 @@ async def cmd_special_buttons(message: types.Message):
 # 新导入
 from aiogram import F
 
-@dp.message(F.user_shared)
-async def on_chat_shared(message: types.Message):
-    print(
-        f"Request {message.user_shared.request_id}. "
-        f"User ID: {message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"请求 {shared.request_id}. 用户 ID: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    print(
-        f"Request {message.chat_shared.request_id}. "
-        f"User ID: {message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"请求 {shared.request_id}. 聊天 ID: {shared.chat_id}")
 ```
 
 

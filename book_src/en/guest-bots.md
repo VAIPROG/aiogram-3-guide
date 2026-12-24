@@ -140,18 +140,16 @@ async def guest_message(
         system_prompt: str,
 ) -> None:
     # Check if the invoking message is a reply to some other message.
-    if (replied_message := message.reply_to_message) is None:
-        # This will go into the system prompt
-        replied_message = "(none provided)"
+    source = message.reply_to_message
+    if source is None:
+        replied_message = "(no reply)"
+    elif source.text:
+        replied_message = source.text
+    elif source.caption:
+        replied_message = f"(Media caption: {source.caption})"
     else:
-        replied_message = (
-            replied_message.text
-            or f"(some mediafile, contents unknown, "
-               f"but there is a caption: {replied_message.caption})"
-            # We don't know how to "read" media files
-            or "(some mediafile, contents unknown)"
-        )
-    # Preparing the system prompt
+        replied_message = "(media without a caption)"
+
     prompt = (
         system_prompt
         .replace("{{replied_message}}", replied_message)

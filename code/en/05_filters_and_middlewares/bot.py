@@ -17,8 +17,8 @@ async def main():
 
     dp.callback_query.outer_middleware(WeekendCallbackMiddleware())
 
-    # Запускаем бота и пропускаем все накопленные входящие
-    # Да, этот метод можно вызвать даже если у вас поллинг
+    # Discard pending updates before starting the bot.
+    # This also works when switching to polling.
     await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
 

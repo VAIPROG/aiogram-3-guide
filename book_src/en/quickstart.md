@@ -280,7 +280,7 @@ uv add pydantic-settings structlog
 
 If the directory is part of a git repository, be sure to add `settings.toml` to `.gitignore`. Get the contents of the 
 `config.py` and `logging_config.py` files from the 
-[01_quickstart](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/01_quickstart) directory from the git repository 
+[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/en/01_quickstart) directory from the git repository
 for this book. Next, let's talk about the business logic itself.
 
 

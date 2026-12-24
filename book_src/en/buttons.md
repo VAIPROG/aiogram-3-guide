@@ -228,11 +228,7 @@ which is then sent to the current chat.
 You need to pass a [KeyboardButtonPollType](https://core.telegram.org/bots/api#keyboardbuttonpolltype) object. 
 The optional `type` argument specifies the poll type (poll or quiz).
 
-**Selecting and Sending User Data to the Bot**: 
-Displays a window to select a user from the chat list of the user who pressed the button. 
-You need to pass a [KeyboardButtonRequestUser](https://core.telegram.org/bots/api#keyboardbuttonrequestuser) object with a generated request ID and criteria, 
-such as "is bot," "has Telegram Premium," etc. 
-After selecting a user, the bot receives a [UserShared](https://core.telegram.org/bots/api#usershared) service message.
+**Choosing users.** Pass [KeyboardButtonRequestUsers](https://core.telegram.org/bots/api#keyboardbuttonrequestusers) to `request_users`. Set `user_is_premium=True` to show Premium accounts. Telegram sends [UsersShared](https://core.telegram.org/bots/api#usersshared) with the original `request_id` and a list of users, even when only one can be selected. Use a different request ID for each button on the keyboard.
 
 **Selecting and Sending Chat Data to the Bot**: 
 Displays a window to select a chat from the chat list of the user who pressed the button. 
@@ -272,7 +268,7 @@ async def cmd_special_buttons(message: types.Message):
     builder.row(
         types.KeyboardButton(
             text="Select Premium User",
-            request_user=types.KeyboardButtonRequestUser(
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
@@ -302,20 +298,17 @@ Finally, two handler templates for handling button presses from the bottom two b
 # new import
 from aiogram import F
 
-@dp.message(F.user_shared)
-async def on_user_shared(message: types.Message):
-    print(
-        f"Request {message.user_shared.request_id}. "
-        f"User ID: {message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"Request {shared.request_id}. User IDs: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    print(
-        f"Request {message.chat_shared.request_id}. "
-        f"Chat ID: {message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"Request {shared.request_id}. Chat ID: {shared.chat_id}")
 ```
 
 ## Inline Buttons {: id="inline-buttons" }

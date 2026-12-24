@@ -138,20 +138,21 @@ async def cmd_set_timer(
     except ValueError:
         await message.answer(
             "错误：命令格式不正确。例子：\n"
-            "/set_timer <time> <message>"
+            "/set_timer 2h 提醒我开会"
         )
         return
     await message.answer(
         "计时器已添加！\n"
         f"时间：{delay_time}\n"
-        f"文本：{text_to_send}"
+        f"文本：{text_to_send}",
+        parse_mode=None
     )
 
 
 @dp.message(Command("gif"))
 async def send_gif(message: Message):
     await message.answer_animation(
-        animation="<file_id гифки>",
+        animation="<动图的 file_id>",
         caption="我今天：",
         show_caption_above_media=True
     )
@@ -305,12 +306,12 @@ async def upload_photo(message: Message):
 @dp.message(Command("album"))
 async def cmd_album(message: Message):
     album_builder = MediaGroupBuilder(
-        caption="未来相册的一般标题"
+        caption="相册总说明"
     )
     album_builder.add(
         type="photo",
         media=FSInputFile("image_from_pc.jpg")
-        # caption="特定媒体的标题"
+        # caption="单个媒体文件的说明"
 
     )
     # 如果我们提前知道类型，那么代替通用 add
@@ -320,7 +321,7 @@ async def cmd_album(message: Message):
         media="https://picsum.photos/seed/groosha/400/300"
     )
     album_builder.add_photo(
-        media="<ваш file_id>"
+        media="<你的 file_id>"
     )
     await message.answer_media_group(
         # 不要忘记调用 build()

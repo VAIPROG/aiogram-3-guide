@@ -284,7 +284,7 @@ uv add pydantic-settings structlog
 
 如果目录是 git 存储库的一部分，请确保将 `settings.toml` 添加到 `.gitignore`。
 `config.py` 和 `logging_config.py` 文件的内容来自本书 git 存储库的 
-[01_quickstart](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/01_quickstart) 目录。
+[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/01_quickstart) 目录。
 接下来我们将直接讨论业务逻辑。
 
 

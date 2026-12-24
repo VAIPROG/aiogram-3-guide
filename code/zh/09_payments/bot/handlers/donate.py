@@ -30,8 +30,7 @@ async def cmd_donate(
     command: CommandObject,
     l10n: FluentLocalization,
 ):
-    # 如果这是 /donate NUMBER 命令，
-    # 则从命令文本中提取数字
+    # 对于 /donate_25 这样的命令，从命令名中提取金额。
     if command.command != "donate":
         amount = int(command.command.split("_")[1])
     # 否则，我们尝试解析用户输入

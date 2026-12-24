@@ -24,7 +24,7 @@ description: 客人模式（Guest mode）
 
 可能会出现这样的问题：何时使用哪种模式。官方文档给出了 [几个示例](https://core.telegram.org/bots/features#use-cases-guest-mode-vs-inline-mode)，我将尝试用自己的话重新讲述它们。内联模式很方便，当一个人想要在使用机器人的帮助下准备某条消息时，例如，找到一张图片、视频、链接，而不离开 Telegram 中的聊天上下文。示例：调用 `@pic` 机器人以快速找到图像并从自己的名字发送它。
 
-客人模式适用于需要从任何地方给机器人一个任务的情况，而不是将其添加到组或直接与另一个机器人到 LS。示例：著名的来自 X/Twitter 的 "@grok is this true?"。区别在于一个人在这个过程中的参与程度，以及这个过程有多同步。内联模式意味着一个人输入所有数据，查看选项并将所需的发送到聊天。客人模式 - 这是"fire and forget"，即戳机器人，继续在任何地方聊天，而机器人执行任务。看看上面的截图，以了解相似之处和差异。
+客人模式适用于需要从任何地方给机器人一个任务的情况，而不是将其添加到组或切换到与机器人的私聊。示例：著名的来自 X/Twitter 的 "@grok is this true?"。区别在于一个人在这个过程中的参与程度，以及这个过程有多同步。内联模式意味着一个人输入所有数据，查看选项并将所需的发送到聊天。客人模式 - 这是"fire and forget"，即戳机器人，继续在任何地方聊天，而机器人执行任务。看看上面的截图，以了解相似之处和差异。
 
 重要的是要理解：客人模式不给被召唤的机器人访问消息的权限，除了一两条（机器人被调用的消息和调用机器人的消息）。客人机器人也不会自动加入组，但与内联机器人不同，客人模式中的机器人获取关于在其中被调用的聊天的信息（ID、名称等）。同时，删除消息也存在问题：机器人无法删除从客人模式发送的消息，因为发送时返回的是 `inline_message_id`，它不被接受作为 API 中 `deleteMessage()` 的输入，而在组中调用客人机器人的人可能不是管理员。唯一的方法是随消息一起发送一个按钮，点击它可以将消息编辑为"空"（点或空格），但消息本身会保留。
 
@@ -139,19 +139,17 @@ async def guest_message(
         llm_model: str,
         system_prompt: str,
 ) -> None:
-    # 检查调用消息是否是对某条其他消息的回复。
-    if (replied_message := message.reply_to_message) is None:
-        # 这将进入系统提示
-        replied_message = "(none provided)"
+    # 检查用户是否回复了其他消息。
+    source = message.reply_to_message
+    if source is None:
+        replied_message = "（未回复其他消息）"
+    elif source.text:
+        replied_message = source.text
+    elif source.caption:
+        replied_message = f"(媒体说明: {source.caption})"
     else:
-        replied_message = (
-            replied_message.text
-            or f"(some mediafile, contents unknown, "
-               f"but there is a caption: {replied_message.caption})"
-            # 考虑我们不会"读取"媒体文件
-            or "(some mediafile, contents unknown)"
-        )
-    # 准备系统提示
+        replied_message = "（媒体没有说明文字）"
+
     prompt = (
         system_prompt
         .replace("{{replied_message}}", replied_message)

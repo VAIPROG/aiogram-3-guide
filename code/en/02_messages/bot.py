@@ -176,7 +176,7 @@ async def cmd_set_timer(
     except ValueError:
         await message.answer(
             "Error: incorrect command format. Example:\n"
-            "/set_timer <time> <message>"
+            "/set_timer 2h Remind me about the meeting"
         )
         return
     
@@ -184,7 +184,8 @@ async def cmd_set_timer(
     await message.answer(
         "Timer added!\n"
         f"Time: {delay_time}\n"
-        f"Text: {text_to_send}"
+        f"Text: {text_to_send}",
+        parse_mode=None
     )
 
 

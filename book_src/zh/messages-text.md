@@ -75,7 +75,7 @@ async def start(message: Message):
 
 Telegram [为用户提供](https://core.telegram.org/bots/features#inputs) 许多输入信息的方式。
 其中之一是命令：以斜杠开头的关键字，例如 `/new` 或 `/ban`。有时，机器人可能被设计为
-在命令本身之后期望一些 _参数_，例如 `/ban 2d` 或 `/set_timer 20h This is delayed message`。
+在命令本身之后期望一些 _参数_，例如 `/ban 2d` 或 `/set_timer 2h 提醒我开会`。
 aiogram 包含一个 `Command()` 过滤器，可以简化开发人员的生活。实现最后一个例子：
 
 ```python
@@ -88,7 +88,7 @@ async def cmd_set_timer(
     # 那么 command.args 将为 None
     if command.args is None:
         await message.answer(
-            "Error: no arguments passed"
+            "错误：没有传递参数"
         )
         return
     # 尝试按第一个空格将参数分成两部分
@@ -97,16 +97,19 @@ async def cmd_set_timer(
     # 如果我们得到少于两个部分，将抛出 ValueError
     except ValueError:
         await message.answer(
-            "Error: incorrect command format. Example:\n"
-            "/set_timer <time> <message>"
+            "错误：命令格式不正确。例子：\n"
+            "/set_timer 2h 提醒我开会"
         )
         return
     await message.answer(
-        "Timer added!\n"
-        f"Time: {delay_time}\n"
-        f"Text: {text_to_send}"
+        "计时器已添加！\n"
+        f"时间：{delay_time}\n"
+        f"文本：{text_to_send}",
+        parse_mode=None
     )
 ```
+
+这个处理函数只拆分参数并原样回复，不会定时发送提醒。设置 `parse_mode=None` 后，即使文本里有 HTML 标签，Telegram 也会按原文显示。
 
 尝试使用不同的参数传递命令（或根本不使用参数）并检查响应：
 
@@ -256,7 +259,7 @@ async def any_message(message: Message):
 
 通常会出现这样的情况：最终消息文本事先不知道，并根据某些外部数据形成：用户名、
 其输入等。编写一个对 `/hello` 命令的处理程序，它将按用户的全名（`first_name + last_name`）
-问候用户，例如："Hello, Ivan Ivanov"：
+问候用户，例如："你好，Ivan Ivanov"：
 
 ```python
 from aiogram.filters import Command, CommandObject
@@ -264,7 +267,7 @@ from aiogram.filters import Command, CommandObject
 @router.message(Command("hello"))
 async def cmd_hello(message: Message):
     await message.answer(
-        f"Hello, <b>{message.from_user.full_name}</b>",
+        f"你好，<b>{message.from_user.full_name}</b>",
         parse_mode=ParseMode.HTML
     )
 ```
@@ -287,7 +290,7 @@ from aiogram.filters import Command, CommandObject
 @router.message(Command("hello"))
 async def cmd_hello(message: Message):
     await message.answer(
-        f"Hello, {html.bold(html.quote(message.from_user.full_name))}",
+        f"你好，{html.bold(html.quote(message.from_user.full_name))}",
         parse_mode=ParseMode.HTML
     )
 ```
@@ -453,7 +456,7 @@ async def cmd_links(message: Message):
     # 禁用链接
     options_1 = LinkPreviewOptions(is_disabled=True)
     await message.answer(
-        f"No link preview\n{links_text}",
+        f"没有链接预览\n{links_text}",
         link_preview_options=options_1
     )
 
@@ -466,7 +469,7 @@ async def cmd_links(message: Message):
         prefer_small_media=True
     )
     await message.answer(
-        f"Small preview\n{links_text}",
+        f"小预览\n{links_text}",
         link_preview_options=options_2
     )
 
@@ -479,7 +482,7 @@ async def cmd_links(message: Message):
         prefer_large_media=True
     )
     await message.answer(
-        f"Large preview\n{links_text}",
+        f"大预览\n{links_text}",
         link_preview_options=options_3
     )
 
@@ -492,7 +495,7 @@ async def cmd_links(message: Message):
         show_above_text=True
     )
     await message.answer(
-        f"Small preview above text\n{links_text}",
+        f"文字上方的小预览\n{links_text}",
         link_preview_options=options_4
     )
 
@@ -503,7 +506,7 @@ async def cmd_links(message: Message):
         url="https://t.me/telegram"
     )
     await message.answer(
-        f"Preview not of the first link\n{links_text}",
+        f"非第一个链接的预览\n{links_text}",
         link_preview_options=options_5
     )
 ```
@@ -531,8 +534,8 @@ from aiogram.utils.markdown import hide_link
 async def cmd_hidden_link(message: Message):
     await message.answer(
         f"{hide_link('https://telegra.ph/file/562a512448876923e28c3.png')}"
-        f"Telegram Documentation: *exists*\n"
-        f"Users: *don't read documentation*\n"
+        f"Telegram 文档：*存在*\n"
+        f"用户：*不读文档*\n"
         f"Pear:"
     )
 

@@ -1,4 +1,3 @@
-
 cmd-start =
     您好！感谢您使用本机器人。可用命令如下：
 
@@ -12,19 +11,15 @@ cmd-start =
 custom-donate-input-error = 请以 <code>/donate 数字</code> 的格式输入金额，其中数字在 1 到 2500 之间（含）。
 
 invoice-title = 自愿捐赠
-invoice-description =
-    {$starsCount ->
-        [one] {$starsCount} 颗星
-       *[other] {$starsCount} 颗星
-}
+invoice-description = {$starsCount} 颗星
 
-pre-checkout-failed-reason = 没有更多地方放钱了 😭
+pre-checkout-failed-reason = 钱箱已经满了 😭
 
 cmd-paysupport =
     如果您想退款，请使用 /refund 命令
 
 refund-successful =
-    退款成功。已花费的星星已返还到您的 Telegram 账户。
+    退款成功。支付的星星已退回您的 Telegram 账户。
 
 refund-no-code-provided =
     请输入命令 <code>/refund 代码</code>，其中代码是交易 ID。

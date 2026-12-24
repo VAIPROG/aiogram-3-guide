@@ -283,7 +283,7 @@ uv add pydantic-settings structlog
 
 Якщо каталог є частиною git-репозиторію, то обов'язково додайте `settings.toml` в `.gitignore`. Вміст файлів 
 `config.py` і `logging_config.py` візьміть з каталогу 
-[01_quickstart](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/01_quickstart) з git-репозиторію 
+[01_quickstart](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/uk/01_quickstart) з git-репозиторію
 до цієї книги. Далі поговоримо вже безпосередньо про бізнес-логіку.
 
 

@@ -17,6 +17,6 @@ async def message_with_usernames(
         usernames: List[str]
 ):
     await message.reply(
-        f'Спасибо! Обязательно подпишусь на '
+        f'Thanks! I’ll follow '
         f'{", ".join(usernames)}'
     )

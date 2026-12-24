@@ -20,7 +20,7 @@ def get_fluent_localization() -> FluentLocalization:
         raise NotADirectoryError(error)
     locale_file = Path(locale_dir, "locale.ftl")
     if not locale_file.exists():
-        error = "locale.txt 文件未找到"
+        error = "locale.ftl 文件未找到"
         raise FileNotFoundError(error)
 
     # 创建必要的对象并返回 FluentLocalization 对象
@@ -28,7 +28,7 @@ def get_fluent_localization() -> FluentLocalization:
         str(locale_file.absolute()),
     )
     return FluentLocalization(
-        locales=["en"],
+        locales=["zh"],
         resource_ids=[str(locale_file.absolute())],
         resource_loader=l10n_loader
     )

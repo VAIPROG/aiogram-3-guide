@@ -13,14 +13,14 @@ def get_fluent_localization() -> FluentLocalization:
     # у наявності правильного файлу в правильному каталозі
     locale_dir = Path(__file__).parent.joinpath("l10n")
     if not locale_dir.exists():
-        error = "'l10n' directory not found"
+        error = "Каталог 'l10n' не знайдено"
         raise FileNotFoundError(error)
     if not locale_dir.is_dir():
-        error = "'l10n' is not a directory"
+        error = "Шлях 'l10n' не вказує на каталог"
         raise NotADirectoryError(error)
     locale_file = Path(locale_dir, "locale.ftl")
     if not locale_file.exists():
-        error = "locale.txt file not found"
+        error = "Файл locale.ftl не знайдено"
         raise FileNotFoundError(error)
 
     # Створення необхідних об'єктів та повернення об'єкту FluentLocalization

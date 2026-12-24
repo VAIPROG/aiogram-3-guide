@@ -77,7 +77,7 @@ Telegram [provides](https://core.telegram.org/bots/features#inputs)
 users with many ways to input information. 
 One of them is commands: keywords that start with a slash, such as `/new` or `/ban`. 
 Sometimes, a bot can be designed to expect some _arguments_ after the command itself, 
-like `/ban 2d` or `/set_timer 20h This is delayed message`. 
+like `/ban 2d` or `/set_timer 2h Remind me about the meeting`.
 The aiogram library includes a `Command()` filter, which makes developers' lives easier. 
 Let's implement the last example in code:
 
@@ -102,15 +102,18 @@ async def cmd_set_timer(
     except ValueError:
         await message.answer(
             "Error: incorrect command format. Example:\n"
-            "/set_timer <time> <message>"
+            "/set_timer 2h Remind me about the meeting"
         )
         return
     await message.answer(
         "Timer added!\n"
         f"Time: {delay_time}\n"
-        f"Text: {text_to_send}"
+        f"Text: {text_to_send}",
+        parse_mode=None
     )
 ```
+
+This handler only splits the arguments and echoes them back. It does not schedule a reminder. With `parse_mode=None`, Telegram displays the text literally, even if it contains HTML tags.
 
 Let's try passing the command with different arguments (or without any) and check the reaction:
 

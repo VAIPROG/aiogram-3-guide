@@ -6,11 +6,11 @@ from aiogram.types import Message, CallbackQuery
 
 
 def _is_weekend() -> bool:
-    # 5 - суббота, 6 - воскресенье
+    # Saturday is 5 and Sunday is 6.
     return datetime.utcnow().weekday() in (5, 6)
 
 
-# Это будет inner-мидлварь на сообщения
+# Inner middleware runs after message filters.
 class WeekendMessageMiddleware(BaseMiddleware):
     async def __call__(
         self,
@@ -18,15 +18,13 @@ class WeekendMessageMiddleware(BaseMiddleware):
         event: Message,
         data: Dict[str, Any]
     ) -> Any:
-        # Если сегодня не суббота и не воскресенье,
-        # то продолжаем обработку.
+        # Continue on weekdays.
         if not _is_weekend():
             return await handler(event, data)
-        # В противном случае просто вернётся None
-        # и обработка прекратится
+        # On weekends, returning None stops processing.
 
 
-# Это будет outer-мидлварь на любые колбэки
+# Outer middleware runs before callback filters.
 class WeekendCallbackMiddleware(BaseMiddleware):
     async def __call__(
         self,
@@ -34,14 +32,12 @@ class WeekendCallbackMiddleware(BaseMiddleware):
         event: CallbackQuery,
         data: Dict[str, Any]
     ) -> Any:
-        # Если сегодня не суббота и не воскресенье,
-        # то продолжаем обработку.
+        # Continue on weekdays.
         if not _is_weekend():
             return await handler(event, data)
-        # В противном случае отвечаем на колбэк самостоятельно
-        # и прекращаем дальнейшую обработку
+        # On weekends, acknowledge the callback here and stop.
         await event.answer(
-            "Бот по выходным не работает!",
+            "Check-in is unavailable on weekends.",
             show_alert=True
         )
         return

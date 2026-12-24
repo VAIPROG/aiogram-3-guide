@@ -61,7 +61,7 @@ async def upload_photo(message: Message):
                 image_from_buffer.read(),
                 filename="image from buffer.jpg"
             ),
-            caption="Image from buffer"
+            caption="来自缓冲区的图像"
         )
         file_ids.append(result.photo[-1].file_id)
 
@@ -69,7 +69,7 @@ async def upload_photo(message: Message):
     image_from_pc = FSInputFile("image_from_pc.jpg")
     result = await message.answer_photo(
         image_from_pc,
-        caption="Image from file on computer"
+        caption="来自计算机文件的图像"
     )
     file_ids.append(result.photo[-1].file_id)
 
@@ -77,10 +77,10 @@ async def upload_photo(message: Message):
     image_from_url = URLInputFile("https://picsum.photos/seed/groosha/400/300")
     result = await message.answer_photo(
         image_from_url,
-        caption="Image via link"
+        caption="链接中的图像"
     )
     file_ids.append(result.photo[-1].file_id)
-    await message.answer("Sent files:\n"+"\n".join(file_ids))
+    await message.answer("已发送的文件：\n"+"\n".join(file_ids))
 ```
 
 照片、视频和 GIF 的标题可以移到顶部：
@@ -89,8 +89,8 @@ async def upload_photo(message: Message):
 @dp.message(Command("gif"))
 async def send_gif(message: Message):
     await message.answer_animation(
-        animation="<gif file_id>",
-        caption="I am today:",
+        animation="<动图的 file_id>",
+        caption="我今天：",
         show_caption_above_media=True
     )
 ```
@@ -162,12 +162,12 @@ from aiogram.utils.media_group import MediaGroupBuilder
 @dp.message(Command("album"))
 async def cmd_album(message: Message):
     album_builder = MediaGroupBuilder(
-        caption="Future album general caption"
+        caption="相册总说明"
     )
     album_builder.add(
         type="photo",
         media=FSInputFile("image_from_pc.jpg")
-        # caption="Caption to specific media"
+        # caption="单个媒体文件的说明"
 
     )
     # 如果我们立即知道类型，那么使用特定的 add
@@ -177,7 +177,7 @@ async def cmd_album(message: Message):
         media="https://picsum.photos/seed/groosha/400/300"
     )
     album_builder.add_photo(
-        media="<your file_id>"
+        media="<你的 file_id>"
     )
     await message.answer_media_group(
         # 不要忘记调用 build()
@@ -216,7 +216,7 @@ async def somebody_added(message: Message):
     for user in message.new_chat_members:
         # full_name 属性立即获取名和姓
         # （在上面的屏幕截图中，用户没有姓氏）
-        await message.reply(f"Hello, {user.full_name}")
+        await message.reply(f"你好，{user.full_name}")
 ```
 
 ![添加了多个用户](../images/messages/multiple_add.png)

@@ -30,8 +30,7 @@ async def cmd_donate(
     command: CommandObject,
     l10n: FluentLocalization,
 ):
-    # If this is the /donate NUMBER command,
-    # then extract the number from the command text
+    # For /donate_25, read the amount from the command name.
     if command.command != "donate":
         amount = int(command.command.split("_")[1])
     # Otherwise, we try to parse user input

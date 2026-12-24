@@ -22,9 +22,9 @@ description: Telegram 中的支付
 
 首先是 aiogram，版本不低于 3.7.0。尽管 [sendInvoice](https://core.telegram.org/bots/api#sendinvoice) 方法已经存在很长时间，但 [refundStarPayment](https://core.telegram.org/bots/api#refundstarpayment) 方法仅在 Bot API 7.4 中添加，对应于 aiogram 的版本 3.7。
 
-日志显示使用 [structlog](https://www.structlog.org/en/stable/) 库。您在本文的代码片段中看不到它，但在 [本章的源代码中](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments) 有。
+日志显示使用 [structlog](https://www.structlog.org/en/stable/) 库。您在本文的代码片段中看不到它，但在 [本章的源代码中](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/09_payments) 有。
 
-机器人发送的信息文本使用 Mozilla 的 [Project Fluent](https://projectfluent.org/)。除了 Python 代码片段外，您还会看到相应的本地化字符串。为了简化任务并帮助您专注于新材料，我们约定用户的语言无关紧要；机器人将始终从一个文件返回俄语字符串。
+机器人通过 [Project Fluent](https://projectfluent.org/) 从 `bot/l10n/locale.ftl` 读取消息。本例固定使用简体中文，不随用户的 Telegram 界面语言切换。中文的量词不随数量变化，因此可以直接写 `{$starsCount} 颗星`。
 
 !!! info ""
     如果您想了解更多关于将 Telegram 机器人本地化为不同语言而不受上述自我限制，欢迎您参加我们在 Stepik 平台上的 [付费课程](https://stepik.org/a/153850?utm_source=aiogram3guide&utm_medium=web&utm_campaign=payments_chapter)。
@@ -35,15 +35,14 @@ description: Telegram 中的支付
 
 ```fluent
 cmd-start =
-    你好！感谢您使用这个机器人。
-    可用的命令如下：
+    您好！感谢您使用本机器人。可用命令如下：
 
-    • /donate_1：捐赠 1 个星星。
-    • /donate_25：捐赠 25 个星星。
-    • /donate_50：捐赠 50 个星星。
-    • /donate <数字>：捐赠 <数字> 个星星。
-    • /paysupport：购买帮助。
-    • /refund：退款。
+    • /donate_1: 捐赠 1 颗星。
+    • /donate_25: 捐赠 25 颗星。
+    • /donate_50: 捐赠 50 颗星。
+    • /donate <数字>: 捐赠 <数字> 颗星。
+    • /paysupport: 购买帮助。
+    • /refund: 退款。
 ```
 
 代码：
@@ -60,7 +59,7 @@ async def cmd_start(
     )
 ```
 
-这个机器人默认启用 HTML 标记模式，但启动消息不能以这种模式发送，因为它使用子字符串 <code><&#8288;数字&#8288;></code>。所以 `parse_mode` 设置为 `None`。参数 `l10n` 是一个本地化中间件，向处理程序提供 `FluentLocalization` 对象。如有任何不明白的地方，请查看 [本章源代码](https://github.com/MasterGroosha/aiogram-3-guide/tree/master/code/09_payments)。
+这个机器人默认启用 HTML 标记模式，但启动消息不能以这种模式发送，因为它使用子字符串 <code><&#8288;数字&#8288;></code>。所以 `parse_mode` 设置为 `None`。参数 `l10n` 是一个本地化中间件，向处理程序提供 `FluentLocalization` 对象。如有任何不明白的地方，请查看 [本章源代码](https://github.com/VAIPROG/aiogram-3-guide/tree/master/code/zh/09_payments)。
 
 ### /donate 命令 {: id="commands-donate" }
 
@@ -78,8 +77,7 @@ async def cmd_donate(
     command: CommandObject,
     l10n: FluentLocalization,
 ):
-    # 如果这是 /donate 数字 命令，
-    # 那么从命令文本中提取数字
+    # 对于 /donate_25 这样的命令，从命令名中提取金额。
     if command.command != "donate":
         amount = int(command.command.split("_")[1])
     # 否则尝试解析用户输入
@@ -192,28 +190,21 @@ async def cmd_link(
 
 ```fluent
 invoice-title = 自愿捐赠
-invoice-description =
-    {$starsCount ->
-        [one] {$starsCount} 个星星
-        [few] {$starsCount} 个星星
-       *[other] {$starsCount} 个星星
-}
 
-custom-donate-input-error = 
-    请输入格式为 <code>/donate 数字</code> 的金额，
-    其中 数字 从 1 到 2500（包括）。
+invoice-description = {$starsCount} 颗星
+
+custom-donate-input-error = 请以 <code>/donate 数字</code> 的格式输入金额，其中数字在 1 到 2500 之间（含）。
 
 invoice-link-text =
-    使用 <a href="{$link}">此链接</a> 进行 1 个星星的捐赠。
+    请使用<a href="{$link}">此链接</a>捐赠 1 颗星。
 ```
 
 ### 支付前检查 {: id="pre-checkout" }
 
 如果用户的账户上有足够的 Stars，Bot API 会向机器人发送类型为 [PreCheckoutQuery](https://core.telegram.org/bots/api#precheckoutquery) 的更新。机器人有恰好 10 秒钟的时间再次检查一切，要么确认购买，要么取消它。为什么要取消？例如，用户尝试购买同一个唯一元素两次。或者他在机器人中被禁止，不应该能够购买任何东西。任何东西。如果需要取消购买，机器人应该用 `ok=False` 和清晰的错误文本响应 PreCheckoutQuery。例如：
 
-```text
-# FTL 文件中的错误文本：
-pre-checkout-failed-reason = 没有更多空间放钱了 😭
+```fluent
+pre-checkout-failed-reason = 钱箱已经满了 😭
 ```
 
 ```python
@@ -272,7 +263,7 @@ payment-successful =
     您的交易 ID：
     <code>{$id}</code>
 
-    如果您将来想退款，请保存它 😢
+    请保存它，以防将来需要退款 😢
 ```
 
 ![type:video](../images/payments/payment_video.MP4){: style='height: 50%; width: 50%'}
@@ -337,20 +328,21 @@ async def cmd_paysupport(
 
 ```fluent
 refund-successful =
-    退款已成功处理。花费的星星已经返回到您的 Telegram 账户。
+    退款成功。支付的星星已退回您的 Telegram 账户。
 
 refund-no-code-provided =
-    请输入命令 <code>/refund 代码</code>，其中 代码 是交易 ID。
-    它可以在完成付款后看到，也可以在 Telegram 应用程序的"Stars"部分看到。
+    请输入命令 <code>/refund 代码</code>，其中代码是交易 ID。
+    您可以在完成付款后看到它，也可以在 Telegram 应用的"星星"部分找到它。
 
 refund-code-not-found =
-    找不到这样的购买代码。请检查您输入的数据并重试。
+    未找到该购买代码。请检查输入的数据并重试。
+    请注意，您只能退还在此机器人中进行的交易的星星。
 
 refund-already-refunded =
-    已经为此购买进行了退款。
+    该购买已经完成过退款。
 
 cmd-paysupport =
-    如果您想返回购买资金，请使用 /refund 命令
+    如果您想退款，请使用 /refund 命令
 ```
 
 结果：

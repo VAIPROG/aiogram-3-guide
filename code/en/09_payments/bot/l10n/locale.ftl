@@ -1,4 +1,3 @@
-
 cmd-start =
     Hello! Thank you for using this bot. Available commands:
 

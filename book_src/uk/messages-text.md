@@ -76,7 +76,7 @@ async def start(message: Message):
 Telegram [надає](https://core.telegram.org/bots/features#inputs) користувачам безліч способів введення 
 інформації. Одним з них є команди: ключові слова, що починаються зі слеша, наприклад, `/new` або `/ban`. 
 Іноді бот може бути спроектований так, щоб чекати після самої команди якісь _аргументи_, типу `/ban 2d` або 
-`/set_timer 20h This is delayed message`. У складі aiogram є фільтр `Command()`, який спрощує життя розробнику. 
+`/set_timer 2h Нагадай про зустріч`. У складі aiogram є фільтр `Command()`, який спрощує життя розробнику.
 Реалізуємо останній приклад у коді:
 
 ```python
@@ -99,15 +99,18 @@ async def cmd_set_timer(
     except ValueError:
         await message.answer(
             "Помилка: неправильний формат команди. Приклад:\n"
-            "/set_timer <time> <message>"
+            "/set_timer 2h Нагадай про зустріч"
         )
         return
     await message.answer(
         "Таймер додано!\n"
         f"Час: {delay_time}\n"
-        f"Текст: {text_to_send}"
+        f"Текст: {text_to_send}",
+        parse_mode=None
     )
 ```
+
+Обробник лише розділяє аргументи й надсилає їх у відповідь. Він не планує нагадування. Завдяки `parse_mode=None` Telegram покаже текст дослівно, навіть якщо в ньому є HTML-теги.
 
 Спробуємо передати команду з різними аргументами (або взагалі без них) та перевірити реакцію:
 
@@ -258,7 +261,7 @@ async def any_message(message: Message):
 Часто трапляються ситуації, коли остаточний текст повідомлення бота наперед невідомий 
 і формується виходячи з деяких зовнішніх даних: ім'я користувача, його введення тощо. 
 Напишемо хендлер на команду `/hello`, який буде привітати користувача за його повним іменем
-(`first_name + last_name`), наприклад: «Hello, Іван Іванов»:
+(`first_name + last_name`), наприклад: «Привіт, Іван Іванов»:
 
 ```python
 from aiogram.filters import Command, CommandObject
@@ -266,7 +269,7 @@ from aiogram.filters import Command, CommandObject
 @router.message(Command("hello"))
 async def cmd_hello(message: Message):
     await message.answer(
-        f"Hello, <b>{message.from_user.full_name}</b>",
+        f"Привіт, <b>{message.from_user.full_name}</b>",
         parse_mode=ParseMode.HTML
     )
 ```
@@ -289,7 +292,7 @@ from aiogram.filters import Command, CommandObject
 @router.message(Command("hello"))
 async def cmd_hello(message: Message):
     await message.answer(
-        f"Hello, {html.bold(html.quote(message.from_user.full_name))}",
+        f"Привіт, {html.bold(html.quote(message.from_user.full_name))}",
         parse_mode=ParseMode.HTML
     )
 ```

@@ -9,6 +9,5 @@ async def pagination_demo(
         chosen_result: ChosenInlineResult,
 ):
     print(
-        f"After '{chosen_result.query}' query, "
-        f"user chose option with ID '{chosen_result.result_id}'"
+        f"用户搜索了“{chosen_result.query}”，选择的结果 ID 为 {chosen_result.result_id}"
     )

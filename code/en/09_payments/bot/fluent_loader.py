@@ -20,7 +20,7 @@ def get_fluent_localization() -> FluentLocalization:
         raise NotADirectoryError(error)
     locale_file = Path(locale_dir, "locale.ftl")
     if not locale_file.exists():
-        error = "locale.txt file not found"
+        error = "locale.ftl file not found"
         raise FileNotFoundError(error)
 
     # Create necessary objects and return FluentLocalization object

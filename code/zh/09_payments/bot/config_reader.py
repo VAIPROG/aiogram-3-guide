@@ -41,7 +41,7 @@ def parse_config_file() -> dict:
     # 检查是否存在覆盖配置路径的环境变量
     file_path = getenv("CONFIG_FILE_PATH")
     if file_path is None:
-        error = "Could not find settings file"
+        error = "找不到配置文件"
         raise ValueError(error)
     # 读取文件，尝试将其解析为 TOML
     with open(file_path, "rb") as file:
@@ -53,6 +53,6 @@ def parse_config_file() -> dict:
 def get_config(model: Type[ConfigType], root_key: str) -> ConfigType:
     config_dict = parse_config_file()
     if root_key not in config_dict:
-        error = f"Key {root_key} not found"
+        error = f"找不到配置项 {root_key}"
         raise ValueError(error)
     return model.model_validate(config_dict[root_key])

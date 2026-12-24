@@ -157,7 +157,7 @@ async def user_unblocked_bot(event: ChatMemberUpdated):
 
 @router.message(CommandStart())
 async def cmd_start(message: Message):
-    await message.answer("Hello")
+    await message.answer("你好！")
     users.add(message.from_user.id)
 
 

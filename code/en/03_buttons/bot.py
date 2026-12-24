@@ -76,7 +76,7 @@ async def cmd_special_buttons(message: types.Message):
     builder.row(
         types.KeyboardButton(
             text="Select premium user",
-            request_user=types.KeyboardButtonRequestUser(
+            request_users=types.KeyboardButtonRequestUsers(
                 request_id=1,
                 user_is_premium=True
             )
@@ -98,20 +98,17 @@ async def cmd_special_buttons(message: types.Message):
     )
 
 
-@dp.message(F.user_shared)
-async def on_user_shared(message: types.Message):
-    print(
-        f"Request {message.user_shared.request_id}. "
-        f"User ID: {message.user_shared.user_id}"
-    )
+@dp.message(F.users_shared)
+async def on_users_shared(message: types.Message):
+    shared = message.users_shared
+    user_ids = [user.user_id for user in shared.users]
+    print(f"Request {shared.request_id}. User IDs: {user_ids}")
 
 
 @dp.message(F.chat_shared)
 async def on_chat_shared(message: types.Message):
-    print(
-        f"Request {message.chat_shared.request_id}. "
-        f"Chat ID: {message.chat_shared.chat_id}"
-    )
+    shared = message.chat_shared
+    print(f"Request {shared.request_id}. Chat ID: {shared.chat_id}")
 
 
 @dp.message(Command("inline_url"))
